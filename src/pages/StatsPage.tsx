@@ -24,6 +24,8 @@ import {
   ChevronRight,
   Search,
   X,
+  Lock,
+  Unlock,
   RefreshCw,
 } from "lucide-react";
 import {
@@ -46,8 +48,8 @@ const GITHUB_USERNAME = "dharunkumar-sh";
 const GITHUB_API_URL = "https://api.github.com";
 const GITHUB_TOKEN = import.meta.env.VITE_GITHUB_TOKEN as string | undefined;
 
-// Auto-refresh interval (5 minutes)
-const REFRESH_INTERVAL_MS = 300000;
+// Auto-refresh interval (3.5 seconds)
+const REFRESH_INTERVAL_MS = 3500;
 
 // Pagination Configuration
 const REPOS_PER_PAGE = 6;
@@ -75,6 +77,8 @@ interface GitHubRepo {
   updated_at: string;
   fork: boolean;
   size: number;
+  private: boolean;
+  visibility: string;
   watchers_count: number;
   open_issues_count: number;
 }
@@ -88,6 +92,7 @@ interface RepoDisplay {
   languageColor: string;
   url: string;
   updatedAt: string;
+  isPrivate: boolean;
   watchers: number;
   openIssues: number;
   size: number;
@@ -383,14 +388,6 @@ const StatsPage: React.FC = () => {
   const [isRefreshing, setIsRefreshing] = useState(false);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const isInitialLoad = useRef(true);
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    const handleResize = () => setIsMobile(window.innerWidth < 640);
-    handleResize();
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
 
   // Build request headers with optional auth
   const getHeaders = useCallback((): HeadersInit => {
@@ -403,7 +400,7 @@ const StatsPage: React.FC = () => {
     return headers;
   }, []);
 
-  // Fetch all pages of public repos (handles GitHub pagination)
+  // Fetch all pages of repos (handles GitHub pagination)
   const fetchAllRepos = useCallback(
     async (headers: HeadersInit): Promise<GitHubRepo[]> => {
       const allRepos: GitHubRepo[] = [];
@@ -411,7 +408,10 @@ const StatsPage: React.FC = () => {
       const perPage = 100;
 
       while (true) {
-        const url = `${GITHUB_API_URL}/users/${GITHUB_USERNAME}/repos?per_page=${perPage}&page=${page}&sort=updated`;
+        // Use authenticated endpoint for private repos if token is available
+        const url = GITHUB_TOKEN
+          ? `${GITHUB_API_URL}/user/repos?per_page=${perPage}&page=${page}&sort=updated&affiliation=owner`
+          : `${GITHUB_API_URL}/users/${GITHUB_USERNAME}/repos?per_page=${perPage}&page=${page}&sort=updated`;
 
         const response = await fetch(url, { headers });
         if (!response.ok) {
@@ -452,7 +452,7 @@ const StatsPage: React.FC = () => {
         }
         const userData: GitHubUser = await userResponse.json();
 
-        // Fetch all public repositories
+        // Fetch all repositories (including private if token provided)
         const reposData = await fetchAllRepos(headers);
 
         // Filter out forked repos for stats calculation
@@ -500,6 +500,7 @@ const StatsPage: React.FC = () => {
           languageColor: languageColors[repo.language || ""] || "#718096",
           url: repo.html_url,
           updatedAt: formatRelativeTime(repo.updated_at),
+          isPrivate: repo.private,
           watchers: repo.watchers_count || 0,
           openIssues: repo.open_issues_count || 0,
           size: repo.size || 0,
@@ -510,7 +511,10 @@ const StatsPage: React.FC = () => {
           .sort((a, b) => b.stargazers_count - a.stargazers_count)
           .slice(0, 5)
           .map((repo) => ({
-            name: repo.name,
+            name:
+              repo.name.length > 15
+                ? repo.name.slice(0, 15) + "..."
+                : repo.name,
             stars: repo.stargazers_count,
           }));
 
@@ -577,7 +581,8 @@ const StatsPage: React.FC = () => {
       (repo) =>
         repo.name.toLowerCase().includes(query) ||
         repo.description.toLowerCase().includes(query) ||
-        repo.language.toLowerCase().includes(query),
+        repo.language.toLowerCase().includes(query) ||
+        (repo.isPrivate ? "private" : "public").includes(query),
     );
   }, [githubStats, searchQuery]);
 
@@ -603,8 +608,13 @@ const StatsPage: React.FC = () => {
 
   const totalPages = Math.ceil(filteredRepos.length / REPOS_PER_PAGE);
 
-  // Public repos only
-  const publicRepoCount = githubStats ? githubStats.allRepos.length : 0;
+  // Count private/public repos
+  const privateRepoCount = githubStats
+    ? githubStats.allRepos.filter((r) => r.isPrivate).length
+    : 0;
+  const publicRepoCount = githubStats
+    ? githubStats.allRepos.filter((r) => !r.isPrivate).length
+    : 0;
 
   if (isLoading) {
     return (
@@ -657,12 +667,14 @@ const StatsPage: React.FC = () => {
               coding activity on{" "}
               <span className="text-white font-semibold">GitHub</span>
             </p>
-            <div className="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-green-500/10 border border-green-500/30">
-              <div className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
-              <span className="text-green-400 text-sm font-medium">
-                Live · Public repositories only
-              </span>
-            </div>
+            {GITHUB_TOKEN && (
+              <div className="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-green-500/10 border border-green-500/30">
+                <div className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
+                <span className="text-green-400 text-sm font-medium">
+                  Live · Includes private repositories
+                </span>
+              </div>
+            )}
           </motion.div>
         </motion.div>
       </section>
@@ -702,7 +714,7 @@ const StatsPage: React.FC = () => {
                       @{githubStats.user.login}
                     </p>
                     {githubStats.user.bio && (
-                      <p className="text-gray-400 mb-3">
+                      <p className="text-gray-400 max-w-xl mb-3">
                         {githubStats.user.bio}
                       </p>
                     )}
@@ -725,7 +737,11 @@ const StatsPage: React.FC = () => {
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true }}
-              className="grid grid-cols-2 lg:grid-cols-5 gap-4 lg:gap-6 mb-12"
+              className={`grid gap-4 lg:gap-6 mb-12 ${
+                GITHUB_TOKEN
+                  ? "grid-cols-2 lg:grid-cols-3 xl:grid-cols-6"
+                  : "grid-cols-2 lg:grid-cols-5"
+              }`}
             >
               <StatCard
                 icon={FolderGit2}
@@ -733,6 +749,14 @@ const StatsPage: React.FC = () => {
                 value={publicRepoCount}
                 delay={0}
               />
+              {GITHUB_TOKEN && (
+                <StatCard
+                  icon={Lock}
+                  label="Private Repos"
+                  value={privateRepoCount}
+                  delay={0.05}
+                />
+              )}
               <StatCard
                 icon={Star}
                 label="Total Stars"
@@ -770,15 +794,12 @@ const StatsPage: React.FC = () => {
                         data={githubStats.languages}
                         cx="50%"
                         cy="50%"
-                        innerRadius={isMobile ? 45 : 60}
-                        outerRadius={isMobile ? 75 : 100}
+                        innerRadius={60}
+                        outerRadius={100}
                         paddingAngle={2}
                         dataKey="value"
-                        label={
-                          isMobile
-                            ? false
-                            : ({ name, percent }) =>
-                                `${name} ${((percent || 0) * 100).toFixed(0)}%`
+                        label={({ name, percent }) =>
+                          `${name} ${((percent || 0) * 100).toFixed(0)}%`
                         }
                         labelLine={false}
                       >
@@ -815,7 +836,7 @@ const StatsPage: React.FC = () => {
                   <BarChart
                     data={githubStats.topReposByStars}
                     layout="vertical"
-                    margin={{ left: 0, right: 20 }}
+                    margin={{ left: 10, right: 20 }}
                   >
                     <CartesianGrid strokeDasharray="3 3" stroke="#374151" />
                     <XAxis type="number" stroke="#9ca3af" fontSize={12} />
@@ -824,12 +845,8 @@ const StatsPage: React.FC = () => {
                       dataKey="name"
                       stroke="#9ca3af"
                       fontSize={11}
-                      width={isMobile ? 70 : 100}
+                      width={100}
                       tick={{ fill: "#9ca3af" }}
-                      tickFormatter={(value) => {
-                        const limit = isMobile ? 8 : 15;
-                        return value.length > limit ? `${value.slice(0, limit)}...` : value;
-                      }}
                     />
                     <Tooltip content={<CustomTooltip />} />
                     <Bar
@@ -858,10 +875,10 @@ const StatsPage: React.FC = () => {
             >
               <ResponsiveContainer width="100%" height={300}>
                 <AreaChart
-                  data={githubStats.allRepos.slice(0, isMobile ? 5 : 10).map((repo) => ({
+                  data={githubStats.allRepos.slice(0, 10).map((repo) => ({
                     name:
-                      repo.name.length > (isMobile ? 8 : 12)
-                        ? repo.name.slice(0, isMobile ? 8 : 12) + "..."
+                      repo.name.length > 12
+                        ? repo.name.slice(0, 12) + "..."
                         : repo.name,
                     stars: repo.stars,
                     forks: repo.forks,
@@ -991,6 +1008,12 @@ const StatsPage: React.FC = () => {
                       filteredRepos.length,
                     )}{" "}
                     of {filteredRepos.length} repositories
+                    {GITHUB_TOKEN && (
+                      <span className="text-gray-600">
+                        {" "}
+                        ({publicRepoCount} public, {privateRepoCount} private)
+                      </span>
+                    )}
                   </>
                 )}
               </p>
@@ -1021,7 +1044,11 @@ const StatsPage: React.FC = () => {
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: index * 0.05 }}
                       whileHover={{ scale: 1.02, y: -5 }}
-                      className="group p-6 rounded-2xl bg-gray-800/50 backdrop-blur-sm border border-gray-700/50 hover:border-cyan-500/50 transition-all duration-300"
+                      className={`group p-6 rounded-2xl bg-gray-800/50 backdrop-blur-sm border transition-all duration-300 ${
+                        repo.isPrivate
+                          ? "border-amber-500/20 hover:border-amber-500/50"
+                          : "border-gray-700/50 hover:border-cyan-500/50"
+                      }`}
                     >
                       <div className="flex items-start justify-between mb-3">
                         <h4 className="text-lg font-bold text-white group-hover:text-cyan-400 transition-colors flex items-center gap-2">
@@ -1029,6 +1056,17 @@ const StatsPage: React.FC = () => {
                           <span className="truncate">{repo.name}</span>
                         </h4>
                         <div className="flex items-center gap-2 flex-shrink-0">
+                          {repo.isPrivate ? (
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-medium">
+                              <Lock className="w-3 h-3" />
+                              Private
+                            </span>
+                          ) : (
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-green-500/10 border border-green-500/30 text-green-400 text-xs font-medium">
+                              <Unlock className="w-3 h-3" />
+                              Public
+                            </span>
+                          )}
                           <ExternalLink className="w-4 h-4 text-gray-500 group-hover:text-cyan-400 transition-colors" />
                         </div>
                       </div>
