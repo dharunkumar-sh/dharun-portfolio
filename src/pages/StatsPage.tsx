@@ -22,11 +22,15 @@ import {
   TrendingUp,
   ChevronLeft,
   ChevronRight,
+  ChevronsLeft,
+  ChevronsRight,
   Search,
   X,
   Lock,
   Unlock,
   RefreshCw,
+  Filter,
+  ChevronDown,
 } from "lucide-react";
 import {
   AreaChart,
@@ -48,8 +52,8 @@ const GITHUB_USERNAME = "dharunkumar-sh";
 const GITHUB_API_URL = "https://api.github.com";
 const GITHUB_TOKEN = import.meta.env.VITE_GITHUB_TOKEN as string | undefined;
 
-// Auto-refresh interval (3.5 seconds)
-const REFRESH_INTERVAL_MS = 3500;
+// Auto-refresh interval (5 minutes)
+const REFRESH_INTERVAL_MS = 300000;
 
 // Pagination Configuration
 const REPOS_PER_PAGE = 6;
@@ -60,6 +64,8 @@ interface GitHubUser {
   name: string;
   avatar_url: string;
   public_repos: number;
+  total_private_repos?: number;
+  owned_private_repos?: number;
   followers: number;
   following: number;
   created_at: string;
@@ -301,51 +307,58 @@ const Pagination: React.FC<{
   onPageChange: (page: number) => void;
 }> = ({ currentPage, totalPages, onPageChange }) => {
   const getPageNumbers = () => {
-    const pages: (number | string)[] = [];
-    const maxVisiblePages = 5;
+    const pages: number[] = [];
+    const maxVisiblePages = 4;
 
     if (totalPages <= maxVisiblePages) {
       for (let i = 1; i <= totalPages; i++) {
         pages.push(i);
       }
     } else {
-      if (currentPage <= 3) {
-        for (let i = 1; i <= 4; i++) {
-          pages.push(i);
-        }
-        pages.push("...");
-        pages.push(totalPages);
-      } else if (currentPage >= totalPages - 2) {
-        pages.push(1);
-        pages.push("...");
-        for (let i = totalPages - 3; i <= totalPages; i++) {
-          pages.push(i);
-        }
-      } else {
-        pages.push(1);
-        pages.push("...");
-        for (let i = currentPage - 1; i <= currentPage + 1; i++) {
-          pages.push(i);
-        }
-        pages.push("...");
-        pages.push(totalPages);
+      let start = Math.max(1, currentPage - 1);
+      let end = start + maxVisiblePages - 1;
+
+      if (end > totalPages) {
+        end = totalPages;
+        start = totalPages - maxVisiblePages + 1;
+      }
+
+      for (let i = start; i <= end; i++) {
+        pages.push(i);
       }
     }
     return pages;
   };
 
   return (
-    <div className="flex items-center justify-center gap-2 mt-8">
+    <div className="flex items-center justify-center gap-1.5 sm:gap-2 mt-8 flex-wrap">
+      {/* Fast Previous (First page) */}
+      <motion.button
+        whileHover={{ scale: 1.05 }}
+        whileTap={{ scale: 0.95 }}
+        onClick={() => onPageChange(1)}
+        disabled={currentPage === 1}
+        className="p-2 sm:p-2.5 rounded-xl bg-gray-800/60 border border-gray-700/60 text-gray-400 hover:border-cyan-500/50 hover:text-cyan-400 hover:bg-gray-800 disabled:opacity-30 disabled:cursor-not-allowed transition-all cursor-pointer"
+        title="First Page"
+        aria-label="First page"
+      >
+        <ChevronsLeft className="w-4 h-4 sm:w-5 sm:h-5" />
+      </motion.button>
+
+      {/* Previous Page */}
       <motion.button
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
         onClick={() => onPageChange(currentPage - 1)}
         disabled={currentPage === 1}
-        className="p-2 rounded-lg bg-gray-800/50 border border-gray-700 text-gray-400 hover:border-cyan-500 hover:text-cyan-400 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+        className="p-2 sm:p-2.5 rounded-xl bg-gray-800/60 border border-gray-700/60 text-gray-400 hover:border-cyan-500/50 hover:text-cyan-400 hover:bg-gray-800 disabled:opacity-30 disabled:cursor-not-allowed transition-all cursor-pointer"
+        title="Previous Page"
+        aria-label="Previous page"
       >
-        <ChevronLeft className="w-5 h-5" />
+        <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5" />
       </motion.button>
 
+      {/* Page Numbers */}
       {getPageNumbers().map((page, index) => (
         <motion.button
           key={index}
@@ -353,26 +366,42 @@ const Pagination: React.FC<{
           whileTap={typeof page === "number" ? { scale: 0.95 } : {}}
           onClick={() => typeof page === "number" && onPageChange(page)}
           disabled={page === "..."}
-          className={`min-w-[40px] h-10 rounded-lg font-medium transition-all ${
+          className={`min-w-[36px] sm:min-w-[42px] h-9 sm:h-10 px-2 sm:px-3 rounded-xl font-medium text-xs sm:text-sm transition-all ${
             page === currentPage
-              ? "bg-gradient-to-r from-cyan-500 to-violet-500 text-white"
+              ? "bg-gradient-to-r from-cyan-500 to-violet-500 text-white shadow-lg shadow-cyan-500/25 font-bold cursor-default"
               : page === "..."
                 ? "bg-transparent text-gray-500 cursor-default"
-                : "bg-gray-800/50 border border-gray-700 text-gray-400 hover:border-cyan-500 hover:text-cyan-400"
+                : "bg-gray-800/60 border border-gray-700/60 text-gray-300 hover:border-cyan-500/50 hover:text-cyan-300 hover:bg-gray-800 cursor-pointer"
           }`}
         >
           {page}
         </motion.button>
       ))}
 
+      {/* Next Page */}
       <motion.button
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
         onClick={() => onPageChange(currentPage + 1)}
         disabled={currentPage === totalPages}
-        className="p-2 rounded-lg bg-gray-800/50 border border-gray-700 text-gray-400 hover:border-cyan-500 hover:text-cyan-400 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+        className="p-2 sm:p-2.5 rounded-xl bg-gray-800/60 border border-gray-700/60 text-gray-400 hover:border-cyan-500/50 hover:text-cyan-400 hover:bg-gray-800 disabled:opacity-30 disabled:cursor-not-allowed transition-all cursor-pointer"
+        title="Next Page"
+        aria-label="Next page"
       >
-        <ChevronRight className="w-5 h-5" />
+        <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
+      </motion.button>
+
+      {/* Fast Forward (Last page) */}
+      <motion.button
+        whileHover={{ scale: 1.05 }}
+        whileTap={{ scale: 0.95 }}
+        onClick={() => onPageChange(totalPages)}
+        disabled={currentPage === totalPages}
+        className="p-2 sm:p-2.5 rounded-xl bg-gray-800/60 border border-gray-700/60 text-gray-400 hover:border-cyan-500/50 hover:text-cyan-400 hover:bg-gray-800 disabled:opacity-30 disabled:cursor-not-allowed transition-all cursor-pointer"
+        title="Last Page"
+        aria-label="Last page"
+      >
+        <ChevronsRight className="w-4 h-4 sm:w-5 sm:h-5" />
       </motion.button>
     </div>
   );
@@ -384,10 +413,35 @@ const StatsPage: React.FC = () => {
   const [githubStats, setGithubStats] = useState<GitHubStats | null>(null);
   const [currentPage, setCurrentPage] = useState(1);
   const [searchQuery, setSearchQuery] = useState("");
+  const [visibilityFilter, setVisibilityFilter] = useState<"all" | "public" | "private">("all");
+  const [isFilterDropdownOpen, setIsFilterDropdownOpen] = useState(false);
+  const filterDropdownRef = useRef<HTMLDivElement>(null);
   const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
   const [isRefreshing, setIsRefreshing] = useState(false);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const isInitialLoad = useRef(true);
+  const [isMobile, setIsMobile] = useState(false);
+
+  // Close filter dropdown when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        filterDropdownRef.current &&
+        !filterDropdownRef.current.contains(event.target as Node)
+      ) {
+        setIsFilterDropdownOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  useEffect(() => {
+    const handleResize = () => setIsMobile(window.innerWidth < 640);
+    handleResize();
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
 
   // Build request headers with optional auth
   const getHeaders = useCallback((): HeadersInit => {
@@ -442,11 +496,11 @@ const StatsPage: React.FC = () => {
 
         const headers = getHeaders();
 
-        // Fetch user profile
-        const userResponse = await fetch(
-          `${GITHUB_API_URL}/users/${GITHUB_USERNAME}`,
-          { headers },
-        );
+        // Fetch user profile (use /user when authenticated to get private repo counts)
+        const userEndpoint = GITHUB_TOKEN
+          ? `${GITHUB_API_URL}/user`
+          : `${GITHUB_API_URL}/users/${GITHUB_USERNAME}`;
+        const userResponse = await fetch(userEndpoint, { headers });
         if (!userResponse.ok) {
           throw new Error(`GitHub API error: ${userResponse.status}`);
         }
@@ -511,10 +565,7 @@ const StatsPage: React.FC = () => {
           .sort((a, b) => b.stargazers_count - a.stargazers_count)
           .slice(0, 5)
           .map((repo) => ({
-            name:
-              repo.name.length > 15
-                ? repo.name.slice(0, 15) + "..."
-                : repo.name,
+            name: repo.name,
             stars: repo.stargazers_count,
           }));
 
@@ -572,24 +623,32 @@ const StatsPage: React.FC = () => {
     };
   }, [fetchGitHubData]);
 
-  // Filter repos by search query
+  // Filter repos by search query and visibility filter
   const filteredRepos = useMemo(() => {
     if (!githubStats) return [];
-    if (!searchQuery.trim()) return githubStats.allRepos;
+    let repos = githubStats.allRepos;
+
+    if (visibilityFilter === "public") {
+      repos = repos.filter((repo) => !repo.isPrivate);
+    } else if (visibilityFilter === "private") {
+      repos = repos.filter((repo) => repo.isPrivate);
+    }
+
+    if (!searchQuery.trim()) return repos;
     const query = searchQuery.toLowerCase().trim();
-    return githubStats.allRepos.filter(
+    return repos.filter(
       (repo) =>
         repo.name.toLowerCase().includes(query) ||
         repo.description.toLowerCase().includes(query) ||
         repo.language.toLowerCase().includes(query) ||
         (repo.isPrivate ? "private" : "public").includes(query),
     );
-  }, [githubStats, searchQuery]);
+  }, [githubStats, searchQuery, visibilityFilter]);
 
-  // Reset to page 1 when search changes
+  // Reset to page 1 when search or visibility filter changes
   useEffect(() => {
     setCurrentPage(1);
-  }, [searchQuery]);
+  }, [searchQuery, visibilityFilter]);
 
   const handlePageChange = (page: number) => {
     setCurrentPage(page);
@@ -609,12 +668,24 @@ const StatsPage: React.FC = () => {
   const totalPages = Math.ceil(filteredRepos.length / REPOS_PER_PAGE);
 
   // Count private/public repos
-  const privateRepoCount = githubStats
-    ? githubStats.allRepos.filter((r) => r.isPrivate).length
-    : 0;
-  const publicRepoCount = githubStats
-    ? githubStats.allRepos.filter((r) => !r.isPrivate).length
-    : 0;
+  const privateRepoCount = useMemo(() => {
+    if (!githubStats) return 0;
+    const fetchedPrivateCount = githubStats.allRepos.filter((r) => r.isPrivate).length;
+    if (fetchedPrivateCount > 0) return fetchedPrivateCount;
+    return (
+      githubStats.user?.owned_private_repos ??
+      githubStats.user?.total_private_repos ??
+      0
+    );
+  }, [githubStats]);
+
+  const publicRepoCount = useMemo(() => {
+    if (!githubStats) return 0;
+    const fetchedPublicCount = githubStats.allRepos.filter((r) => !r.isPrivate).length;
+    return fetchedPublicCount > 0
+      ? fetchedPublicCount
+      : githubStats.user?.public_repos || 0;
+  }, [githubStats]);
 
   if (isLoading) {
     return (
@@ -714,7 +785,7 @@ const StatsPage: React.FC = () => {
                       @{githubStats.user.login}
                     </p>
                     {githubStats.user.bio && (
-                      <p className="text-gray-400 max-w-xl mb-3">
+                      <p className="text-gray-400 mb-3">
                         {githubStats.user.bio}
                       </p>
                     )}
@@ -794,12 +865,15 @@ const StatsPage: React.FC = () => {
                         data={githubStats.languages}
                         cx="50%"
                         cy="50%"
-                        innerRadius={60}
-                        outerRadius={100}
+                        innerRadius={isMobile ? 45 : 60}
+                        outerRadius={isMobile ? 75 : 100}
                         paddingAngle={2}
                         dataKey="value"
-                        label={({ name, percent }) =>
-                          `${name} ${((percent || 0) * 100).toFixed(0)}%`
+                        label={
+                          isMobile
+                            ? false
+                            : ({ name, percent }) =>
+                                `${name} ${((percent || 0) * 100).toFixed(0)}%`
                         }
                         labelLine={false}
                       >
@@ -836,7 +910,7 @@ const StatsPage: React.FC = () => {
                   <BarChart
                     data={githubStats.topReposByStars}
                     layout="vertical"
-                    margin={{ left: 10, right: 20 }}
+                    margin={{ left: 0, right: 20 }}
                   >
                     <CartesianGrid strokeDasharray="3 3" stroke="#374151" />
                     <XAxis type="number" stroke="#9ca3af" fontSize={12} />
@@ -845,8 +919,12 @@ const StatsPage: React.FC = () => {
                       dataKey="name"
                       stroke="#9ca3af"
                       fontSize={11}
-                      width={100}
+                      width={isMobile ? 70 : 100}
                       tick={{ fill: "#9ca3af" }}
+                      tickFormatter={(value) => {
+                        const limit = isMobile ? 8 : 15;
+                        return value.length > limit ? `${value.slice(0, limit)}...` : value;
+                      }}
                     />
                     <Tooltip content={<CustomTooltip />} />
                     <Bar
@@ -875,10 +953,10 @@ const StatsPage: React.FC = () => {
             >
               <ResponsiveContainer width="100%" height={300}>
                 <AreaChart
-                  data={githubStats.allRepos.slice(0, 10).map((repo) => ({
+                  data={githubStats.allRepos.slice(0, isMobile ? 5 : 10).map((repo) => ({
                     name:
-                      repo.name.length > 12
-                        ? repo.name.slice(0, 12) + "..."
+                      repo.name.length > (isMobile ? 8 : 12)
+                        ? repo.name.slice(0, isMobile ? 8 : 12) + "..."
                         : repo.name,
                     stars: repo.stars,
                     forks: repo.forks,
@@ -950,24 +1028,20 @@ const StatsPage: React.FC = () => {
                     <RefreshCw className="w-4 h-4 text-cyan-400 animate-spin" />
                   )}
                 </h3>
-                {lastUpdated && (
-                  <p className="text-gray-600 text-xs flex items-center gap-1">
-                    <RefreshCw className="w-3 h-3" />
-                    Live · Updated {lastUpdated.toLocaleTimeString()}
-                  </p>
-                )}
               </div>
 
-              {/* Search Bar */}
-              <div className="relative mb-6 mt-4">
-                <div className="relative">
-                  <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500" />
+              {/* Search Bar & Dropdown Filter */}
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mb-6 mt-4">
+                <div className="relative flex-1 group">
+                  <div className="absolute left-4 top-1/2 -translate-y-1/2 flex items-center justify-center pointer-events-none z-10">
+                    <Search className="w-5 h-5 text-cyan-400 group-focus-within:text-cyan-300 transition-colors" />
+                  </div>
                   <input
                     type="text"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search repositories by name, description, language..."
-                    className="w-full pl-12 pr-12 py-3.5 rounded-xl bg-gray-800/70 border border-gray-700/50 text-white placeholder-gray-500 focus:outline-none focus:border-cyan-500/60 focus:ring-2 focus:ring-cyan-500/20 transition-all duration-300 backdrop-blur-sm"
+                    className="w-full pl-12 pr-12 py-3.5 rounded-xl bg-gray-800/70 border border-gray-700/50 text-white placeholder-gray-400 focus:outline-none focus:border-cyan-500/60 focus:ring-2 focus:ring-cyan-500/20 transition-all duration-300 backdrop-blur-sm text-sm sm:text-base"
                   />
                   <AnimatePresence>
                     {searchQuery && (
@@ -976,10 +1050,122 @@ const StatsPage: React.FC = () => {
                         animate={{ opacity: 1, scale: 1 }}
                         exit={{ opacity: 0, scale: 0.8 }}
                         onClick={() => setSearchQuery("")}
-                        className="absolute right-4 top-1/2 -translate-y-1/2 p-1 rounded-full hover:bg-gray-700/50 text-gray-400 hover:text-white transition-colors"
+                        className="absolute right-4 top-1/2 -translate-y-1/2 p-1 rounded-full hover:bg-gray-700/50 text-gray-400 hover:text-white transition-colors cursor-pointer"
+                        aria-label="Clear search"
                       >
                         <X className="w-4 h-4" />
                       </motion.button>
+                    )}
+                  </AnimatePresence>
+                </div>
+
+                {/* Dropdown Filter */}
+                <div className="relative" ref={filterDropdownRef}>
+                  <button
+                    type="button"
+                    onClick={() => setIsFilterDropdownOpen((prev) => !prev)}
+                    className="w-full sm:w-auto px-4 py-3.5 rounded-xl bg-gray-800/70 border border-gray-700/50 hover:border-cyan-500/50 text-white flex items-center justify-between sm:justify-start gap-2.5 transition-all duration-300 backdrop-blur-sm cursor-pointer text-sm font-medium focus:outline-none focus:ring-2 focus:ring-cyan-500/20"
+                  >
+                    <div className="flex items-center gap-2">
+                      <Filter className="w-4 h-4 text-cyan-400" />
+                      <span className="text-gray-400 text-xs uppercase tracking-wider hidden md:inline">
+                        Type:
+                      </span>
+                      <span className="text-white capitalize flex items-center gap-1.5">
+                        {visibilityFilter === "all" && "All Repositories"}
+                        {visibilityFilter === "public" && (
+                          <>
+                            <Unlock className="w-3.5 h-3.5 text-green-400" />
+                            Public
+                          </>
+                        )}
+                        {visibilityFilter === "private" && (
+                          <>
+                            <Lock className="w-3.5 h-3.5 text-amber-400" />
+                            Private
+                          </>
+                        )}
+                      </span>
+                    </div>
+                    <ChevronDown
+                      className={`w-4 h-4 text-gray-400 transition-transform duration-200 ${
+                        isFilterDropdownOpen ? "rotate-180 text-cyan-400" : ""
+                      }`}
+                    />
+                  </button>
+
+                  <AnimatePresence>
+                    {isFilterDropdownOpen && (
+                      <motion.div
+                        initial={{ opacity: 0, y: -8, scale: 0.95 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: -8, scale: 0.95 }}
+                        transition={{ duration: 0.15 }}
+                        className="absolute right-0 mt-2 w-full sm:w-56 p-1.5 rounded-xl bg-gray-850/95 backdrop-blur-md bg-gray-900 border border-gray-700/80 shadow-2xl z-30"
+                      >
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setVisibilityFilter("all");
+                            setIsFilterDropdownOpen(false);
+                          }}
+                          className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg text-sm transition-all duration-200 cursor-pointer ${
+                            visibilityFilter === "all"
+                              ? "bg-cyan-500/15 text-cyan-300 font-semibold border border-cyan-500/30"
+                              : "text-gray-300 hover:bg-gray-800 hover:text-white"
+                          }`}
+                        >
+                          <span className="flex items-center gap-2">
+                            <FolderGit2 className="w-4 h-4 text-cyan-400" />
+                            All Repositories
+                          </span>
+                          <span className="text-xs px-2 py-0.5 rounded-full bg-gray-800 text-gray-400 border border-gray-700">
+                            {githubStats?.allRepos.length || 0}
+                          </span>
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setVisibilityFilter("public");
+                            setIsFilterDropdownOpen(false);
+                          }}
+                          className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg text-sm transition-all duration-200 cursor-pointer mt-1 ${
+                            visibilityFilter === "public"
+                              ? "bg-green-500/15 text-green-300 font-semibold border border-green-500/30"
+                              : "text-gray-300 hover:bg-gray-800 hover:text-white"
+                          }`}
+                        >
+                          <span className="flex items-center gap-2">
+                            <Unlock className="w-4 h-4 text-green-400" />
+                            Public Only
+                          </span>
+                          <span className="text-xs px-2 py-0.5 rounded-full bg-green-500/10 text-green-400 border border-green-500/20">
+                            {publicRepoCount}
+                          </span>
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setVisibilityFilter("private");
+                            setIsFilterDropdownOpen(false);
+                          }}
+                          className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg text-sm transition-all duration-200 cursor-pointer mt-1 ${
+                            visibilityFilter === "private"
+                              ? "bg-amber-500/15 text-amber-300 font-semibold border border-amber-500/30"
+                              : "text-gray-300 hover:bg-gray-800 hover:text-white"
+                          }`}
+                        >
+                          <span className="flex items-center gap-2">
+                            <Lock className="w-4 h-4 text-amber-400" />
+                            Private Only
+                          </span>
+                          <span className="text-xs px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20">
+                            {privateRepoCount}
+                          </span>
+                        </button>
+                      </motion.div>
                     )}
                   </AnimatePresence>
                 </div>
@@ -1157,8 +1343,14 @@ const StatsPage: React.FC = () => {
                 {
                   icon: FolderGit2,
                   title: "Repositories",
-                  value: githubStats.user?.public_repos || 0,
-                  description: "Public projects on GitHub",
+                  value:
+                    privateRepoCount > 0
+                      ? publicRepoCount + privateRepoCount
+                      : githubStats.user?.public_repos || publicRepoCount,
+                  description:
+                    privateRepoCount > 0
+                      ? `${publicRepoCount} public · ${privateRepoCount} private`
+                      : "Public projects on GitHub",
                   color: "from-green-500 to-emerald-500",
                 },
               ].map((item, index) => (
