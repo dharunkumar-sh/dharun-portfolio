@@ -36,8 +36,6 @@ A passionate Full-Stack Developer dedicated to building scalable, interactive, a
 | **🛠 Interactive Skills** | Clickable skill matrix with deep-dive modals for project context. | `framer-motion` |
 | **🌌 Particle Background** | Immersive, interactive visual layer for a premium futuristic feel. | `Canvas/React` |
 | **🔍 Global Search** | Instant access to projects, certifications, and experience. | `Custom Search Logic` |
-| **📄 PDF Export** | Ability to generate/export professional resumes on the fly. | `html2pdf.js` |
-| **🤖 AI Integration** | Integrated OpenAI capabilities for an interactive AMA experience. | `openai` |
 
 ---
 
@@ -50,7 +48,7 @@ A passionate Full-Stack Developer dedicated to building scalable, interactive, a
 - **Icons:** Lucide React
 
 ### ⚙️ Backend & Infrastructure
-- **Deployment:** Vercel, Docker
+- **Deployment:** Vercel
 - **Database/BaaS:** MongoDB, PostgreSQL, Firebase, Supabase, Convex
 - **API/CMS:** Strapi, Node.js
 - **State Management:** Zustand, Redux
@@ -70,9 +68,8 @@ graph TD
     B --> C[React SPA]
     C --> D[Framer Motion Animations]
     C --> E[Recharts Data Visualization]
-    C --> F[OpenAI API]
-    C --> G[JSON Data Store]
-    G --> H[Certifications/Projects/Experience]
+    C --> F[JSON Data Store]
+    F --> G[Certifications/Projects/Experience]
 ```
 
 ### 📂 Folder Structure
@@ -96,7 +93,6 @@ graph TD
 │   ├── data/             # Static Content
 │   │   └── certifications.json # Structured Cert Data
 │   └── App.tsx           # Root Application Logic
-├── Dockerfile            # Containerization config
 └── package.json          # Dependency Management
 ```
 </details>
@@ -131,19 +127,6 @@ npm run build
 
 # Preview the production build locally
 npm run preview
-```
-
----
-
-## 🐳 Docker Deployment
-The project is containerized for consistent deployment across any environment.
-
-```bash
-# Build the image
-docker build -t dharun-portfolio .
-
-# Run the container
-docker run -p 80:80 dharun-portfolio
 ```
 
 ---
