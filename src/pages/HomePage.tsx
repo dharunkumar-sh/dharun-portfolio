@@ -137,10 +137,11 @@ const HomePage: React.FC = () => {
             transition: { duration: 0.4, ease: "easeOut" },
         },
     };
+    const isMobile = typeof window !== "undefined" && window.innerWidth < 768;
     return (<div className="min-h-screen bg-obsidian-bg text-obsidian-text relative overflow-hidden">
       
       <section className="relative min-h-screen flex items-center justify-center pt-20 pb-12 px-4 sm:px-6 lg:px-8">
-        <motion.div variants={containerVariants} initial="hidden" animate="visible" className="relative z-10 text-center max-w-5xl mx-auto w-full">
+        <motion.div variants={containerVariants} initial={isMobile ? "visible" : "hidden"} animate="visible" className="relative z-10 text-center max-w-5xl mx-auto w-full">
           
           <motion.div variants={itemVariants} className="mb-6">
             <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-accent-subtle border border-obsidian-border shadow-md shadow-black/40">
