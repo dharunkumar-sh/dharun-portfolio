@@ -49,31 +49,31 @@ const HomePage: React.FC = () => {
         },
     ];
     const socialLinks = [
-        {
-            icon: "/icons/github.webp",
-            href: "https://github.com/dharunkumar-sh",
-            label: "GitHub",
-        },
-        {
-            icon: "/icons/linkedin.webp",
-            href: "https://www.linkedin.com/in/dharun-kumar-sh",
-            label: "LinkedIn",
-        },
-        {
-            icon: "/icons/instagram.webp",
-            href: "https://www.instagram.com/iam.dharunkumar",
-            label: "Instagram",
-        },
-        {
-            icon: "/icons/fiverr.png",
-            href: "https://www.fiverr.com/dharunkumar",
-            label: "Fiverr",
-        },
-        {
-            icon: "/icons/x.png",
-            href: "https://x.com/DharunSH0302006",
-            label: "X",
-        },
+      {
+        icon: "/icons/github.webp",
+        href: "https://github.com/dharunkumar-sh",
+        label: "GitHub",
+      },
+      {
+        icon: "/icons/linkedin.webp",
+        href: "https://www.linkedin.com/in/dharunkumarsh",
+        label: "LinkedIn",
+      },
+      {
+        icon: "/icons/instagram.webp",
+        href: "https://www.instagram.com/iam.dharunkumar",
+        label: "Instagram",
+      },
+      {
+        icon: "/icons/fiverr.png",
+        href: "https://www.fiverr.com/dharunkumarsh",
+        label: "Fiverr",
+      },
+      {
+        icon: "/icons/x.png",
+        href: "https://x.com/DharunSH0302006",
+        label: "X",
+      },
     ];
     const exploreCards = [
         {
