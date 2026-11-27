@@ -49,7 +49,7 @@ const Navbar: React.FC = () => {
           <div className="flex items-center justify-between h-16 lg:h-20 w-full max-w-7xl mx-auto rounded-full bg-obsidian-surface/98 backdrop-blur-xl border border-obsidian-border shadow-lg shadow-black/40 px-3 sm:px-5 lg:px-6">
             <motion.div whileHover={{ scale: 1.05 }} className="flex items-center space-x-2">
               <Link to="/" className="flex items-center" onClick={() => setIsOpen(false)}>
-                <img src="/logo.svg" alt="Logo" loading="lazy" className="h-5 w-auto"/>
+                <img src="/logo.svg" alt="Logo" width="20" height="20" className="h-5 w-auto"/>
               </Link>
             </motion.div>
 

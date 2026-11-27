@@ -21,7 +21,9 @@ function AppContent(): JSX.Element {
     usePrefetch();
     useEffect(() => {
         applyPageSEO(location.pathname);
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        if (window.scrollY > 0) {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
     }, [location.pathname]);
     return (<MotionConfig reducedMotion="user">
       <div className="min-h-screen bg-obsidian-bg text-obsidian-text overflow-x-hidden">
