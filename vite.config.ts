@@ -5,11 +5,13 @@ import react from "@vitejs/plugin-react";
 export default defineConfig({
   plugins: [react()],
   server: {
+    allowedHosts: ["unwoven-unsworn-vitally.ngrok-free.dev"],
     headers: {
       "X-Robots-Tag": "index, follow",
     },
   },
   preview: {
+    allowedHosts: ["unwoven-unsworn-vitally.ngrok-free.dev"],
     headers: {
       "X-Robots-Tag": "index, follow",
     },
@@ -21,6 +23,7 @@ export default defineConfig({
           "react-vendor": ["react", "react-dom", "react-router-dom"],
           "framer-motion": ["framer-motion"],
           "ui-vendor": ["lucide-react", "react-hot-toast"],
+          "charts-vendor": ["recharts"],
         },
       },
     },

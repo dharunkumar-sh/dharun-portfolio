@@ -68,14 +68,14 @@ const JOURNEY_DATA: TimelineItem[] = [
   {
     id: 4,
     year: "2026",
-    title: "Founded DANK Technologies",
+    title: "Full Stack & Mobile Internships",
     description:
-      "Founded DANK Technologies to build privacy-focused, AI-powered SaaS products.",
+      "Full Stack Developer at Grafixui & React Native Developer at Hexaware Technologies.",
     icon: <Target size={32} />,
     details: [
-      "Privacy-first AI SaaS",
-      "Scalable software solutions",
-      "Product & technology leadership",
+      "Full Stack Web Apps",
+      "React Native Mobile",
+      "Production UI/UX",
     ],
     color: "from-purple-500 to-violet-500",
     bgGradient: "from-purple-600/10 to-violet-600/10",
@@ -136,186 +136,153 @@ const InteractiveJourney: React.FC = () => {
   };
 
   return (
-    <motion.div
-      variants={containerVariants}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true }}
-      ref={containerRef}
-      className="w-full space-y-6 sm:space-y-8 lg:space-y-12"
-    >
-      <motion.h3
-        variants={itemVariants}
-        className="text-2xl sm:text-3xl lg:text-4xl font-bold text-center mb-6 sm:mb-8 lg:mb-12 px-2"
-      >
-        <span className="bg-gradient-to-r from-violet-400 to-cyan-400 bg-clip-text text-transparent">
-          My Journey
-        </span>
-      </motion.h3>
+    <div ref={containerRef} className="w-full flex flex-col gap-5 sm:gap-6">
+      <div className="flex items-center justify-between">
+        <div>
+          <span className="text-xs font-bold uppercase tracking-[0.2em] text-violet-400">
+            Milestones
+          </span>
+          <h3 className="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-violet-400 to-cyan-400 bg-clip-text text-transparent mt-1">
+            Growth Timeline
+          </h3>
+        </div>
+      </div>
 
-      {/* Journey Container - Responsive Layout */}
-      <div className="grid grid-cols-1 lg:grid-cols-6 gap-4 sm:gap-6 lg:gap-8 w-full">
-        {/* Timeline Navigation - Responsive */}
-        <motion.div
-          variants={itemVariants}
-          className="lg:col-span-1 order-1 lg:order-1"
-        >
-          <div className="space-y-2 sm:space-y-3">
-            {/* Navigation Items - Always visible */}
-            <div className="flex lg:flex-col space-x-2 sm:space-x-3 lg:space-x-0 lg:space-y-3 overflow-x-auto lg:overflow-x-visible pb-2 lg:pb-0">
-              {JOURNEY_DATA.map((item, index) => (
-                <motion.button
-                  key={item.id}
-                  onClick={() => handleItemClick(item.id)}
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.08 }}
-                  whileHover={{ x: 4 }}
-                  className={`flex-shrink-0 lg:flex-shrink w-28 h-24 lg:w-full lg:h-auto text-left p-2 sm:p-3 lg:p-4 rounded-lg sm:rounded-xl transition-all duration-300 group relative overflow-hidden will-change-transform ${
-                    activeId === item.id
-                      ? `bg-gradient-to-r ${item.color} shadow-lg sm:shadow-2xl`
-                      : "bg-gray-800/50 hover:bg-gray-800/80"
-                  }`}
-                >
-                  <div className="absolute inset-0 bg-white/0 group-hover:bg-white/5 transition-all duration-300" />
-                  <div className="relative z-10 flex items-center justify-center h-full">
-                    <p
-                      className={`text-sm sm:text-base font-bold ${
-                        activeId === item.id ? "text-white" : "text-gray-300"
-                      }`}
-                    >
-                      {item.year}
-                    </p>
-                  </div>
-                </motion.button>
-              ))}
-            </div>
-          </div>
-        </motion.div>
+      {/* Horizontal Year Selector Tabs (mirrors left-side tab layout) */}
+      <div className="grid grid-cols-5 gap-2 sm:gap-3">
+        {JOURNEY_DATA.map((item) => {
+          const isActive = activeId === item.id;
 
-        {/* Active Journey Card - Responsive */}
-        <motion.div
-          variants={itemVariants}
-          className="col-span-1 lg:col-span-5 order-2 lg:order-2"
-        >
-          <AnimatePresence mode="wait">
-            {activeJourney && (
-              <motion.div
-                key={activeJourney.id}
-                initial={{ opacity: 0, scale: 0.95, y: 20 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.95, y: 20 }}
-                transition={{ duration: 0.25, ease: "easeOut" }}
-                className="relative group will-change-transform"
-              >
-                {/* Gradient Background */}
-                <div className="absolute inset-0 bg-gradient-to-br from-gray-800 to-gray-900 rounded-2xl sm:rounded-3xl" />
-
-                {/* Animated Gradient Border - Optimized */}
+          return (
+            <motion.button
+              key={item.id}
+              type="button"
+              onClick={() => handleItemClick(item.id)}
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.97 }}
+              className={`relative py-3 px-2 rounded-xl text-center overflow-hidden transition-all duration-300 border backdrop-blur-sm cursor-pointer ${
+                isActive
+                  ? "bg-gray-800/80 border-gray-600 shadow-lg"
+                  : "bg-gray-900/40 border-gray-800 hover:bg-gray-800/50"
+              }`}
+            >
+              {isActive && (
                 <motion.div
-                  animate={{
-                    backgroundPosition: ["0% 0%", "100% 100%", "0% 0%"],
-                  }}
-                  transition={{
-                    duration: 15,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                  }}
-                  className={`absolute inset-0 bg-gradient-to-r ${activeJourney.color} rounded-2xl sm:rounded-3xl p-0.5 opacity-20 group-hover:opacity-80 transition-opacity duration-700`}
-                  style={{
-                    backgroundSize: "200% 200%",
-                    backgroundPosition: "0% 0%",
-                    willChange: "background-position",
-                  }}
+                  layoutId="activeYearBackground"
+                  className={`absolute inset-0 opacity-20 bg-gradient-to-br ${item.color}`}
+                  transition={{ duration: 0.25 }}
                 />
+              )}
+              <span
+                className={`relative z-10 text-xs sm:text-sm font-bold tracking-wide transition-colors ${
+                  isActive ? "text-white" : "text-gray-400 hover:text-gray-200"
+                }`}
+              >
+                {item.year}
+              </span>
+            </motion.button>
+          );
+        })}
+      </div>
 
-                {/* Content */}
-                <div className="relative p-3 sm:p-4 lg:p-6 rounded-2xl sm:rounded-3xl bg-gray-900/95 backdrop-blur-md overflow-hidden">
-                  {/* Icon - Removed rotation animation for performance */}
-                  <motion.div
-                    className={`relative inline-flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 lg:w-14 lg:h-14 rounded-lg sm:rounded-xl bg-gradient-to-br ${activeJourney.color} mb-2 sm:mb-3 group-hover:scale-110 transition-transform duration-300 will-change-transform`}
+      {/* Active Journey Card */}
+      <div className="relative min-h-[250px] rounded-2xl bg-gray-900/70 border border-white/10 backdrop-blur-xl overflow-hidden shadow-2xl">
+        <AnimatePresence mode="wait">
+          {activeJourney && (
+            <motion.div
+              key={activeJourney.id}
+              initial={{ opacity: 0, y: 12, filter: "blur(4px)" }}
+              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              exit={{ opacity: 0, y: -12, filter: "blur(4px)" }}
+              transition={{ duration: 0.3, ease: "easeOut" }}
+              className="relative z-10 p-6 sm:p-7 flex flex-col justify-between h-full"
+            >
+              {/* Decorative glowing orb */}
+              <div
+                className={`absolute -top-10 -right-10 w-36 h-36 blur-3xl rounded-full bg-gradient-to-br ${activeJourney.color} opacity-20 pointer-events-none`}
+              />
+
+              <div>
+                {/* Header */}
+                <div className="flex items-start gap-4 mb-4">
+                  <div
+                    className={`flex items-center justify-center w-12 h-12 rounded-xl bg-gradient-to-br ${activeJourney.color} text-white shrink-0 shadow-lg`}
                   >
-                    <div className="text-white w-5 h-5 sm:w-6 sm:h-6 lg:w-7 lg:h-7 flex items-center">
+                    <div className="w-6 h-6 flex items-center justify-center">
                       {activeJourney.icon}
                     </div>
-                  </motion.div>
-
-                  {/* Header */}
-                  <div className="mb-2 sm:mb-3 lg:mb-4 relative z-10">
+                  </div>
+                  <div className="min-w-0">
                     <span
-                      className={`inline-block px-2 sm:px-3 py-0.5 sm:py-1 rounded-full text-xs font-bold text-white bg-gradient-to-r ${activeJourney.color} mb-1 sm:mb-2`}
+                      className={`inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold text-white bg-gradient-to-r ${activeJourney.color} mb-1.5`}
                     >
                       {activeJourney.year}
                     </span>
-                    <h4 className="text-lg sm:text-xl lg:text-3xl font-bold text-white mb-1 sm:mb-2 leading-tight">
+                    <h4 className="text-xl sm:text-2xl font-bold text-white leading-tight">
                       {activeJourney.title}
                     </h4>
-                    <p className="text-xs sm:text-sm lg:text-base text-gray-300 leading-relaxed">
-                      {activeJourney.description}
-                    </p>
                   </div>
-
-                  {/* Details Grid - Optimized */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-2.5 mb-2 sm:mb-3 lg:mb-4 relative z-10">
-                    {activeJourney.details?.map((detail, index) => (
-                      <motion.div
-                        key={index}
-                        initial={{ opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: index * 0.08 + 0.1 }}
-                        className={`p-2 sm:p-2.5 rounded-md sm:rounded-lg bg-gradient-to-br ${activeJourney.bgGradient} border border-gray-700/50 hover:border-gray-600 transition-all duration-300 group/detail overflow-hidden`}
-                      >
-                        <div className="flex items-start gap-1.5 min-w-0">
-                          <div className="flex-shrink-0 mt-0.5">
-                            <ChevronRight size={14} className="text-cyan-400" />
-                          </div>
-                          <p className="text-xs text-gray-300 group-hover/detail:text-gray-200 transition-colors leading-snug break-words min-w-0">
-                            {detail}
-                          </p>
-                        </div>
-                      </motion.div>
-                    ))}
-                  </div>
-
-                  {/* Progress Indicator - Optimized */}
-                  <motion.div
-                    initial={{ scaleX: 0 }}
-                    animate={{ scaleX: 1 }}
-                    transition={{ duration: 0.5, ease: "easeOut" }}
-                    className="relative z-10 mt-3 sm:mt-4 pt-2 sm:pt-3 border-t border-gray-700/50 will-change-transform"
-                  >
-                    <div className="flex items-center justify-between mb-1.5 sm:mb-2">
-                      <span className="text-xs font-semibold text-gray-400">
-                        Journey Progress
-                      </span>
-                      <span
-                        className={`text-xs font-bold bg-gradient-to-r ${activeJourney.color} bg-clip-text text-transparent`}
-                      >
-                        {Math.round(
-                          (activeJourney.id / JOURNEY_DATA.length) * 100,
-                        )}
-                        %
-                      </span>
-                    </div>
-                    <div className="w-full bg-gray-800 rounded-full h-1.5 overflow-hidden">
-                      <motion.div
-                        initial={{ width: 0 }}
-                        animate={{
-                          width: `${(activeJourney.id / JOURNEY_DATA.length) * 100}%`,
-                        }}
-                        transition={{ duration: 0.6, ease: "easeOut" }}
-                        className={`h-full bg-gradient-to-r ${activeJourney.color} rounded-full`}
-                      />
-                    </div>
-                  </motion.div>
                 </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </motion.div>
+
+                <p className="text-sm sm:text-base text-gray-300 leading-relaxed mb-5">
+                  {activeJourney.description}
+                </p>
+
+                {/* Details Grid */}
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-5">
+                  {activeJourney.details?.map((detail, index) => (
+                    <motion.div
+                      key={index}
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: index * 0.06 + 0.08 }}
+                      className={`p-2.5 rounded-xl bg-gradient-to-br ${activeJourney.bgGradient} border border-white/10 hover:border-white/20 transition-all duration-300`}
+                    >
+                      <div className="flex items-start gap-1.5 min-w-0">
+                        <ChevronRight
+                          size={14}
+                          className="text-cyan-400 shrink-0 mt-0.5"
+                        />
+                        <p className="text-xs text-gray-300 leading-snug break-words min-w-0">
+                          {detail}
+                        </p>
+                      </div>
+                    </motion.div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Progress Indicator */}
+              <div className="pt-3 border-t border-white/10">
+                <div className="flex items-center justify-between mb-2">
+                  <span className="text-xs font-semibold text-gray-400">
+                    Journey Progress
+                  </span>
+                  <span
+                    className={`text-xs font-bold bg-gradient-to-r ${activeJourney.color} bg-clip-text text-transparent`}
+                  >
+                    {Math.round(
+                      (activeJourney.id / JOURNEY_DATA.length) * 100,
+                    )}
+                    %
+                  </span>
+                </div>
+                <div className="w-full bg-gray-800 rounded-full h-1.5 overflow-hidden">
+                  <motion.div
+                    initial={{ width: 0 }}
+                    animate={{
+                      width: `${(activeJourney.id / JOURNEY_DATA.length) * 100}%`,
+                    }}
+                    transition={{ duration: 0.5, ease: "easeOut" }}
+                    className={`h-full bg-gradient-to-r ${activeJourney.color} rounded-full`}
+                  />
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
-    </motion.div>
+    </div>
   );
 };
 

@@ -10,6 +10,11 @@ const ParticleBackground: React.FC = () => {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return;
+
+    let animationFrameId = 0;
+
     // Set canvas size
     const resizeCanvas = () => {
       canvas.width = window.innerWidth;
@@ -17,9 +22,14 @@ const ParticleBackground: React.FC = () => {
     };
 
     resizeCanvas();
-    window.addEventListener('resize', resizeCanvas);
+    window.addEventListener('resize', resizeCanvas, { passive: true });
 
-    // Particle system
+    // Scale particle count by screen size for smooth performance on all devices
+    const isMobile = window.innerWidth < 768;
+    const maxParticles = isMobile ? 32 : 55;
+    const connectionDistanceSq = isMobile ? 6400 : 10000; // 80px mobile, 100px desktop
+    const connectionDistance = isMobile ? 80 : 100;
+
     const particles: Array<{
       x: number;
       y: number;
@@ -31,71 +41,70 @@ const ParticleBackground: React.FC = () => {
     }> = [];
 
     const colors = ['#06b6d4', '#8b5cf6', '#10b981', '#f59e0b'];
-    const maxParticles = 100;
 
-    // Create particles
     for (let i = 0; i < maxParticles; i++) {
       particles.push({
         x: Math.random() * canvas.width,
         y: Math.random() * canvas.height,
-        vx: (Math.random() - 0.5) * 0.5,
-        vy: (Math.random() - 0.5) * 0.5,
+        vx: (Math.random() - 0.5) * 0.45,
+        vy: (Math.random() - 0.5) * 0.45,
         size: Math.random() * 2 + 1,
         opacity: Math.random() * 0.3 + 0.1,
         color: colors[Math.floor(Math.random() * colors.length)],
       });
     }
 
-    // Animation loop
+    // Animation loop (paused when tab is hidden)
     const animate = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (!document.hidden) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      particles.forEach((particle, index) => {
-        // Update position
-        particle.x += particle.vx;
-        particle.y += particle.vy;
+        for (let i = 0; i < particles.length; i++) {
+          const particle = particles[i];
+          particle.x += particle.vx;
+          particle.y += particle.vy;
 
-        // Bounce off edges
-        if (particle.x <= 0 || particle.x >= canvas.width) {
-          particle.vx = -particle.vx;
-        }
-        if (particle.y <= 0 || particle.y >= canvas.height) {
-          particle.vy = -particle.vy;
-        }
+          if (particle.x <= 0 || particle.x >= canvas.width) {
+            particle.vx = -particle.vx;
+          }
+          if (particle.y <= 0 || particle.y >= canvas.height) {
+            particle.vy = -particle.vy;
+          }
 
-        // Draw particle
-        ctx.beginPath();
-        ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
-        ctx.fillStyle = particle.color;
-        ctx.globalAlpha = particle.opacity;
-        ctx.fill();
+          ctx.beginPath();
+          ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
+          ctx.fillStyle = particle.color;
+          ctx.globalAlpha = particle.opacity;
+          ctx.fill();
 
-        // Draw connections
-        particles.forEach((otherParticle, otherIndex) => {
-          if (index !== otherIndex) {
+          // Check each pair only once (j = i + 1) and use squared distance first
+          for (let j = i + 1; j < particles.length; j++) {
+            const otherParticle = particles[j];
             const dx = particle.x - otherParticle.x;
             const dy = particle.y - otherParticle.y;
-            const distance = Math.sqrt(dx * dx + dy * dy);
+            const distSq = dx * dx + dy * dy;
 
-            if (distance < 100) {
+            if (distSq < connectionDistanceSq) {
+              const distance = Math.sqrt(distSq);
               ctx.beginPath();
               ctx.moveTo(particle.x, particle.y);
               ctx.lineTo(otherParticle.x, otherParticle.y);
               ctx.strokeStyle = particle.color;
-              ctx.globalAlpha = (1 - distance / 100) * 0.1;
+              ctx.globalAlpha = (1 - distance / connectionDistance) * 0.1;
               ctx.lineWidth = 0.5;
               ctx.stroke();
             }
           }
-        });
-      });
+        }
+      }
 
-      requestAnimationFrame(animate);
+      animationFrameId = requestAnimationFrame(animate);
     };
 
-    animate();
+    animationFrameId = requestAnimationFrame(animate);
 
     return () => {
+      cancelAnimationFrame(animationFrameId);
       window.removeEventListener('resize', resizeCanvas);
     };
   }, []);

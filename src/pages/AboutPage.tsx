@@ -1,10 +1,10 @@
-import React, { useState } from "react";
+import React, { useState, Suspense, lazy } from "react";
 import { motion, Variants } from "framer-motion";
-
-import InteractiveJourney from "../components/InteractiveJourney";
-import InteractiveAbout from "../components/InteractiveAbout";
-import ExperienceBar from "../components/ExperienceBar";
 import {CodeIcon, Rocket, Users, BookOpen, Zap, ServerCrash, Lightbulb} from "lucide-react";
+
+const InteractiveJourney = lazy(() => import("../components/InteractiveJourney"));
+const InteractiveAbout = lazy(() => import("../components/InteractiveAbout"));
+const ExperienceBar = lazy(() => import("../components/ExperienceBar"));
 
 interface SkillIconProps {
   src: string;
@@ -164,8 +164,10 @@ const AboutPage: React.FC = () => {
 
                 {/* Optimized image with smooth loading fade-in */}
                 <motion.img
-                  src="/creator.webp"
+                  src="/developer.png"
                   alt="Dharun Kumar S H"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                   initial={{ opacity: 0, scale: 0.98, filter: "blur(6px)" }}
                   animate={
@@ -198,7 +200,7 @@ const AboutPage: React.FC = () => {
                   Dharun Kumar S H
                 </h2>
                 <p className="text-xl lg:text-[16.5px] text-slate-400 leading-relaxed font-medium">
-                  Aspiring Software Developer | Meta Certified Front-End Developer
+                  Software Developer | Meta Certified Front-End Developer
                 </p>
               </motion.div>
 
@@ -206,11 +208,12 @@ const AboutPage: React.FC = () => {
                 variants={itemVariants}
                 className="text-lg lg:text-base text-gray-300 leading-relaxed max-w-2xl"
               >
-                Meta Certified Front-End Developer and aspiring Software
-                Developer with expertise in React.js and Next.js. Passionate
-                about building modern, scalable, and user-friendly web
-                applications with clean design and efficient development
-                practices.
+                Pursuing my B.Tech. in Information Technology while gaining
+                hands-on experience in modern software development. Passionate
+                about building innovative, scalable, and high-performance
+                applications with React.js, Next.js, JavaScript, TypeScript,
+                and AI integration that solve real-world problems and deliver
+                meaningful user experiences.
               </motion.p>
 
               <motion.div
@@ -263,7 +266,9 @@ const AboutPage: React.FC = () => {
             </motion.div>
           </motion.div>
 
-          <ExperienceBar />
+          <Suspense fallback={<div className="h-48 rounded-2xl bg-gray-900/40 animate-pulse mb-12" />}>
+            <ExperienceBar />
+          </Suspense>
 
           {/* Main Content Grid */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-10 lg:gap-16 items-start">
@@ -275,7 +280,9 @@ const AboutPage: React.FC = () => {
               viewport={{ once: true }}
               className="w-full"
             >
-              <InteractiveAbout />
+              <Suspense fallback={<div className="h-64 rounded-2xl bg-gray-900/40 animate-pulse" />}>
+                <InteractiveAbout />
+              </Suspense>
             </motion.div>
 
             {/* Right Side - Interactive Journey */}
@@ -286,7 +293,9 @@ const AboutPage: React.FC = () => {
               viewport={{ once: true }}
               className="space-y-6 sm:space-y-8 lg:space-y-12"
             >
-              <InteractiveJourney />
+              <Suspense fallback={<div className="h-64 rounded-2xl bg-gray-900/40 animate-pulse" />}>
+                <InteractiveJourney />
+              </Suspense>
             </motion.div>
           </div>
 
@@ -406,9 +415,9 @@ const AboutPage: React.FC = () => {
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
             {[
-              { label: "Current Year", value: "4th Year" },
+              { label: "Current Year", value: "Final Year" },
               { label: "CGPA", value: "7.90" },
-              { label: "Programming Languages", value: "2" },
+              { label: "Programming Languages", value: "5+" },
               { label: "Open Source Contributions", value: "5+" },
             ].map((stat, index) => (
               <motion.div

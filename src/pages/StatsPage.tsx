@@ -31,6 +31,10 @@ import {
   RefreshCw,
   Filter,
   ChevronDown,
+  LayoutGrid,
+  List,
+  ArrowUpRight,
+  Sparkles,
 } from "lucide-react";
 import {
   AreaChart,
@@ -226,39 +230,53 @@ const StatCard: React.FC<{
   icon: React.ElementType;
   label: string;
   value: string | number;
+  gradient?: string;
   change?: string;
   positive?: boolean;
   delay?: number;
-}> = ({ icon: Icon, label, value, change, positive = true, delay = 0 }) => (
+}> = ({
+  icon: Icon,
+  label,
+  value,
+  gradient = "from-cyan-500 to-blue-600",
+  change,
+  positive = true,
+  delay = 0,
+}) => (
   <motion.div
-    initial={{ opacity: 0, scale: 0.9 }}
+    initial={{ opacity: 0, scale: 0.94 }}
     whileInView={{ opacity: 1, scale: 1 }}
     viewport={{ once: true }}
     transition={{ delay, duration: 0.3 }}
-    whileHover={{ scale: 1.03, y: -5 }}
-    className="relative group p-6 rounded-2xl bg-gray-800/50 backdrop-blur-sm border border-gray-700/50 hover:border-cyan-500/50 transition-all duration-300"
+    whileHover={{ y: -4 }}
+    className="relative group p-4 sm:p-5 rounded-2xl bg-gray-900/75 backdrop-blur-xl border border-white/10 hover:border-cyan-500/40 transition-all duration-300 shadow-lg"
   >
-    <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/5 to-violet-500/5 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-    <div className="relative z-10">
-      <div className="flex items-center justify-between mb-4">
-        <div className="p-3 rounded-xl bg-gradient-to-br from-cyan-500/20 to-violet-500/20 border border-cyan-500/20">
-          <Icon className="w-6 h-6 text-cyan-400" />
-        </div>
-        {change && (
-          <span
-            className={`text-sm font-medium flex items-center gap-1 ${
-              positive ? "text-green-400" : "text-red-400"
-            }`}
-          >
-            <TrendingUp className={`w-4 h-4 ${!positive && "rotate-180"}`} />
-            {change}
-          </span>
-        )}
+    <div className="flex items-center gap-3.5 sm:gap-4">
+      <div
+        className={`w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br ${gradient} flex items-center justify-center shrink-0 shadow-md`}
+      >
+        <Icon className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
       </div>
-      <h3 className="text-3xl font-bold bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent mb-1">
-        {typeof value === "number" ? value.toLocaleString() : value}
-      </h3>
-      <p className="text-gray-400 text-sm font-medium">{label}</p>
+      <div className="min-w-0 flex-1">
+        <div className="flex items-center justify-between gap-1">
+          <h3 className="text-xl sm:text-2xl font-bold text-white leading-none">
+            {typeof value === "number" ? value.toLocaleString() : value}
+          </h3>
+          {change && (
+            <span
+              className={`text-xs font-medium flex items-center gap-0.5 ${
+                positive ? "text-green-400" : "text-red-400"
+              }`}
+            >
+              <TrendingUp className={`w-3.5 h-3.5 ${!positive && "rotate-180"}`} />
+              {change}
+            </span>
+          )}
+        </div>
+        <p className="text-gray-400 text-xs sm:text-sm font-medium mt-1 truncate">
+          {label}
+        </p>
+      </div>
     </div>
   </motion.div>
 );
@@ -275,10 +293,12 @@ const ChartCard: React.FC<{
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true }}
     transition={{ duration: 0.4 }}
-    className={`p-6 rounded-2xl bg-gray-800/50 backdrop-blur-sm border border-gray-700/50 hover:border-cyan-500/30 transition-all duration-300 ${className}`}
+    className={`p-5 sm:p-6 rounded-2xl bg-gray-900/75 backdrop-blur-xl border border-white/10 hover:border-cyan-500/35 transition-all duration-300 shadow-xl ${className}`}
   >
-    <h3 className="text-xl font-bold text-white mb-6 flex items-center gap-2">
-      <Icon className="w-5 h-5 text-cyan-400" />
+    <h3 className="text-lg sm:text-xl font-bold text-white mb-5 flex items-center gap-2.5">
+      <span className="p-2 rounded-lg bg-cyan-500/10 border border-cyan-500/20">
+        <Icon className="w-4 h-4 sm:w-5 sm:h-5 text-cyan-400" />
+      </span>
       {title}
     </h3>
     {children}
@@ -414,6 +434,8 @@ const StatsPage: React.FC = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [searchQuery, setSearchQuery] = useState("");
   const [visibilityFilter, setVisibilityFilter] = useState<"all" | "public" | "private">("all");
+  const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
+  const [sortBy, setSortBy] = useState<"updated" | "stars">("updated");
   const [isFilterDropdownOpen, setIsFilterDropdownOpen] = useState(false);
   const filterDropdownRef = useRef<HTMLDivElement>(null);
   const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
@@ -439,7 +461,7 @@ const StatsPage: React.FC = () => {
   useEffect(() => {
     const handleResize = () => setIsMobile(window.innerWidth < 640);
     handleResize();
-    window.addEventListener("resize", handleResize);
+    window.addEventListener("resize", handleResize, { passive: true });
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
@@ -634,21 +656,27 @@ const StatsPage: React.FC = () => {
       repos = repos.filter((repo) => repo.isPrivate);
     }
 
-    if (!searchQuery.trim()) return repos;
-    const query = searchQuery.toLowerCase().trim();
-    return repos.filter(
-      (repo) =>
-        repo.name.toLowerCase().includes(query) ||
-        repo.description.toLowerCase().includes(query) ||
-        repo.language.toLowerCase().includes(query) ||
-        (repo.isPrivate ? "private" : "public").includes(query),
-    );
-  }, [githubStats, searchQuery, visibilityFilter]);
+    if (searchQuery.trim()) {
+      const query = searchQuery.toLowerCase().trim();
+      repos = repos.filter(
+        (repo) =>
+          repo.name.toLowerCase().includes(query) ||
+          repo.description.toLowerCase().includes(query) ||
+          repo.language.toLowerCase().includes(query) ||
+          (repo.isPrivate ? "private" : "public").includes(query),
+      );
+    }
 
-  // Reset to page 1 when search or visibility filter changes
+    if (sortBy === "stars") {
+      return [...repos].sort((a, b) => b.stars - a.stars);
+    }
+    return repos;
+  }, [githubStats, searchQuery, visibilityFilter, sortBy]);
+
+  // Reset to page 1 when search, visibility filter, or sort changes
   useEffect(() => {
     setCurrentPage(1);
-  }, [searchQuery, visibilityFilter]);
+  }, [searchQuery, visibilityFilter, sortBy]);
 
   const handlePageChange = (page: number) => {
     setCurrentPage(page);
@@ -658,12 +686,25 @@ const StatsPage: React.FC = () => {
     });
   };
 
-  // Get current page repos from filtered list
-  const getCurrentPageRepos = () => {
+  // Memoize current page repos and area chart data
+  const currentPageRepos = useMemo(() => {
     const startIndex = (currentPage - 1) * REPOS_PER_PAGE;
-    const endIndex = startIndex + REPOS_PER_PAGE;
-    return filteredRepos.slice(startIndex, endIndex);
-  };
+    return filteredRepos.slice(startIndex, startIndex + REPOS_PER_PAGE);
+  }, [filteredRepos, currentPage]);
+
+  const areaChartData = useMemo(() => {
+    if (!githubStats) return [];
+    const limit = isMobile ? 5 : 10;
+    const nameLimit = isMobile ? 8 : 12;
+    return githubStats.allRepos.slice(0, limit).map((repo) => ({
+      name:
+        repo.name.length > nameLimit
+          ? `${repo.name.slice(0, nameLimit)}...`
+          : repo.name,
+      stars: repo.stars,
+      forks: repo.forks,
+    }));
+  }, [githubStats, isMobile]);
 
   const totalPages = Math.ceil(filteredRepos.length / REPOS_PER_PAGE);
 
@@ -704,45 +745,45 @@ const StatsPage: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen py-20 lg:py-28">
-      {/* Hero Section */}
-      <section className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-cyan-500/10 via-transparent to-violet-500/10" />
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(6,182,212,0.1)_1px,transparent_1px),linear-gradient(90deg,rgba(6,182,212,0.1)_1px,transparent_1px)] bg-[size:50px_50px] opacity-20" />
+    <div className="min-h-screen pt-16 lg:pt-20 bg-gray-900 text-white relative overflow-hidden">
+      {/* Subtle Ambient Glows */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-24 left-10 w-72 h-72 bg-cyan-500/10 rounded-full blur-3xl" />
+        <div className="absolute bottom-40 right-10 w-96 h-96 bg-violet-500/10 rounded-full blur-3xl" />
+      </div>
 
+      {/* Hero Section */}
+      <section className="py-12 sm:py-16 lg:py-20 relative">
         <motion.div
           variants={containerVariants}
           initial="hidden"
           animate="visible"
-          className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24"
+          className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
         >
-          <motion.div variants={itemVariants} className="text-center mb-12">
-            <div className="inline-block p-1 rounded-full bg-gradient-to-r from-cyan-500 to-violet-500 mb-6">
-              <div className="bg-gray-900 rounded-full px-6 py-3">
-                <span className="text-lg font-semibold text-gray-300 flex items-center gap-2">
-                  <Github className="w-5 h-5 text-cyan-400" />
-                  GitHub Statistics
-                </span>
-              </div>
+          <motion.div variants={itemVariants} className="text-center mb-10 lg:mb-14">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/25 mb-5">
+              <Sparkles className="w-4 h-4 text-cyan-400" />
+              <span className="text-xs sm:text-sm font-semibold tracking-wide text-cyan-300 uppercase">
+                Open Source &amp; Analytics
+              </span>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight">
+            <h1 className="text-4xl sm:text-6xl lg:text-7xl font-bold mb-5 tracking-tight">
               <span className="bg-gradient-to-r from-cyan-400 via-violet-400 to-cyan-400 bg-clip-text text-transparent bg-[length:200%] animate-gradient">
                 GitHub Stats
               </span>
             </h1>
 
-            <p className="text-lg lg:text-xl text-gray-400 max-w-3xl mx-auto">
-              Insights into my open source contributions, repositories, and
-              coding activity on{" "}
-              <span className="text-white font-semibold">GitHub</span>
+            <p className="text-base sm:text-lg lg:text-xl text-gray-400 max-w-2xl mx-auto">
+              Real-time insights into my repositories, language distribution,
+              and coding activity on{" "}
+              <span className="text-white font-semibold">GitHub</span>.
             </p>
             {GITHUB_TOKEN && (
-              <div className="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-green-500/10 border border-green-500/30">
-                <div className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
-                <span className="text-green-400 text-sm font-medium">
-                  Live · Includes private repositories
+              <div className="mt-4 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30">
+                <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                <span className="text-emerald-300 text-xs sm:text-sm font-medium">
+                  Authenticated · Includes private repositories
                 </span>
               </div>
             )}
@@ -759,7 +800,7 @@ const StatsPage: React.FC = () => {
 
       {/* GitHub Stats Section */}
       {githubStats && !error && (
-        <section className="relative py-12 lg:py-16">
+        <section className="relative pb-16 lg:pb-20">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             {/* User Profile Card */}
             {githubStats.user && (
@@ -767,37 +808,50 @@ const StatsPage: React.FC = () => {
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                className="mb-12 p-6 lg:p-8 rounded-2xl bg-gray-800/50 backdrop-blur-sm border border-gray-700/50 hover:border-cyan-500/30 transition-all duration-300"
+                className="mb-8 p-6 lg:p-8 rounded-2xl bg-gray-900/75 backdrop-blur-xl border border-white/10 hover:border-cyan-500/35 transition-all duration-300 shadow-xl"
               >
-                <div className="flex flex-col md:flex-row items-center gap-6">
-                  <motion.img
-                    whileHover={{ scale: 1.05 }}
-                    src={githubStats.user.avatar_url}
-                    alt={githubStats.user.name || githubStats.user.login}
-                    loading="lazy"
-                    className="w-28 h-28 rounded-full border-4 border-cyan-500/30 shadow-lg shadow-cyan-500/20"
-                  />
-                  <div className="text-center md:text-left flex-1">
-                    <h2 className="text-2xl lg:text-3xl font-bold text-white mb-1">
-                      {githubStats.user.name || githubStats.user.login}
-                    </h2>
-                    <p className="text-cyan-400 font-medium mb-3">
-                      @{githubStats.user.login}
-                    </p>
-                    {githubStats.user.bio && (
-                      <p className="text-gray-400 mb-3">
-                        {githubStats.user.bio}
+                <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+                  <div className="flex flex-col md:flex-row items-center gap-6 text-center md:text-left">
+                    <motion.img
+                      whileHover={{ scale: 1.05 }}
+                      src={githubStats.user.avatar_url}
+                      alt={githubStats.user.name || githubStats.user.login}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl border-2 border-cyan-500/40 shadow-lg shadow-cyan-500/20 object-cover"
+                    />
+                    <div className="flex-1">
+                      <h2 className="text-2xl lg:text-3xl font-bold text-white mb-1">
+                        {githubStats.user.name || githubStats.user.login}
+                      </h2>
+                      <p className="text-cyan-400 font-medium mb-2.5">
+                        @{githubStats.user.login}
                       </p>
-                    )}
-                    <p className="text-gray-500 text-sm flex items-center justify-center md:justify-start gap-2">
-                      <Calendar className="w-4 h-4" />
-                      Member since{" "}
-                      {new Date(githubStats.user.created_at).toLocaleDateString(
-                        "en-US",
-                        { month: "long", year: "numeric" },
+                      {githubStats.user.bio && (
+                        <p className="text-gray-300 text-sm sm:text-base mb-3 max-w-2xl">
+                          {githubStats.user.bio}
+                        </p>
                       )}
-                    </p>
+                      <p className="text-gray-400 text-xs sm:text-sm flex items-center justify-center md:justify-start gap-2">
+                        <Calendar className="w-4 h-4 text-violet-400" />
+                        Member since{" "}
+                        {new Date(githubStats.user.created_at).toLocaleDateString(
+                          "en-US",
+                          { month: "long", year: "numeric" },
+                        )}
+                      </p>
+                    </div>
                   </div>
+                  <a
+                    href={githubStats.user.html_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-violet-500 text-white text-sm font-semibold shadow-lg shadow-cyan-500/20 hover:opacity-95 transition-opacity shrink-0"
+                  >
+                    <Github className="w-4 h-4" />
+                    View Profile
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
                 </div>
               </motion.div>
             )}
@@ -808,16 +862,17 @@ const StatsPage: React.FC = () => {
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true }}
-              className={`grid gap-4 lg:gap-6 mb-12 ${
+              className={`grid gap-3 sm:gap-4 lg:gap-5 mb-10 ${
                 GITHUB_TOKEN
-                  ? "grid-cols-2 lg:grid-cols-3 xl:grid-cols-6"
-                  : "grid-cols-2 lg:grid-cols-5"
+                  ? "grid-cols-2 md:grid-cols-3 xl:grid-cols-6"
+                  : "grid-cols-2 md:grid-cols-3 lg:grid-cols-5"
               }`}
             >
               <StatCard
                 icon={FolderGit2}
                 label="Public Repos"
                 value={publicRepoCount}
+                gradient="from-cyan-500 to-blue-600"
                 delay={0}
               />
               {GITHUB_TOKEN && (
@@ -825,6 +880,7 @@ const StatsPage: React.FC = () => {
                   icon={Lock}
                   label="Private Repos"
                   value={privateRepoCount}
+                  gradient="from-amber-500 to-orange-600"
                   delay={0.05}
                 />
               )}
@@ -832,25 +888,29 @@ const StatsPage: React.FC = () => {
                 icon={Star}
                 label="Total Stars"
                 value={githubStats.totalStars}
+                gradient="from-yellow-500 to-amber-600"
                 delay={0.1}
               />
               <StatCard
                 icon={GitFork}
                 label="Total Forks"
                 value={githubStats.totalForks}
-                delay={0.2}
+                gradient="from-violet-500 to-purple-600"
+                delay={0.15}
               />
               <StatCard
                 icon={Users}
                 label="Followers"
                 value={githubStats.user?.followers || 0}
-                delay={0.3}
+                gradient="from-emerald-500 to-teal-600"
+                delay={0.2}
               />
               <StatCard
                 icon={Eye}
                 label="Following"
                 value={githubStats.user?.following || 0}
-                delay={0.4}
+                gradient="from-pink-500 to-rose-600"
+                delay={0.25}
               />
             </motion.div>
 
@@ -952,16 +1012,7 @@ const StatsPage: React.FC = () => {
               className="mb-12"
             >
               <ResponsiveContainer width="100%" height={300}>
-                <AreaChart
-                  data={githubStats.allRepos.slice(0, isMobile ? 5 : 10).map((repo) => ({
-                    name:
-                      repo.name.length > (isMobile ? 8 : 12)
-                        ? repo.name.slice(0, isMobile ? 8 : 12) + "..."
-                        : repo.name,
-                    stars: repo.stars,
-                    forks: repo.forks,
-                  }))}
-                >
+                <AreaChart data={areaChartData}>
                   <defs>
                     <linearGradient id="colorStars" x1="0" y1="0" x2="0" y2="1">
                       <stop
@@ -1030,8 +1081,8 @@ const StatsPage: React.FC = () => {
                 </h3>
               </div>
 
-              {/* Search Bar & Dropdown Filter */}
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mb-6 mt-4">
+              {/* Search Bar & Controls Toolbar */}
+              <div className="flex flex-col lg:flex-row items-stretch lg:items-center gap-3 mb-6 mt-4">
                 <div className="relative flex-1 group">
                   <div className="absolute left-4 top-1/2 -translate-y-1/2 flex items-center justify-center pointer-events-none z-10">
                     <Search className="w-5 h-5 text-cyan-400 group-focus-within:text-cyan-300 transition-colors" />
@@ -1169,6 +1220,47 @@ const StatsPage: React.FC = () => {
                     )}
                   </AnimatePresence>
                 </div>
+
+                {/* Sort & View Switcher */}
+                <div className="flex items-center justify-between sm:justify-end gap-2">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setSortBy((prev) => (prev === "updated" ? "stars" : "updated"))
+                    }
+                    className="px-3.5 py-3 rounded-xl bg-gray-800/70 border border-gray-700/50 hover:border-cyan-500/50 text-xs sm:text-sm font-medium text-gray-300 hover:text-cyan-300 transition-all cursor-pointer flex items-center gap-1.5"
+                  >
+                    <Star className="w-3.5 h-3.5 text-amber-400" />
+                    <span>{sortBy === "stars" ? "Most Stars" : "Recent"}</span>
+                  </button>
+
+                  <div className="flex items-center p-1 rounded-xl bg-gray-900/70 border border-white/10">
+                    <button
+                      type="button"
+                      onClick={() => setViewMode("grid")}
+                      aria-label="Grid view"
+                      className={`p-2 rounded-lg transition-colors cursor-pointer ${
+                        viewMode === "grid"
+                          ? "bg-cyan-500/20 text-cyan-300"
+                          : "text-gray-400 hover:text-white"
+                      }`}
+                    >
+                      <LayoutGrid size={16} />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setViewMode("list")}
+                      aria-label="List view"
+                      className={`p-2 rounded-lg transition-colors cursor-pointer ${
+                        viewMode === "list"
+                          ? "bg-cyan-500/20 text-cyan-300"
+                          : "text-gray-400 hover:text-white"
+                      }`}
+                    >
+                      <List size={16} />
+                    </button>
+                  </div>
+                </div>
               </div>
 
               <p className="text-gray-500 mb-6">
@@ -1219,69 +1311,95 @@ const StatsPage: React.FC = () => {
                   </p>
                 </motion.div>
               ) : (
-                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {getCurrentPageRepos().map((repo, index) => (
+                <div
+                  className={
+                    viewMode === "grid"
+                      ? "grid md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"
+                      : "flex flex-col gap-3.5"
+                  }
+                >
+                  {currentPageRepos.map((repo, index) => (
                     <motion.a
                       key={repo.name}
                       href={repo.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      initial={{ opacity: 0, y: 20 }}
+                      initial={{ opacity: 0, y: 16 }}
                       animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: index * 0.05 }}
-                      whileHover={{ scale: 1.02, y: -5 }}
-                      className={`group p-6 rounded-2xl bg-gray-800/50 backdrop-blur-sm border transition-all duration-300 ${
+                      transition={{ delay: index * 0.04 }}
+                      whileHover={viewMode === "grid" ? { y: -5 } : { x: 4 }}
+                      className={`group rounded-2xl bg-gray-900/80 backdrop-blur-xl border transition-all duration-300 shadow-lg ${
                         repo.isPrivate
-                          ? "border-amber-500/20 hover:border-amber-500/50"
-                          : "border-gray-700/50 hover:border-cyan-500/50"
+                          ? "border-amber-500/25 hover:border-amber-400/60"
+                          : "border-white/10 hover:border-cyan-500/50"
+                      } ${
+                        viewMode === "grid"
+                          ? "p-6 flex flex-col justify-between"
+                          : "p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                       }`}
                     >
-                      <div className="flex items-start justify-between mb-3">
-                        <h4 className="text-lg font-bold text-white group-hover:text-cyan-400 transition-colors flex items-center gap-2">
-                          <FolderGit2 className="w-5 h-5 flex-shrink-0" />
-                          <span className="truncate">{repo.name}</span>
-                        </h4>
-                        <div className="flex items-center gap-2 flex-shrink-0">
-                          {repo.isPrivate ? (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-medium">
-                              <Lock className="w-3 h-3" />
-                              Private
-                            </span>
-                          ) : (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-green-500/10 border border-green-500/30 text-green-400 text-xs font-medium">
-                              <Unlock className="w-3 h-3" />
-                              Public
-                            </span>
-                          )}
-                          <ExternalLink className="w-4 h-4 text-gray-500 group-hover:text-cyan-400 transition-colors" />
+                      <div className={viewMode === "list" ? "flex-1 min-w-0" : ""}>
+                        <div className="flex items-start justify-between gap-2 mb-2.5">
+                          <h4 className="text-base sm:text-lg font-bold text-white group-hover:text-cyan-300 transition-colors flex items-center gap-2 min-w-0">
+                            <FolderGit2 className="w-4 h-4 sm:w-5 sm:h-5 text-cyan-400 flex-shrink-0" />
+                            <span className="truncate">{repo.name}</span>
+                          </h4>
+                          <div className="flex items-center gap-2 flex-shrink-0">
+                            {repo.isPrivate ? (
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-[11px] font-medium">
+                                <Lock className="w-3 h-3" />
+                                Private
+                              </span>
+                            ) : (
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-green-500/10 border border-green-500/30 text-green-400 text-[11px] font-medium">
+                                <Unlock className="w-3 h-3" />
+                                Public
+                              </span>
+                            )}
+                            <ArrowUpRight className="w-4 h-4 text-gray-500 group-hover:text-cyan-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                          </div>
                         </div>
+                        <p
+                          className={`text-gray-400 text-xs sm:text-sm ${
+                            viewMode === "grid" ? "mb-4 line-clamp-2 min-h-[40px]" : "line-clamp-1"
+                          }`}
+                        >
+                          {repo.description}
+                        </p>
                       </div>
-                      <p className="text-gray-400 text-sm mb-4 line-clamp-2 min-h-[40px]">
-                        {repo.description}
-                      </p>
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-2">
-                          <div
-                            className="w-3 h-3 rounded-full"
-                            style={{ backgroundColor: repo.languageColor }}
-                          />
-                          <span className="text-gray-400 text-sm">
-                            {repo.language}
-                          </span>
+
+                      <div
+                        className={
+                          viewMode === "grid"
+                            ? "pt-3 border-t border-white/5"
+                            : "flex items-center gap-5 shrink-0"
+                        }
+                      >
+                        <div className="flex items-center justify-between gap-4">
+                          <div className="flex items-center gap-2">
+                            <div
+                              className="w-2.5 h-2.5 rounded-full"
+                              style={{ backgroundColor: repo.languageColor }}
+                            />
+                            <span className="text-gray-300 text-xs sm:text-sm font-medium">
+                              {repo.language}
+                            </span>
+                          </div>
+                          <div className="flex items-center gap-3 text-gray-400 text-xs sm:text-sm">
+                            <span className="flex items-center gap-1">
+                              <Star className="w-3.5 h-3.5 text-amber-400" /> {repo.stars}
+                            </span>
+                            <span className="flex items-center gap-1">
+                              <GitFork className="w-3.5 h-3.5 text-cyan-400" /> {repo.forks}
+                            </span>
+                          </div>
                         </div>
-                        <div className="flex items-center gap-4 text-gray-500 text-sm">
-                          <span className="flex items-center gap-1">
-                            <Star className="w-4 h-4" /> {repo.stars}
-                          </span>
-                          <span className="flex items-center gap-1">
-                            <GitFork className="w-4 h-4" /> {repo.forks}
-                          </span>
-                        </div>
+                        {viewMode === "grid" && (
+                          <p className="text-gray-500 text-xs mt-2.5 flex items-center gap-1">
+                            <Calendar className="w-3 h-3" /> Updated {repo.updatedAt}
+                          </p>
+                        )}
                       </div>
-                      <p className="text-gray-500 text-xs mt-3 flex items-center gap-1">
-                        <Calendar className="w-3 h-3" /> Updated{" "}
-                        {repo.updatedAt}
-                      </p>
                     </motion.a>
                   ))}
                 </div>

@@ -29,10 +29,10 @@ const Footer: React.FC = () => {
     },
     {
       icon: CreditCard,
-      href: "https://dinq.me/dharunkumar",
-      label: "DinQ",
-      color: "text-gray-400",
-      bg: "gray-400",
+      href: "https://www.fiverr.com/dharunkumar",
+      label: "Fiverr",
+      color: "text-green-500",
+      bg: "green-500",
     },
   ];
 
@@ -42,6 +42,7 @@ const Footer: React.FC = () => {
       "blue-500": "#3B82F6",
       "pink-500": "#EC4899",
       "cyan-500": "#06b6d4",
+      "green-500": "#22C55E",
     };
     return colors[color] || "#4B5563";
   };
@@ -106,8 +107,7 @@ const Footer: React.FC = () => {
               />
             </div>
             <p className="text-gray-400 mb-3 sm:mb-4 max-w-md text-xs sm:text-sm md:text-base">
-              Meta Certified Frontend Developer with expertise in React.js and
-              Next.js.
+              Software Developer | Meta Certified Front-End Developer specializing in React.js, Next.js, TypeScript &amp; AI Integration.
             </p>
             <div className="flex items-center gap-2 sm:gap-3">
               {socialLinks.map((social) => (
@@ -172,7 +172,7 @@ const Footer: React.FC = () => {
                   navigator.clipboard.writeText(email);
                   toast.success("Email copied!");
                 }}
-                className="text-cyan-400 cursor-pointer font-semibold block mt-1"
+                className="text-cyan-400 cursor-pointer font-semibold block mt-1 break-all sm:break-words"
               >
                 {email}
               </a>

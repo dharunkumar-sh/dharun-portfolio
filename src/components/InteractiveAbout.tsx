@@ -8,21 +8,21 @@ const InteractiveAbout: React.FC = () => {
   const cards = [
     {
       id: "journey",
-      title: "My Journey",
+      title: "Background",
       icon: Brain,
       color: "from-cyan-400 to-blue-600",
       bgGlow: "bg-cyan-500/20",
       content: (
         <div className="space-y-4">
           <p className="text-gray-300 leading-relaxed">
-            I'm a final-year Information Technology student at Meenakshi
-            Sundararajan Engineering College and the Founder of DANK
-            Technologies. I'm passionate about building privacy-first,
-            AI-powered SaaS products and crafting scalable, user-centric web
-            applications.
+            I'm currently pursuing my B.Tech. in Information Technology at
+            Meenakshi Sundararajan Engineering College (2023–2027) while gaining
+            hands-on experience in Full Stack Development, React.js, Next.js,
+            TypeScript, and AI integration across personal and collaborative
+            projects.
           </p>
           <div className="flex flex-wrap gap-2 pt-2">
-            {["React.js", "Next.js", "AI", "SaaS", "Full Stack"].map((tag) => (
+            {["React.js", "Next.js", "TypeScript", "AI Integration", "Full Stack"].map((tag) => (
               <span
                 key={tag}
                 className="px-3 py-1 text-xs rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-500/20"
@@ -43,9 +43,10 @@ const InteractiveAbout: React.FC = () => {
       content: (
         <div className="space-y-4">
           <p className="text-gray-300 leading-relaxed">
-            I'm driven by the ambition to build privacy-first, AI-powered
-            products that solve real-world problems through thoughtful design,
-            scalable engineering, and meaningful innovation.
+            I enjoy transforming ideas into scalable, intuitive, and
+            high-performance applications while continuously exploring best
+            practices in frontend engineering, backend development, cloud
+            technologies, and AI integration.
           </p>
           <div className="flex items-center gap-3 pt-2 text-violet-300">
             <Zap size={18} />
@@ -65,9 +66,10 @@ const InteractiveAbout: React.FC = () => {
       content: (
         <div className="space-y-4">
           <p className="text-gray-300 leading-relaxed">
-            I believe great software is built on simplicity, security, and
-            scalability. Every product should solve real problems while
-            delivering intuitive and meaningful user experiences.
+            I believe great software is built on clean, maintainable code,
+            thoughtful UI/UX design, and solid architecture. Every product should
+            solve real-world problems while delivering meaningful user
+            experiences.
           </p>
           <div className="w-full bg-gray-800 rounded-full h-1.5 mt-4 overflow-hidden">
             <motion.div
@@ -82,7 +84,7 @@ const InteractiveAbout: React.FC = () => {
     },
     {
       id: "vibe",
-      title: "Founder Mode",
+      title: "Developer Mode",
       icon: Terminal,
       color: "from-emerald-400 to-teal-600",
       bgGlow: "bg-emerald-500/20",
@@ -90,14 +92,14 @@ const InteractiveAbout: React.FC = () => {
         <div className="space-y-3 font-mono text-sm">
           <div className="flex gap-2 items-center text-gray-400">
             <span className="text-emerald-400">~</span>
-            <span>./launch_startup.sh</span>
+            <span>./build_scalable_apps.sh</span>
           </div>
           <motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             className="text-emerald-300"
           >
-            &gt; Initializing DANK Technologies... ✓
+            &gt; Stack: React.js • Next.js • TypeScript • Zustand • Leaflet ✓
           </motion.p>
           <motion.p
             initial={{ opacity: 0 }}
@@ -105,8 +107,8 @@ const InteractiveAbout: React.FC = () => {
             transition={{ delay: 0.5 }}
             className="text-gray-300"
           >
-            &gt; Building privacy-first AI products, leading development, and
-            turning ideas into impactful software.
+            &gt; Integrating AI, designing APIs &amp; shipping end-to-end web
+            applications.
           </motion.p>
         </div>
       ),
@@ -114,9 +116,20 @@ const InteractiveAbout: React.FC = () => {
   ];
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-5 sm:gap-6">
+      <div className="flex items-center justify-between">
+        <div>
+          <span className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-400">
+            Profile
+          </span>
+          <h3 className="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-cyan-400 to-violet-400 bg-clip-text text-transparent mt-1">
+            Beyond the Code
+          </h3>
+        </div>
+      </div>
+
       {/* Interactive Tabs */}
-      <div className="grid grid-cols-2 gap-3 sm:gap-4">
+      <div className="grid grid-cols-2 gap-3">
         {cards.map((card) => {
           const isActive = activeCard === card.id;
           const Icon = card.icon;
@@ -169,7 +182,7 @@ const InteractiveAbout: React.FC = () => {
       </div>
 
       {/* Active Content Area */}
-      <div className="relative min-h-[220px] p-6 sm:p-8 rounded-2xl bg-gray-900/60 border border-gray-700/50 backdrop-blur-xl overflow-hidden">
+      <div className="relative min-h-[250px] p-6 sm:p-7 rounded-2xl bg-gray-900/70 border border-white/10 backdrop-blur-xl overflow-hidden shadow-2xl">
         <AnimatePresence mode="wait">
           {cards.map(
             (card) =>

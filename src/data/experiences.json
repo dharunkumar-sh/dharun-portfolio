@@ -82,19 +82,5 @@
     "logo": "certifications/logo23.png",
     "icon": "briefcase",
     "color": "from-emerald-400 to-teal-500"
-  },
-  {
-    "id": "software-development-engineer-shnoor",
-    "role": "Software Development Engineer",
-    "company": "SHNOOR INTERNATIONAL LLC",
-    "employmentType": "Internship",
-    "period": "Oct 2026 - Present",
-    "duration": "1 mo",
-    "location": "Noida, Uttar Pradesh, India",
-    "workMode": "Remote",
-    "skills": ["Software Design", "Software Industry"],
-    "logo": "certifications/logo24.png",
-    "icon": "rocket",
-    "color": "from-violet-400 to-fuchsia-500"
   }
 ]

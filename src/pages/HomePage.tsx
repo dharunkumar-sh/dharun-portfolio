@@ -1,11 +1,32 @@
-import React from "react";
+import React, { Suspense, lazy } from "react";
 import { motion, Variants } from "framer-motion";
-import { Download, ArrowRight } from "lucide-react";
-import { Link } from "react-router-dom";
+import {
+  Download,
+  ArrowRight,
+  ArrowUpRight,
+  Sparkles,
+  Rocket,
+  Cpu,
+  Trophy,
+  Briefcase,
+  User,
+  FolderGit2,
+  BadgeCheck,
+  Calendar,
+  BarChart3,
+  Mail,
+} from "lucide-react";
+import { Link, useNavigate } from "react-router-dom";
 import TypewriterEffect from "../components/TypewriterEffect";
-import { useNavigate } from "react-router-dom";
+
+const EngineeringExpertise = lazy(
+  () => import("../components/EngineeringExpertise"),
+);
+const GitHubActivity = lazy(() => import("../components/GitHubActivity"));
 
 const HomePage: React.FC = () => {
+  const navigate = useNavigate();
+
   const handleDownload = () => {
     const link = document.createElement("a");
     link.href = "/resume.pdf";
@@ -15,18 +36,113 @@ const HomePage: React.FC = () => {
     document.body.removeChild(link);
   };
 
-  const navigate = useNavigate();
-
   const typewriterWords = [
-    "Composing sleek UIs with React and Next.js...",
-    "Hooking into interactivity...",
-    "Turning components into experiences...",
-    "Writing clean JSX and TSX like poetry...",
-    "Managing state, like a boss...",
-    "Building fast, responsive apps...",
-    "Breaking the UI into reusable pieces...",
-    "Animating interfaces with Framer Motion...",
-    "Shipping pixel-perfect components...",
+    "Crafting scalable web apps with React.js, Next.js & TypeScript...",
+    "Integrating intelligent AI workflows into modern interfaces...",
+    "Engineering seamless full-stack & cross-platform experiences...",
+    "Turning complex ideas into intuitive, high-performance UIs...",
+    "Managing state with Zustand & interactive maps with Leaflet...",
+    "Designing clean architectures & pixel-perfect user journeys...",
+  ];
+
+  const stats = [
+    {
+      label: "Projects Completed",
+      value: "10+",
+      icon: Rocket,
+      gradient: "from-cyan-500 to-blue-600",
+    },
+    {
+      label: "Technologies Known",
+      value: "8+",
+      icon: Cpu,
+      gradient: "from-violet-500 to-purple-600",
+    },
+    {
+      label: "Hackathon Won",
+      value: "1",
+      icon: Trophy,
+      gradient: "from-amber-500 to-orange-600",
+    },
+    {
+      label: "Years of Experience",
+      value: "2+",
+      icon: Briefcase,
+      gradient: "from-emerald-500 to-teal-600",
+    },
+  ];
+
+  const socialLinks = [
+    {
+      icon: "/icons/github.webp",
+      href: "https://github.com/dharunkumar-sh",
+      label: "GitHub",
+    },
+    {
+      icon: "/icons/linkedin.webp",
+      href: "https://www.linkedin.com/in/dharun-kumar-sh",
+      label: "LinkedIn",
+    },
+    {
+      icon: "/icons/instagram.webp",
+      href: "https://www.instagram.com/iam.dharunkumar",
+      label: "Instagram",
+    },
+    {
+      icon: "/icons/fiverr.png",
+      href: "https://www.fiverr.com/dharunkumar",
+      label: "Fiverr",
+    },
+    {
+      icon: "/icons/x.png",
+      href: "https://x.com/DharunSH0302006",
+      label: "X",
+    },
+  ];
+
+  const exploreCards = [
+    {
+      title: "About",
+      path: "/about",
+      description: "My background, career timeline, and technical stack",
+      icon: User,
+      gradient: "from-cyan-500 to-blue-600",
+    },
+    {
+      title: "Projects",
+      path: "/projects",
+      description: "Full-stack web apps, AI integrations, and case studies",
+      icon: FolderGit2,
+      gradient: "from-violet-500 to-purple-600",
+    },
+    {
+      title: "Certifications",
+      path: "/certifications",
+      description: "Verified credentials, internships, and course honors",
+      icon: BadgeCheck,
+      gradient: "from-emerald-500 to-teal-600",
+    },
+    {
+      title: "Events",
+      path: "/events",
+      description: "Hackathons, workshops, and tech competitions",
+      icon: Calendar,
+      gradient: "from-amber-500 to-orange-600",
+    },
+    {
+      title: "Stats",
+      path: "/stats",
+      description: "Live GitHub analytics, languages, and repositories",
+      icon: BarChart3,
+      gradient: "from-sky-500 to-indigo-600",
+    },
+    {
+      title: "Contact",
+      path: "/contact",
+      description: "Get in touch for projects, roles, or collaborations",
+      icon: Mail,
+      gradient: "from-pink-500 to-rose-600",
+    },
   ];
 
   const containerVariants: Variants = {
@@ -35,200 +151,181 @@ const HomePage: React.FC = () => {
       opacity: 1,
       transition: {
         staggerChildren: 0.08,
-        delayChildren: 0.1,
+        delayChildren: 0.08,
       },
     },
   };
 
   const itemVariants: Variants = {
-    hidden: { opacity: 0, y: 20 },
+    hidden: { opacity: 0, y: 18 },
     visible: {
       opacity: 1,
       y: 0,
-      transition: {
-        duration: 0.4,
-        ease: "easeOut",
-      },
+      transition: { duration: 0.4, ease: "easeOut" },
     },
   };
 
-  const stats = [
-    { label: "Projects Completed", value: "10+" },
-    { label: "Technologies Mastered", value: "3+" },
-    { label: "Hackathon Won", value: "1" },
-    { label: "Years of Experience", value: "2+" },
-  ];
-
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen bg-gray-900 text-white relative overflow-hidden">
+      {/* Subtle Ambient Glows */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-20 left-10 w-80 h-80 bg-cyan-500/10 rounded-full blur-3xl" />
+        <div className="absolute top-1/3 right-10 w-96 h-96 bg-violet-500/10 rounded-full blur-3xl" />
+      </div>
+
       {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-16 lg:pt-20">
-        {/* Background Effects */}
-        <div className="absolute inset-0 bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-cyan-500/10 via-transparent to-violet-500/10" />
-
-        {/* Animated Grid */}
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(6,182,212,0.1)_1px,transparent_1px),linear-gradient(90deg,rgba(6,182,212,0.1)_1px,transparent_1px)] bg-[size:50px_50px] opacity-20" />
-
+      <section className="relative min-h-screen flex items-center justify-center pt-20 pb-12 px-4 sm:px-6 lg:px-8">
         <motion.div
           variants={containerVariants}
           initial="hidden"
           animate="visible"
-          className="relative z-10 text-center px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto"
+          className="relative z-10 text-center max-w-5xl mx-auto w-full"
         >
-          <motion.div variants={itemVariants} className="mb-12 lg:mb-4 lg:my-6">
-            <div className="inline-block p-1 rounded-full bg-gradient-to-r from-cyan-500 to-violet-500 mb-4">
-              <div className="bg-gray-900 rounded-full px-4 py-2 lg:px-6 lg:py-3">
-                <span className="text-sm lg:text-lg font-semibold text-gray-300">
-                  Hello, I'm
-                </span>
-              </div>
+          {/* Eyebrow Status Pill */}
+          <motion.div variants={itemVariants} className="mb-6">
+            <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/25 backdrop-blur-md">
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+              <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
+              <span className="text-xs sm:text-sm font-semibold tracking-wide text-cyan-300">
+                Hello, I&apos;m
+              </span>
             </div>
           </motion.div>
 
+          {/* Main Name Heading */}
           <motion.h1
             variants={itemVariants}
-            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold mb-6 lg:mb-8 leading-tight bg-gradient-to-r from-cyan-400 via-violet-400 to-cyan-400 bg-clip-text text-transparent bg-[length:200%] animate-gradient"
+            className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold mb-5 lg:mb-6 tracking-tight leading-tight bg-gradient-to-r from-cyan-400 via-violet-400 to-cyan-400 bg-clip-text text-transparent bg-[length:200%] animate-gradient"
           >
             Dharun Kumar S H
           </motion.h1>
 
-          <motion.div variants={itemVariants} className="mb-8 lg:mb-12">
-            <h2 className="text-xl sm:text-2xl lg:text-3xl font-semibold text-gray-300/75 mb-4 lg:mb-6">
-              Aspiring Software Developer || Meta Certified Front-End Developer
+          {/* Role & Typewriter */}
+          <motion.div variants={itemVariants} className="mb-8 lg:mb-10">
+            <h2 className="text-lg sm:text-2xl lg:text-3xl font-semibold text-gray-300/85 mb-4">
+              Software Developer | Meta Certified Front-End Developer
             </h2>
 
-            {/* Dynamic Typewriter Effect */}
-            <div className="text-lg sm:text-xl lg:text-2xl text-cyan-400 font-medium mb-6">
+            <div className="text-base sm:text-xl lg:text-2xl text-cyan-400 font-medium">
               <TypewriterEffect
                 words={typewriterWords}
-                className="min-h-[2em] flex items-center justify-center"
+                className="min-h-[2.2em] flex items-center justify-center px-2"
               />
             </div>
           </motion.div>
 
+          {/* CTA Buttons */}
           <motion.div
             variants={itemVariants}
-            className="flex flex-col sm:flex-row items-center justify-center gap-4 lg:gap-6 mb-12 lg:mb-16 px-4"
+            className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10 lg:mb-12"
           >
             <motion.button
               onClick={handleDownload}
-              whileHover={{
-                scale: 1.05,
-                boxShadow: "0 0 25px rgba(6,182,212,0.5)",
-              }}
-              whileTap={{ scale: 0.95 }}
-              className="flex items-center gap-2 px-6 lg:px-8 py-3 lg:py-4 bg-gradient-to-r from-purple-700 via-pink-600 to-violet-700 text-white font-semibold rounded-full hover:from-pink-600 hover:to-violet-700 transition-all duration-300"
+              whileHover={{ scale: 1.04 }}
+              whileTap={{ scale: 0.96 }}
+              className="w-full sm:w-auto flex items-center justify-center gap-2.5 px-7 py-3.5 bg-gradient-to-r from-cyan-500 to-violet-500 text-white font-semibold rounded-xl shadow-lg shadow-cyan-500/25 hover:opacity-95 transition-all duration-300 cursor-pointer"
             >
-              <Download size={20} />
+              <Download size={18} />
               Download Resume
             </motion.button>
             <motion.button
               onClick={() => navigate("/about")}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="flex items-center gap-2 px-6 lg:px-8 py-3 lg:py-4 border-2 border-cyan-500/50 text-cyan-400 font-semibold rounded-full hover:bg-cyan-500/10 transition-all duration-300"
+              whileHover={{ scale: 1.04 }}
+              whileTap={{ scale: 0.96 }}
+              className="w-full sm:w-auto flex items-center justify-center gap-2.5 px-7 py-3.5 bg-gray-900/70 border border-white/15 hover:border-cyan-500/50 text-cyan-300 font-semibold rounded-xl hover:bg-cyan-500/10 backdrop-blur-xl transition-all duration-300 cursor-pointer"
             >
               View More
-              <ArrowRight size={20} />
+              <ArrowRight size={18} />
             </motion.button>
           </motion.div>
 
+          {/* Social Links */}
           <motion.div
             variants={itemVariants}
-            className="flex items-center justify-center gap-4 lg:gap-6 mb-12 lg:mb-16"
+            className="flex flex-wrap items-center justify-center gap-3.5 sm:gap-5"
           >
-            {[
-              {
-                icon: "/icons/github.webp",
-                href: "https://github.com/dharunkumar-sh",
-                label: "GitHub",
-              },
-              {
-                icon: "/icons/linkedin.webp",
-                href: "https://www.linkedin.com/in/dharun-kumar-sh",
-                label: "LinkedIn",
-              },
-              {
-                icon: "/icons/instagram.webp",
-                href: "https://www.instagram.com/iam.dharunkumar",
-                label: "Instagram",
-              },
-              {
-                icon: "/icons/dinq.webp",
-                href: "https://dinq.me/dharunkumar",
-                label: "DinQ",
-              },
-              {
-                icon: "/icons/topmate.webp",
-                href: "https://topmate.io/dharun_kumar_s_h/",
-                label: "TopMate",
-              },
-            ].map(({ icon, href, label }) => (
-              <motion.div
+            {socialLinks.map(({ icon, href, label }) => (
+              <motion.a
                 key={label}
-                onClick={() => window.open(href, "_blank")}
-                whileHover={{ scale: 1.2, y: -5 }}
-                whileTap={{ scale: 0.9 }}
-                className="relative group p-3 lg:p-4 rounded-xl cursor-pointer bg-gray-800/50 border border-gray-700 hover:border-cyan-500/50 hover:bg-cyan-500/10 transition-all duration-300 shadow-lg shadow-black/10"
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={label}
+                whileHover={{ scale: 1.15, y: -4 }}
+                whileTap={{ scale: 0.92 }}
+                className="relative group p-3 lg:p-3.5 rounded-xl cursor-pointer bg-gray-900/80 border border-white/10 hover:border-cyan-500/50 hover:bg-cyan-500/10 transition-all duration-300 shadow-lg shadow-black/20 backdrop-blur-xl"
               >
-                <img
-                  src={icon}
-                  alt={label}
-                  className="h-6 w-6 lg:h-7 lg:w-7 object-contain transition-transform duration-300 group-hover:scale-110"
-                />
-              </motion.div>
+                <div className="h-6 w-6 lg:h-7 lg:w-7 flex items-center justify-center overflow-hidden rounded-md">
+                  <img
+                    src={icon}
+                    alt={label}
+                    loading="lazy"
+                    decoding="async"
+                    className={`h-full w-full object-contain transition-transform duration-300 group-hover:scale-110 ${
+                      label === "X" ? "scale-125 group-hover:scale-[1.38]" : ""
+                    }`}
+                  />
+                </div>
+                <span className="absolute -bottom-9 left-1/2 -translate-x-1/2 px-2.5 py-1 rounded-lg bg-gray-900/95 backdrop-blur-md border border-cyan-500/40 text-cyan-300 text-xs font-medium whitespace-nowrap opacity-0 group-hover:opacity-100 transition-all duration-200 pointer-events-none shadow-lg shadow-cyan-500/10 z-20">
+                  {label}
+                </span>
+              </motion.a>
             ))}
           </motion.div>
         </motion.div>
       </section>
 
-      {/* Stats Section */}
-      <section className="py-16 lg:py-24 relative">
-        <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/5 to-violet-500/5" />
-
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Bento Stats Section */}
+      <section className="py-14 lg:py-20 relative z-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.4 }}
-            className="text-center mb-12 lg:mb-16"
+            className="text-center mb-10 lg:mb-12"
           >
-            <h2 className="text-3xl lg:text-5xl font-bold mb-4 lg:mb-6">
+            <h2 className="text-3xl lg:text-5xl font-bold mb-3">
               <span className="bg-gradient-to-r from-cyan-400 to-violet-400 bg-clip-text text-transparent">
                 By the Numbers
               </span>
             </h2>
-            <p className="text-lg lg:text-xl text-gray-400 max-w-3xl mx-auto">
-              A glimpse into my journey as a{" "}
-              <span className="text-orange-500 font-semibold">
-                passionate developer{" "}
-              </span>
+            <p className="text-base lg:text-xl text-gray-400 max-w-2xl mx-auto">
+              A snapshot of my journey as a{" "}
+              <span className="text-cyan-400 font-semibold">
+                software developer
+              </span>{" "}
               and{" "}
-              <span className="text-yellow-500 font-semibold">
-                {" "}
+              <span className="text-violet-400 font-semibold">
                 engineering student
               </span>
+              .
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
             {stats.map((stat, index) => (
               <motion.div
                 key={stat.label}
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: index * 0.04, duration: 0.3 }}
-                whileHover={{ scale: 1.05, y: -5 }}
-                className="text-center p-6 lg:p-8 rounded-2xl bg-gray-800/50 backdrop-blur-sm border border-gray-700/50 hover:border-cyan-500/50 transition-all duration-300"
+                transition={{ delay: index * 0.05, duration: 0.35 }}
+                whileHover={{ y: -4 }}
+                className="flex items-center gap-3.5 sm:gap-4 p-4 sm:p-5 rounded-2xl bg-gray-900/75 border border-white/10 backdrop-blur-xl hover:border-cyan-500/40 transition-all duration-300 shadow-lg"
               >
-                <div className="text-3xl lg:text-5xl font-bold bg-gradient-to-r from-cyan-400 to-violet-400 bg-clip-text text-transparent mb-2 lg:mb-4">
-                  {stat.value}
+                <div
+                  className={`w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br ${stat.gradient} flex items-center justify-center shrink-0 shadow-md`}
+                >
+                  <stat.icon className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
                 </div>
-                <div className="text-sm lg:text-base text-gray-400 font-medium">
-                  {stat.label}
+                <div className="min-w-0">
+                  <div className="text-xl sm:text-2xl font-bold text-white leading-none">
+                    {stat.value}
+                  </div>
+                  <div className="text-xs sm:text-sm text-gray-400 mt-1 truncate">
+                    {stat.label}
+                  </div>
                 </div>
               </motion.div>
             ))}
@@ -236,93 +333,76 @@ const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* Quick Navigation */}
-      <section className="py-16 lg:py-24 relative">
+      {/* Engineering Expertise Section */}
+      <Suspense fallback={<div className="h-64 max-w-7xl mx-auto px-4" />}>
+        <EngineeringExpertise />
+      </Suspense>
+
+      {/* GitHub Activity Section */}
+      <Suspense fallback={<div className="h-64 max-w-7xl mx-auto px-4" />}>
+        <GitHubActivity />
+      </Suspense>
+
+      {/* Explore My World Section */}
+      <section className="py-14 lg:py-24 relative z-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.4 }}
-            className="text-center mb-12 lg:mb-16"
+            className="text-center mb-10 lg:mb-14"
           >
-            <h2 className="text-3xl lg:text-5xl font-bold mb-4 lg:mb-6">
+            <h2 className="text-3xl lg:text-5xl font-bold mb-3">
               <span className="bg-gradient-to-r from-cyan-400 to-violet-400 bg-clip-text text-transparent">
                 Explore My World
               </span>
             </h2>
-            <p className="text-lg lg:text-xl text-gray-400 max-w-3xl mx-auto">
-              Discover my projects, achievements and events I participated in.
+            <p className="text-base lg:text-xl text-gray-400 max-w-2xl mx-auto">
+              Discover my projects, verified credentials, events, and live
+              GitHub analytics.
             </p>
           </motion.div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-            {[
-              {
-                title: "About",
-                path: "/about",
-                description: "My journey and skills",
-                icon: "👋",
-              },
-              {
-                title: "Projects",
-                path: "/projects",
-                description: "Innovative solutions",
-                icon: "🚀",
-              },
-              {
-                title: "Certifications",
-                path: "/certifications",
-                description: "Professional Achievements",
-                icon: "🏆",
-              },
-              {
-                title: "Events",
-                path: "/events",
-                description: "Hackathons & Events",
-                icon: "🎯",
-              },
-              {
-                title: "Stats",
-                path: "/stats",
-                description: "My coding journey",
-                icon: "📊",
-              },
-              {
-                title: "Contact",
-                path: "/contact",
-                description: "Let's work together",
-                icon: "✉️",
-              },
-            ].map((item, index) => (
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
+            {exploreCards.map((item, index) => (
               <motion.div
                 key={item.title}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: index * 0.05, duration: 0.3 }}
-                whileHover={{ scale: 1.05, y: -10 }}
-                className="group"
+                transition={{ delay: index * 0.05, duration: 0.35 }}
+                whileHover={{ y: -6 }}
+                className="group relative"
               >
+                <div className="absolute -inset-[1px] bg-gradient-to-r from-cyan-500 to-violet-500 rounded-2xl opacity-0 group-hover:opacity-35 blur-sm transition-opacity duration-300" />
                 <Link
                   to={item.path}
-                  className="block p-6 lg:p-8 rounded-2xl bg-gray-800/50 backdrop-blur-sm border border-gray-700/50 hover:border-cyan-500/50 transition-all duration-300 h-full"
+                  className="relative flex flex-col justify-between p-6 lg:p-7 rounded-2xl bg-gray-900/80 backdrop-blur-xl border border-white/10 group-hover:border-cyan-500/40 transition-all duration-300 h-full shadow-xl"
                 >
-                  <div className="text-4xl lg:text-5xl mb-4 lg:mb-6 group-hover:scale-110 transition-transform duration-300">
-                    {item.icon}
+                  <div>
+                    <div className="flex items-start justify-between gap-3 mb-5">
+                      <div
+                        className={`w-12 h-12 rounded-xl bg-gradient-to-br ${item.gradient} flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform duration-300`}
+                      >
+                        <item.icon className="w-6 h-6 text-white" />
+                      </div>
+                      <ArrowUpRight className="w-5 h-5 text-gray-500 group-hover:text-cyan-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </div>
+                    <h3 className="text-xl lg:text-2xl font-bold text-white mb-2 group-hover:text-cyan-300 transition-colors">
+                      {item.title}
+                    </h3>
+                    <p className="text-sm text-gray-400 group-hover:text-gray-300 transition-colors leading-relaxed">
+                      {item.description}
+                    </p>
                   </div>
-                  <h3 className="text-xl lg:text-2xl font-bold text-white mb-2 lg:mb-3 group-hover:text-cyan-400 transition-colors">
-                    {item.title}
-                  </h3>
-                  <p className="text-gray-400 group-hover:text-gray-300 transition-colors">
-                    {item.description}
-                  </p>
-                  <div className="mt-4 lg:mt-6 flex items-center text-cyan-400 group-hover:text-violet-400 transition-colors">
-                    <span className="text-sm lg:text-base font-medium">
-                      Explore
+
+                  <div className="mt-5 pt-4 border-t border-white/5 flex items-center text-cyan-400 group-hover:text-cyan-300 transition-colors">
+                    <span className="text-xs sm:text-sm font-semibold">
+                      Explore {item.title}
                     </span>
                     <ArrowRight
-                      size={16}
+                      size={15}
                       className="ml-2 group-hover:translate-x-1 transition-transform"
                     />
                   </div>

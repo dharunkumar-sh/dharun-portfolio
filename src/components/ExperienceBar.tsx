@@ -1,5 +1,5 @@
-import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import React, { useState, useCallback } from "react";
+import { motion, AnimatePresence, PanInfo } from "framer-motion";
 import { Briefcase, Code2, Rocket, Trophy } from "lucide-react";
 import experiences from "../data/experiences.json";
 
@@ -43,6 +43,8 @@ const CompanyLogo: React.FC<CompanyLogoProps> = ({
     <img
       src={experience.logo}
       alt={`${experience.company} logo`}
+      loading="lazy"
+      decoding="async"
       className={className}
       onError={() => setHasError(true)}
     />
@@ -58,6 +60,38 @@ const ExperienceBar: React.FC = () => {
     EXPERIENCE_DATA.length > 1
       ? `${(activeIndex / (EXPERIENCE_DATA.length - 1)) * 100}%`
       : "100%";
+
+  const handlePrev = useCallback(() => {
+    setActiveIndex((prev) => Math.max(0, prev - 1));
+  }, []);
+
+  const handleNext = useCallback(() => {
+    setActiveIndex((prev) => Math.min(EXPERIENCE_DATA.length - 1, prev + 1));
+  }, []);
+
+  const handleKeyDown = useCallback(
+    (e: React.KeyboardEvent) => {
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        handlePrev();
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        handleNext();
+      }
+    },
+    [handlePrev, handleNext],
+  );
+
+  const handleDragEnd = useCallback(
+    (_: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
+      if (info.offset.x < -50 && activeIndex < EXPERIENCE_DATA.length - 1) {
+        handleNext();
+      } else if (info.offset.x > 50 && activeIndex > 0) {
+        handlePrev();
+      }
+    },
+    [activeIndex, handleNext, handlePrev],
+  );
 
   return (
     <motion.section
@@ -90,9 +124,10 @@ const ExperienceBar: React.FC = () => {
           </div>
         </div>
 
-        <div className="relative -mx-2 overflow-x-auto px-2 py-3 sm:mx-0 sm:px-0">
-          <div className="relative min-w-[48rem] px-6 pb-2 sm:min-w-0 sm:px-3">
-            <div className="absolute left-[8%] right-[8%] top-[2.25rem] h-1 -translate-y-1/2 rounded-full bg-gray-800">
+        <div className="relative py-2 sm:py-3" onKeyDown={handleKeyDown}>
+          <div className="relative px-1 sm:px-3">
+            {/* Progress Track (visible on sm+ where all 7 items sit in 1 row) */}
+            <div className="hidden sm:block absolute left-[7%] right-[7%] top-7 md:top-8 lg:top-10 h-1 -translate-y-1/2 rounded-full bg-gray-800">
               <motion.div
                 className="h-full rounded-full bg-gradient-to-r from-cyan-400 via-blue-400 to-violet-400 shadow-[0_0_14px_rgba(34,211,238,0.55)]"
                 initial={false}
@@ -101,7 +136,7 @@ const ExperienceBar: React.FC = () => {
               />
             </div>
 
-            <div className="relative grid grid-cols-7 gap-3">
+            <div className="relative grid grid-cols-3 gap-3 sm:grid-cols-6 sm:gap-2 md:gap-3">
               {EXPERIENCE_DATA.map((experience, index) => {
                 const isActive = activeIndex === index;
                 const isComplete = index <= activeIndex;
@@ -114,13 +149,17 @@ const ExperienceBar: React.FC = () => {
                     onFocus={() => setActiveIndex(index)}
                     whileHover={{ y: -3 }}
                     whileTap={{ scale: 0.95 }}
-                    className="group flex min-w-0 flex-col items-center gap-3 text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/70 focus-visible:ring-offset-4 focus-visible:ring-offset-gray-950"
+                    className="group flex min-w-0 flex-col items-center gap-2 text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/70 focus-visible:ring-offset-4 focus-visible:ring-offset-gray-950 rounded-2xl"
                     aria-label={`Show ${experience.role} at ${experience.company}`}
                     aria-pressed={isActive}
                   >
                     <span
-                      className={`relative z-10 flex h-[4.5rem] w-[4.5rem] items-center justify-center overflow-hidden rounded-2xl text-gray-600 transition-all duration-300 sm:h-20 sm:w-20 ${
-                        isComplete ? "text-white" : "group-hover:text-gray-200"
+                      className={`relative z-10 flex h-14 w-14 md:h-16 md:w-16 lg:h-20 lg:w-20 items-center justify-center overflow-hidden rounded-2xl transition-all duration-300 ${
+                        isActive
+                          ? "ring-2 ring-cyan-400 shadow-[0_0_20px_rgba(34,211,238,0.35)] scale-105 text-white"
+                          : isComplete
+                            ? "ring-1 ring-cyan-500/30 opacity-85 hover:opacity-100 text-white"
+                            : "ring-1 ring-gray-700/60 opacity-60 hover:opacity-100 text-gray-400 group-hover:text-gray-200"
                       }`}
                     >
                       <CompanyLogo
@@ -142,7 +181,11 @@ const ExperienceBar: React.FC = () => {
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -12 }}
             transition={{ duration: 0.25, ease: "easeOut" }}
-            className="mt-8 flex flex-col gap-5 rounded-3xl border border-cyan-400/15 bg-gradient-to-br from-white/[0.08] to-white/[0.02] p-5 shadow-[inset_0_1px_rgba(255,255,255,0.08)] sm:flex-row sm:items-start sm:p-6"
+            drag="x"
+            dragConstraints={{ left: 0, right: 0 }}
+            dragElastic={0.15}
+            onDragEnd={handleDragEnd}
+            className="mt-8 flex cursor-grab flex-col gap-5 rounded-3xl border border-cyan-400/15 bg-gradient-to-br from-white/[0.08] to-white/[0.02] p-5 shadow-[inset_0_1px_rgba(255,255,255,0.08)] active:cursor-grabbing sm:flex-row sm:items-start sm:p-6"
           >
             <div className="relative h-16 w-16 shrink-0 self-start overflow-hidden rounded-2xl text-white sm:h-20 sm:w-20">
               <CompanyLogo
