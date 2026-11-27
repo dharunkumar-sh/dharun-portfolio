@@ -41,7 +41,7 @@ const Navbar: React.FC = () => {
             prefetch().catch(() => { });
         }
     };
-    return (<motion.nav initial={{ y: -100 }} animate={{ y: 0 }} transition={{ duration: 0.4, ease: "easeOut" }} className={`fixed top-3 left-0 right-0 z-50 transition-all duration-300 ${scrolled
+    return (<motion.nav initial={{ y: -100 }} animate={{ y: 0 }} transition={{ duration: 0.4, ease: "easeOut" }} className={`fixed top-3 left-0 right-0 z-50 transition-colors duration-300 ${scrolled
             ? "bg-obsidian-bg/85 backdrop-blur-xl"
             : "bg-obsidian-bg/65 backdrop-blur-lg"}`}>
       <LayoutGroup id="tubelight">
