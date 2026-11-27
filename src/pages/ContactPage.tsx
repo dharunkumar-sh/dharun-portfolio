@@ -106,12 +106,12 @@ const ContactPage: React.FC = () => {
             label: "Instagram",
         },
         {
-            icon: "/icons/fiverr.png",
+            icon: "/icons/fiverr.webp",
             href: "https://www.fiverr.com/dharunkumar",
             label: "Fiverr",
         },
         {
-            icon: "/icons/x.png",
+            icon: "/icons/x.webp",
             href: "https://x.com/DharunSH0302006",
             label: "X",
         },

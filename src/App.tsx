@@ -4,7 +4,6 @@ import { motion, AnimatePresence, MotionConfig } from "framer-motion";
 import { Toaster } from "react-hot-toast";
 import Navbar from "@/components/layout/Navbar";
 import { applyPageSEO } from "@/utils/seo";
-import { usePrefetch } from "@/hooks/usePrefetch";
 const ParticleBackground = lazy(() => import("@/components/ui/ParticleBackground"));
 const HomePage = lazy(() => import("@/pages/HomePage"));
 const AboutPage = lazy(() => import("@/pages/AboutPage"));
@@ -18,7 +17,6 @@ const PageLoader = () => (<div className="min-h-screen flex items-center justify
   </div>);
 function AppContent(): JSX.Element {
     const location = useLocation();
-    usePrefetch();
     useEffect(() => {
         applyPageSEO(location.pathname);
         if (window.scrollY > 0) {
