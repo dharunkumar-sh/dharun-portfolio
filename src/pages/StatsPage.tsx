@@ -142,23 +142,23 @@ const languageColors: Record<string, string> = {
   Jupyter: "#DA5B0B",
 };
 
-// Chart Colors
+// Chart Colors (Obsidian & Electric Amber)
 const CHART_COLORS = {
-  primary: "#06b6d4",
-  secondary: "#8b5cf6",
-  tertiary: "#f59e0b",
-  quaternary: "#10b981",
+  primary: "#F0B35A",
+  secondary: "#929BAA",
+  tertiary: "#F5C47D",
+  quaternary: "#7D8796",
 };
 
 const PIE_COLORS = [
-  "#06b6d4",
-  "#8b5cf6",
-  "#f59e0b",
-  "#10b981",
-  "#ef4444",
-  "#ec4899",
-  "#3b82f6",
-  "#14b8a6",
+  "#F0B35A",
+  "#929BAA",
+  "#F5C47D",
+  "#7D8796",
+  "#D99B43",
+  "#64748B",
+  "#E5A952",
+  "#475569",
 ];
 
 // Animation variants
@@ -212,8 +212,8 @@ const CustomTooltip = ({
 }) => {
   if (active && payload && payload.length) {
     return (
-      <div className="bg-gray-800/95 backdrop-blur-sm border border-cyan-500/30 rounded-lg p-3 shadow-xl">
-        <p className="text-gray-300 font-medium mb-2">{label}</p>
+      <div className="bg-obsidian-elevated border border-obsidian-border rounded-lg p-3 shadow-xl">
+        <p className="text-obsidian-text font-medium mb-2">{label}</p>
         {payload.map((entry, index) => (
           <p key={index} className="text-sm" style={{ color: entry.color }}>
             {entry.name}: <span className="font-bold">{entry.value}</span>
@@ -238,7 +238,6 @@ const StatCard: React.FC<{
   icon: Icon,
   label,
   value,
-  gradient = "from-cyan-500 to-blue-600",
   change,
   positive = true,
   delay = 0,
@@ -249,23 +248,21 @@ const StatCard: React.FC<{
     viewport={{ once: true }}
     transition={{ delay, duration: 0.3 }}
     whileHover={{ y: -4 }}
-    className="relative group p-4 sm:p-5 rounded-2xl bg-gray-900/75 backdrop-blur-xl border border-white/10 hover:border-cyan-500/40 transition-all duration-300 shadow-lg"
+    className="relative group p-4 sm:p-5 rounded-2xl bg-obsidian-surface border border-obsidian-border hover:border-accent/50 transition-all duration-300"
   >
     <div className="flex items-center gap-3.5 sm:gap-4">
-      <div
-        className={`w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br ${gradient} flex items-center justify-center shrink-0 shadow-md`}
-      >
-        <Icon className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
+      <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-accent-subtle border border-obsidian-border shadow-md shadow-black/40 flex items-center justify-center shrink-0">
+        <Icon className="w-5 h-5 sm:w-6 sm:h-6 text-accent" />
       </div>
       <div className="min-w-0 flex-1">
         <div className="flex items-center justify-between gap-1">
-          <h3 className="text-xl sm:text-2xl font-bold text-white leading-none">
+          <h3 className="text-xl sm:text-2xl font-bold text-obsidian-text leading-none">
             {typeof value === "number" ? value.toLocaleString() : value}
           </h3>
           {change && (
             <span
               className={`text-xs font-medium flex items-center gap-0.5 ${
-                positive ? "text-green-400" : "text-red-400"
+                positive ? "text-accent" : "text-red-400"
               }`}
             >
               <TrendingUp className={`w-3.5 h-3.5 ${!positive && "rotate-180"}`} />
@@ -273,7 +270,7 @@ const StatCard: React.FC<{
             </span>
           )}
         </div>
-        <p className="text-gray-400 text-xs sm:text-sm font-medium mt-1 truncate">
+        <p className="text-obsidian-secondary text-xs sm:text-sm font-medium mt-1 truncate">
           {label}
         </p>
       </div>
@@ -293,11 +290,11 @@ const ChartCard: React.FC<{
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true }}
     transition={{ duration: 0.4 }}
-    className={`p-5 sm:p-6 rounded-2xl bg-gray-900/75 backdrop-blur-xl border border-white/10 hover:border-cyan-500/35 transition-all duration-300 shadow-xl ${className}`}
+    className={`p-5 sm:p-6 rounded-2xl bg-obsidian-surface border border-obsidian-border hover:border-accent/40 transition-all duration-300 ${className}`}
   >
-    <h3 className="text-lg sm:text-xl font-bold text-white mb-5 flex items-center gap-2.5">
-      <span className="p-2 rounded-lg bg-cyan-500/10 border border-cyan-500/20">
-        <Icon className="w-4 h-4 sm:w-5 sm:h-5 text-cyan-400" />
+    <h3 className="text-lg sm:text-xl font-bold text-obsidian-text mb-5 flex items-center gap-2.5">
+      <span className="p-2 rounded-lg bg-accent-subtle border border-obsidian-border shadow-md shadow-black/40">
+        <Icon className="w-4 h-4 sm:w-5 sm:h-5 text-accent" />
       </span>
       {title}
     </h3>
@@ -310,11 +307,11 @@ const ErrorCard: React.FC<{ message: string }> = ({ message }) => (
   <motion.div
     initial={{ opacity: 0, y: 20 }}
     animate={{ opacity: 1, y: 0 }}
-    className="p-8 rounded-2xl bg-red-500/10 border border-red-500/30 text-center"
+    className="p-8 rounded-2xl bg-obsidian-surface border border-red-500/30 text-center"
   >
     <AlertCircle className="w-12 h-12 text-red-400 mx-auto mb-4" />
     <p className="text-red-300 mb-2">{message}</p>
-    <p className="text-gray-400 text-sm">
+    <p className="text-obsidian-secondary text-sm">
       The page will automatically retry when you return to this tab
     </p>
   </motion.div>
@@ -358,7 +355,7 @@ const Pagination: React.FC<{
         whileTap={{ scale: 0.95 }}
         onClick={() => onPageChange(1)}
         disabled={currentPage === 1}
-        className="p-2 sm:p-2.5 rounded-xl bg-gray-800/60 border border-gray-700/60 text-gray-400 hover:border-cyan-500/50 hover:text-cyan-400 hover:bg-gray-800 disabled:opacity-30 disabled:cursor-not-allowed transition-all cursor-pointer"
+        className="p-2 sm:p-2.5 rounded-xl bg-obsidian-surface border border-obsidian-border text-obsidian-secondary hover:border-accent hover:text-accent hover:bg-obsidian-elevated disabled:opacity-30 disabled:cursor-not-allowed transition-all cursor-pointer"
         title="First Page"
         aria-label="First page"
       >
@@ -371,7 +368,7 @@ const Pagination: React.FC<{
         whileTap={{ scale: 0.95 }}
         onClick={() => onPageChange(currentPage - 1)}
         disabled={currentPage === 1}
-        className="p-2 sm:p-2.5 rounded-xl bg-gray-800/60 border border-gray-700/60 text-gray-400 hover:border-cyan-500/50 hover:text-cyan-400 hover:bg-gray-800 disabled:opacity-30 disabled:cursor-not-allowed transition-all cursor-pointer"
+        className="p-2 sm:p-2.5 rounded-xl bg-obsidian-surface border border-obsidian-border text-obsidian-secondary hover:border-accent hover:text-accent hover:bg-obsidian-elevated disabled:opacity-30 disabled:cursor-not-allowed transition-all cursor-pointer"
         title="Previous Page"
         aria-label="Previous page"
       >
@@ -388,10 +385,10 @@ const Pagination: React.FC<{
           disabled={page === "..."}
           className={`min-w-[36px] sm:min-w-[42px] h-9 sm:h-10 px-2 sm:px-3 rounded-xl font-medium text-xs sm:text-sm transition-all ${
             page === currentPage
-              ? "bg-gradient-to-r from-cyan-500 to-violet-500 text-white shadow-lg shadow-cyan-500/25 font-bold cursor-default"
+              ? "bg-accent text-accent-text font-bold cursor-default"
               : page === "..."
-                ? "bg-transparent text-gray-500 cursor-default"
-                : "bg-gray-800/60 border border-gray-700/60 text-gray-300 hover:border-cyan-500/50 hover:text-cyan-300 hover:bg-gray-800 cursor-pointer"
+                ? "bg-transparent text-obsidian-muted cursor-default"
+                : "bg-obsidian-surface border border-obsidian-border text-obsidian-secondary hover:border-accent hover:text-accent hover:bg-obsidian-elevated cursor-pointer"
           }`}
         >
           {page}
@@ -404,7 +401,7 @@ const Pagination: React.FC<{
         whileTap={{ scale: 0.95 }}
         onClick={() => onPageChange(currentPage + 1)}
         disabled={currentPage === totalPages}
-        className="p-2 sm:p-2.5 rounded-xl bg-gray-800/60 border border-gray-700/60 text-gray-400 hover:border-cyan-500/50 hover:text-cyan-400 hover:bg-gray-800 disabled:opacity-30 disabled:cursor-not-allowed transition-all cursor-pointer"
+        className="p-2 sm:p-2.5 rounded-xl bg-obsidian-surface border border-obsidian-border text-obsidian-secondary hover:border-accent hover:text-accent hover:bg-obsidian-elevated disabled:opacity-30 disabled:cursor-not-allowed transition-all cursor-pointer"
         title="Next Page"
         aria-label="Next page"
       >
@@ -417,7 +414,7 @@ const Pagination: React.FC<{
         whileTap={{ scale: 0.95 }}
         onClick={() => onPageChange(totalPages)}
         disabled={currentPage === totalPages}
-        className="p-2 sm:p-2.5 rounded-xl bg-gray-800/60 border border-gray-700/60 text-gray-400 hover:border-cyan-500/50 hover:text-cyan-400 hover:bg-gray-800 disabled:opacity-30 disabled:cursor-not-allowed transition-all cursor-pointer"
+        className="p-2 sm:p-2.5 rounded-xl bg-obsidian-surface border border-obsidian-border text-obsidian-secondary hover:border-accent hover:text-accent hover:bg-obsidian-elevated disabled:opacity-30 disabled:cursor-not-allowed transition-all cursor-pointer"
         title="Last Page"
         aria-label="Last page"
       >
@@ -730,28 +727,22 @@ const StatsPage: React.FC = () => {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-900">
+      <div className="min-h-screen flex items-center justify-center bg-obsidian-bg">
         <div className="text-center">
           <motion.div
             animate={{ rotate: 360 }}
             transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
-            className="w-16 h-16 border-4 border-cyan-500 border-t-transparent rounded-full mx-auto mb-4"
+            className="w-16 h-16 border-4 border-accent border-t-transparent rounded-full mx-auto mb-4"
           />
-          <p className="text-gray-400 text-lg">Fetching data from GitHub...</p>
-          <p className="text-gray-500 text-sm mt-2">@{GITHUB_USERNAME}</p>
+          <p className="text-obsidian-secondary text-lg">Fetching data from GitHub...</p>
+          <p className="text-obsidian-muted text-sm mt-2">@{GITHUB_USERNAME}</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen pt-16 lg:pt-20 bg-gray-900 text-white relative overflow-hidden">
-      {/* Subtle Ambient Glows */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-24 left-10 w-72 h-72 bg-cyan-500/10 rounded-full blur-3xl" />
-        <div className="absolute bottom-40 right-10 w-96 h-96 bg-violet-500/10 rounded-full blur-3xl" />
-      </div>
-
+    <div className="min-h-screen pt-16 lg:pt-20 bg-obsidian-bg text-obsidian-text relative overflow-hidden">
       {/* Hero Section */}
       <section className="py-12 sm:py-16 lg:py-20 relative">
         <motion.div
@@ -761,28 +752,26 @@ const StatsPage: React.FC = () => {
           className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
         >
           <motion.div variants={itemVariants} className="text-center mb-10 lg:mb-14">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/25 mb-5">
-              <Sparkles className="w-4 h-4 text-cyan-400" />
-              <span className="text-xs sm:text-sm font-semibold tracking-wide text-cyan-300 uppercase">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-accent-subtle border border-obsidian-border shadow-md shadow-black/40 mb-5">
+              <Sparkles className="w-4 h-4 text-accent" />
+              <span className="text-xs sm:text-sm font-semibold tracking-wide text-accent uppercase">
                 Open Source &amp; Analytics
               </span>
             </div>
 
-            <h1 className="text-4xl sm:text-6xl lg:text-7xl font-bold mb-5 tracking-tight">
-              <span className="bg-gradient-to-r from-cyan-400 via-violet-400 to-cyan-400 bg-clip-text text-transparent bg-[length:200%] animate-gradient">
-                GitHub Stats
-              </span>
+            <h1 className="text-4xl sm:text-6xl lg:text-7xl font-bold mb-5 tracking-tight text-obsidian-text">
+              GitHub <span className="text-accent">Stats</span>
             </h1>
 
-            <p className="text-base sm:text-lg lg:text-xl text-gray-400 max-w-2xl mx-auto">
+            <p className="text-base sm:text-lg lg:text-xl text-obsidian-secondary max-w-2xl mx-auto">
               Real-time insights into my repositories, language distribution,
               and coding activity on{" "}
-              <span className="text-white font-semibold">GitHub</span>.
+              <span className="text-obsidian-text font-semibold">GitHub</span>.
             </p>
             {GITHUB_TOKEN && (
-              <div className="mt-4 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30">
-                <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                <span className="text-emerald-300 text-xs sm:text-sm font-medium">
+              <div className="mt-4 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-accent-subtle border border-obsidian-border shadow-md shadow-black/40">
+                <div className="w-2 h-2 rounded-full bg-accent animate-pulse" />
+                <span className="text-accent text-xs sm:text-sm font-medium">
                   Authenticated · Includes private repositories
                 </span>
               </div>
@@ -808,7 +797,7 @@ const StatsPage: React.FC = () => {
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                className="mb-8 p-6 lg:p-8 rounded-2xl bg-gray-900/75 backdrop-blur-xl border border-white/10 hover:border-cyan-500/35 transition-all duration-300 shadow-xl"
+                className="mb-8 p-6 lg:p-8 rounded-2xl bg-obsidian-surface border border-obsidian-border hover:border-accent/50 transition-all duration-300"
               >
                 <div className="flex flex-col md:flex-row items-center justify-between gap-6">
                   <div className="flex flex-col md:flex-row items-center gap-6 text-center md:text-left">
@@ -818,22 +807,22 @@ const StatsPage: React.FC = () => {
                       alt={githubStats.user.name || githubStats.user.login}
                       loading="lazy"
                       decoding="async"
-                      className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl border-2 border-cyan-500/40 shadow-lg shadow-cyan-500/20 object-cover"
+                      className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl border-2 border-accent/50 object-cover"
                     />
                     <div className="flex-1">
-                      <h2 className="text-2xl lg:text-3xl font-bold text-white mb-1">
+                      <h2 className="text-2xl lg:text-3xl font-bold text-obsidian-text mb-1">
                         {githubStats.user.name || githubStats.user.login}
                       </h2>
-                      <p className="text-cyan-400 font-medium mb-2.5">
+                      <p className="text-accent font-medium mb-2.5">
                         @{githubStats.user.login}
                       </p>
                       {githubStats.user.bio && (
-                        <p className="text-gray-300 text-sm sm:text-base mb-3 max-w-2xl">
+                        <p className="text-obsidian-secondary text-sm sm:text-base mb-3 max-w-2xl">
                           {githubStats.user.bio}
                         </p>
                       )}
-                      <p className="text-gray-400 text-xs sm:text-sm flex items-center justify-center md:justify-start gap-2">
-                        <Calendar className="w-4 h-4 text-violet-400" />
+                      <p className="text-obsidian-muted text-xs sm:text-sm flex items-center justify-center md:justify-start gap-2">
+                        <Calendar className="w-4 h-4 text-accent" />
                         Member since{" "}
                         {new Date(githubStats.user.created_at).toLocaleDateString(
                           "en-US",
@@ -846,7 +835,7 @@ const StatsPage: React.FC = () => {
                     href={githubStats.user.html_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-violet-500 text-white text-sm font-semibold shadow-lg shadow-cyan-500/20 hover:opacity-95 transition-opacity shrink-0"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-accent hover:bg-accent-hover text-accent-text text-sm font-semibold transition-colors shrink-0"
                   >
                     <Github className="w-4 h-4" />
                     View Profile
@@ -958,7 +947,7 @@ const StatsPage: React.FC = () => {
                         className="w-3 h-3 rounded-full"
                         style={{ backgroundColor: lang.color }}
                       />
-                      <span className="text-gray-400 text-sm">{lang.name}</span>
+                      <span className="text-obsidian-secondary text-sm">{lang.name}</span>
                     </div>
                   ))}
                 </div>
@@ -972,15 +961,15 @@ const StatsPage: React.FC = () => {
                     layout="vertical"
                     margin={{ left: 0, right: 20 }}
                   >
-                    <CartesianGrid strokeDasharray="3 3" stroke="#374151" />
-                    <XAxis type="number" stroke="#9ca3af" fontSize={12} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#2B303B" />
+                    <XAxis type="number" stroke="#929BAA" fontSize={12} />
                     <YAxis
                       type="category"
                       dataKey="name"
-                      stroke="#9ca3af"
+                      stroke="#929BAA"
                       fontSize={11}
                       width={isMobile ? 70 : 100}
-                      tick={{ fill: "#9ca3af" }}
+                      tick={{ fill: "#929BAA" }}
                       tickFormatter={(value) => {
                         const limit = isMobile ? 8 : 15;
                         return value.length > limit ? `${value.slice(0, limit)}...` : value;
@@ -1039,9 +1028,9 @@ const StatsPage: React.FC = () => {
                       />
                     </linearGradient>
                   </defs>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#374151" />
-                  <XAxis dataKey="name" stroke="#9ca3af" fontSize={11} />
-                  <YAxis stroke="#9ca3af" fontSize={12} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#2B303B" />
+                  <XAxis dataKey="name" stroke="#929BAA" fontSize={11} />
+                  <YAxis stroke="#929BAA" fontSize={12} />
                   <Tooltip content={<CustomTooltip />} />
                   <Area
                     type="monotone"
@@ -1072,11 +1061,11 @@ const StatsPage: React.FC = () => {
               className="mb-12"
             >
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-2">
-                <h3 className="text-2xl font-bold text-white flex items-center gap-3">
-                  <GitBranch className="w-6 h-6 text-cyan-400" />
+                <h3 className="text-2xl font-bold text-obsidian-text flex items-center gap-3">
+                  <GitBranch className="w-6 h-6 text-accent" />
                   All Repositories
                   {isRefreshing && (
-                    <RefreshCw className="w-4 h-4 text-cyan-400 animate-spin" />
+                    <RefreshCw className="w-4 h-4 text-accent animate-spin" />
                   )}
                 </h3>
               </div>
@@ -1085,14 +1074,14 @@ const StatsPage: React.FC = () => {
               <div className="flex flex-col lg:flex-row items-stretch lg:items-center gap-3 mb-6 mt-4">
                 <div className="relative flex-1 group">
                   <div className="absolute left-4 top-1/2 -translate-y-1/2 flex items-center justify-center pointer-events-none z-10">
-                    <Search className="w-5 h-5 text-cyan-400 group-focus-within:text-cyan-300 transition-colors" />
+                    <Search className="w-5 h-5 text-accent group-focus-within:text-accent-hover transition-colors" />
                   </div>
                   <input
                     type="text"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search repositories by name, description, language..."
-                    className="w-full pl-12 pr-12 py-3.5 rounded-xl bg-gray-800/70 border border-gray-700/50 text-white placeholder-gray-400 focus:outline-none focus:border-cyan-500/60 focus:ring-2 focus:ring-cyan-500/20 transition-all duration-300 backdrop-blur-sm text-sm sm:text-base"
+                    className="w-full pl-12 pr-12 py-3.5 rounded-xl bg-obsidian-surface border border-obsidian-border text-obsidian-text placeholder-obsidian-muted focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/20 transition-all duration-300 text-sm sm:text-base"
                   />
                   <AnimatePresence>
                     {searchQuery && (
@@ -1101,7 +1090,7 @@ const StatsPage: React.FC = () => {
                         animate={{ opacity: 1, scale: 1 }}
                         exit={{ opacity: 0, scale: 0.8 }}
                         onClick={() => setSearchQuery("")}
-                        className="absolute right-4 top-1/2 -translate-y-1/2 p-1 rounded-full hover:bg-gray-700/50 text-gray-400 hover:text-white transition-colors cursor-pointer"
+                        className="absolute right-4 top-1/2 -translate-y-1/2 p-1 rounded-full hover:bg-obsidian-elevated text-obsidian-muted hover:text-obsidian-text transition-colors cursor-pointer"
                         aria-label="Clear search"
                       >
                         <X className="w-4 h-4" />
@@ -1115,32 +1104,32 @@ const StatsPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setIsFilterDropdownOpen((prev) => !prev)}
-                    className="w-full sm:w-auto px-4 py-3.5 rounded-xl bg-gray-800/70 border border-gray-700/50 hover:border-cyan-500/50 text-white flex items-center justify-between sm:justify-start gap-2.5 transition-all duration-300 backdrop-blur-sm cursor-pointer text-sm font-medium focus:outline-none focus:ring-2 focus:ring-cyan-500/20"
+                    className="w-full sm:w-auto px-4 py-3.5 rounded-xl bg-obsidian-surface border border-obsidian-border hover:border-accent text-obsidian-text flex items-center justify-between sm:justify-start gap-2.5 transition-all duration-300 cursor-pointer text-sm font-medium focus:outline-none focus:ring-2 focus:ring-accent/20"
                   >
                     <div className="flex items-center gap-2">
-                      <Filter className="w-4 h-4 text-cyan-400" />
-                      <span className="text-gray-400 text-xs uppercase tracking-wider hidden md:inline">
+                      <Filter className="w-4 h-4 text-accent" />
+                      <span className="text-obsidian-muted text-xs uppercase tracking-wider hidden md:inline">
                         Type:
                       </span>
-                      <span className="text-white capitalize flex items-center gap-1.5">
+                      <span className="text-obsidian-text capitalize flex items-center gap-1.5">
                         {visibilityFilter === "all" && "All Repositories"}
                         {visibilityFilter === "public" && (
                           <>
-                            <Unlock className="w-3.5 h-3.5 text-green-400" />
+                            <Unlock className="w-3.5 h-3.5 text-accent" />
                             Public
                           </>
                         )}
                         {visibilityFilter === "private" && (
                           <>
-                            <Lock className="w-3.5 h-3.5 text-amber-400" />
+                            <Lock className="w-3.5 h-3.5 text-accent" />
                             Private
                           </>
                         )}
                       </span>
                     </div>
                     <ChevronDown
-                      className={`w-4 h-4 text-gray-400 transition-transform duration-200 ${
-                        isFilterDropdownOpen ? "rotate-180 text-cyan-400" : ""
+                      className={`w-4 h-4 text-obsidian-muted transition-transform duration-200 ${
+                        isFilterDropdownOpen ? "rotate-180 text-accent" : ""
                       }`}
                     />
                   </button>
@@ -1152,7 +1141,7 @@ const StatsPage: React.FC = () => {
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: -8, scale: 0.95 }}
                         transition={{ duration: 0.15 }}
-                        className="absolute right-0 mt-2 w-full sm:w-56 p-1.5 rounded-xl bg-gray-850/95 backdrop-blur-md bg-gray-900 border border-gray-700/80 shadow-2xl z-30"
+                        className="absolute right-0 mt-2 w-full sm:w-56 p-1.5 rounded-xl bg-obsidian-elevated border border-obsidian-border shadow-2xl z-30"
                       >
                         <button
                           type="button"
@@ -1162,15 +1151,15 @@ const StatsPage: React.FC = () => {
                           }}
                           className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg text-sm transition-all duration-200 cursor-pointer ${
                             visibilityFilter === "all"
-                              ? "bg-cyan-500/15 text-cyan-300 font-semibold border border-cyan-500/30"
-                              : "text-gray-300 hover:bg-gray-800 hover:text-white"
+                              ? "bg-accent-subtle text-accent font-semibold border border-accent/40"
+                              : "text-obsidian-secondary hover:bg-obsidian-surface hover:text-obsidian-text"
                           }`}
                         >
                           <span className="flex items-center gap-2">
-                            <FolderGit2 className="w-4 h-4 text-cyan-400" />
+                            <FolderGit2 className="w-4 h-4 text-accent" />
                             All Repositories
                           </span>
-                          <span className="text-xs px-2 py-0.5 rounded-full bg-gray-800 text-gray-400 border border-gray-700">
+                          <span className="text-xs px-2 py-0.5 rounded-full bg-obsidian-surface text-obsidian-secondary border border-obsidian-border">
                             {githubStats?.allRepos.length || 0}
                           </span>
                         </button>
@@ -1183,15 +1172,15 @@ const StatsPage: React.FC = () => {
                           }}
                           className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg text-sm transition-all duration-200 cursor-pointer mt-1 ${
                             visibilityFilter === "public"
-                              ? "bg-green-500/15 text-green-300 font-semibold border border-green-500/30"
-                              : "text-gray-300 hover:bg-gray-800 hover:text-white"
+                              ? "bg-accent-subtle text-accent font-semibold border border-accent/40"
+                              : "text-obsidian-secondary hover:bg-obsidian-surface hover:text-obsidian-text"
                           }`}
                         >
                           <span className="flex items-center gap-2">
-                            <Unlock className="w-4 h-4 text-green-400" />
+                            <Unlock className="w-4 h-4 text-accent" />
                             Public Only
                           </span>
-                          <span className="text-xs px-2 py-0.5 rounded-full bg-green-500/10 text-green-400 border border-green-500/20">
+                          <span className="text-xs px-2 py-0.5 rounded-full bg-obsidian-surface text-obsidian-secondary border border-obsidian-border">
                             {publicRepoCount}
                           </span>
                         </button>
@@ -1204,15 +1193,15 @@ const StatsPage: React.FC = () => {
                           }}
                           className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg text-sm transition-all duration-200 cursor-pointer mt-1 ${
                             visibilityFilter === "private"
-                              ? "bg-amber-500/15 text-amber-300 font-semibold border border-amber-500/30"
-                              : "text-gray-300 hover:bg-gray-800 hover:text-white"
+                              ? "bg-accent-subtle text-accent font-semibold border border-accent/40"
+                              : "text-obsidian-secondary hover:bg-obsidian-surface hover:text-obsidian-text"
                           }`}
                         >
                           <span className="flex items-center gap-2">
-                            <Lock className="w-4 h-4 text-amber-400" />
+                            <Lock className="w-4 h-4 text-accent" />
                             Private Only
                           </span>
-                          <span className="text-xs px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20">
+                          <span className="text-xs px-2 py-0.5 rounded-full bg-obsidian-surface text-obsidian-secondary border border-obsidian-border">
                             {privateRepoCount}
                           </span>
                         </button>
@@ -1228,21 +1217,21 @@ const StatsPage: React.FC = () => {
                     onClick={() =>
                       setSortBy((prev) => (prev === "updated" ? "stars" : "updated"))
                     }
-                    className="px-3.5 py-3 rounded-xl bg-gray-800/70 border border-gray-700/50 hover:border-cyan-500/50 text-xs sm:text-sm font-medium text-gray-300 hover:text-cyan-300 transition-all cursor-pointer flex items-center gap-1.5"
+                    className="px-3.5 py-3 rounded-xl bg-obsidian-surface border border-obsidian-border hover:border-accent text-xs sm:text-sm font-medium text-obsidian-secondary hover:text-accent transition-all cursor-pointer flex items-center gap-1.5"
                   >
-                    <Star className="w-3.5 h-3.5 text-amber-400" />
+                    <Star className="w-3.5 h-3.5 text-accent" />
                     <span>{sortBy === "stars" ? "Most Stars" : "Recent"}</span>
                   </button>
 
-                  <div className="flex items-center p-1 rounded-xl bg-gray-900/70 border border-white/10">
+                  <div className="flex items-center p-1 rounded-xl bg-obsidian-surface border border-obsidian-border">
                     <button
                       type="button"
                       onClick={() => setViewMode("grid")}
                       aria-label="Grid view"
                       className={`p-2 rounded-lg transition-colors cursor-pointer ${
                         viewMode === "grid"
-                          ? "bg-cyan-500/20 text-cyan-300"
-                          : "text-gray-400 hover:text-white"
+                          ? "bg-accent-subtle text-accent"
+                          : "text-obsidian-muted hover:text-obsidian-text"
                       }`}
                     >
                       <LayoutGrid size={16} />
@@ -1253,8 +1242,8 @@ const StatsPage: React.FC = () => {
                       aria-label="List view"
                       className={`p-2 rounded-lg transition-colors cursor-pointer ${
                         viewMode === "list"
-                          ? "bg-cyan-500/20 text-cyan-300"
-                          : "text-gray-400 hover:text-white"
+                          ? "bg-accent-subtle text-accent"
+                          : "text-obsidian-muted hover:text-obsidian-text"
                       }`}
                     >
                       <List size={16} />
@@ -1263,16 +1252,16 @@ const StatsPage: React.FC = () => {
                 </div>
               </div>
 
-              <p className="text-gray-500 mb-6">
+              <p className="text-obsidian-muted mb-6">
                 {searchQuery ? (
                   <>
                     Found{" "}
-                    <span className="text-cyan-400 font-semibold">
+                    <span className="text-accent font-semibold">
                       {filteredRepos.length}
                     </span>{" "}
                     {filteredRepos.length === 1 ? "repository" : "repositories"}{" "}
                     matching “
-                    <span className="text-gray-300">{searchQuery}</span>”
+                    <span className="text-obsidian-text">{searchQuery}</span>”
                   </>
                 ) : (
                   <>
@@ -1287,7 +1276,7 @@ const StatsPage: React.FC = () => {
                     )}{" "}
                     of {filteredRepos.length} repositories
                     {GITHUB_TOKEN && (
-                      <span className="text-gray-600">
+                      <span className="text-obsidian-muted">
                         {" "}
                         ({publicRepoCount} public, {privateRepoCount} private)
                       </span>
@@ -1300,13 +1289,13 @@ const StatsPage: React.FC = () => {
                 <motion.div
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="text-center py-16 rounded-2xl bg-gray-800/30 border border-gray-700/30"
+                  className="text-center py-16 rounded-2xl bg-obsidian-surface border border-obsidian-border"
                 >
-                  <Search className="w-12 h-12 text-gray-600 mx-auto mb-4" />
-                  <p className="text-gray-400 text-lg mb-2">
+                  <Search className="w-12 h-12 text-obsidian-muted mx-auto mb-4" />
+                  <p className="text-obsidian-secondary text-lg mb-2">
                     No repositories found
                   </p>
-                  <p className="text-gray-500 text-sm">
+                  <p className="text-obsidian-muted text-sm">
                     Try searching with different keywords
                   </p>
                 </motion.div>
@@ -1328,10 +1317,10 @@ const StatsPage: React.FC = () => {
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: index * 0.04 }}
                       whileHover={viewMode === "grid" ? { y: -5 } : { x: 4 }}
-                      className={`group rounded-2xl bg-gray-900/80 backdrop-blur-xl border transition-all duration-300 shadow-lg ${
+                      className={`group rounded-2xl bg-obsidian-surface border transition-all duration-300 ${
                         repo.isPrivate
-                          ? "border-amber-500/25 hover:border-amber-400/60"
-                          : "border-white/10 hover:border-cyan-500/50"
+                          ? "border-accent/40 hover:border-accent"
+                          : "border-obsidian-border hover:border-accent/50"
                       } ${
                         viewMode === "grid"
                           ? "p-6 flex flex-col justify-between"
@@ -1340,27 +1329,27 @@ const StatsPage: React.FC = () => {
                     >
                       <div className={viewMode === "list" ? "flex-1 min-w-0" : ""}>
                         <div className="flex items-start justify-between gap-2 mb-2.5">
-                          <h4 className="text-base sm:text-lg font-bold text-white group-hover:text-cyan-300 transition-colors flex items-center gap-2 min-w-0">
-                            <FolderGit2 className="w-4 h-4 sm:w-5 sm:h-5 text-cyan-400 flex-shrink-0" />
+                          <h4 className="text-base sm:text-lg font-bold text-obsidian-text group-hover:text-accent transition-colors flex items-center gap-2 min-w-0">
+                            <FolderGit2 className="w-4 h-4 sm:w-5 sm:h-5 text-accent flex-shrink-0" />
                             <span className="truncate">{repo.name}</span>
                           </h4>
                           <div className="flex items-center gap-2 flex-shrink-0">
                             {repo.isPrivate ? (
-                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-[11px] font-medium">
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-accent-subtle border border-accent/40 text-accent text-[11px] font-medium">
                                 <Lock className="w-3 h-3" />
                                 Private
                               </span>
                             ) : (
-                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-green-500/10 border border-green-500/30 text-green-400 text-[11px] font-medium">
-                                <Unlock className="w-3 h-3" />
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-obsidian-elevated border border-obsidian-border text-obsidian-secondary text-[11px] font-medium">
+                                <Unlock className="w-3 h-3 text-accent" />
                                 Public
                               </span>
                             )}
-                            <ArrowUpRight className="w-4 h-4 text-gray-500 group-hover:text-cyan-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                            <ArrowUpRight className="w-4 h-4 text-obsidian-muted group-hover:text-accent transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                           </div>
                         </div>
                         <p
-                          className={`text-gray-400 text-xs sm:text-sm ${
+                          className={`text-obsidian-secondary text-xs sm:text-sm ${
                             viewMode === "grid" ? "mb-4 line-clamp-2 min-h-[40px]" : "line-clamp-1"
                           }`}
                         >
@@ -1371,7 +1360,7 @@ const StatsPage: React.FC = () => {
                       <div
                         className={
                           viewMode === "grid"
-                            ? "pt-3 border-t border-white/5"
+                            ? "pt-3 border-t border-obsidian-border"
                             : "flex items-center gap-5 shrink-0"
                         }
                       >
@@ -1381,21 +1370,21 @@ const StatsPage: React.FC = () => {
                               className="w-2.5 h-2.5 rounded-full"
                               style={{ backgroundColor: repo.languageColor }}
                             />
-                            <span className="text-gray-300 text-xs sm:text-sm font-medium">
+                            <span className="text-obsidian-text text-xs sm:text-sm font-medium">
                               {repo.language}
                             </span>
                           </div>
-                          <div className="flex items-center gap-3 text-gray-400 text-xs sm:text-sm">
+                          <div className="flex items-center gap-3 text-obsidian-secondary text-xs sm:text-sm">
                             <span className="flex items-center gap-1">
-                              <Star className="w-3.5 h-3.5 text-amber-400" /> {repo.stars}
+                              <Star className="w-3.5 h-3.5 text-accent" /> {repo.stars}
                             </span>
                             <span className="flex items-center gap-1">
-                              <GitFork className="w-3.5 h-3.5 text-cyan-400" /> {repo.forks}
+                              <GitFork className="w-3.5 h-3.5 text-obsidian-muted" /> {repo.forks}
                             </span>
                           </div>
                         </div>
                         {viewMode === "grid" && (
-                          <p className="text-gray-500 text-xs mt-2.5 flex items-center gap-1">
+                          <p className="text-obsidian-muted text-xs mt-2.5 flex items-center gap-1">
                             <Calendar className="w-3 h-3" /> Updated {repo.updatedAt}
                           </p>
                         )}
@@ -1421,7 +1410,6 @@ const StatsPage: React.FC = () => {
       {/* Coding Journey Section */}
       {githubStats && (
         <section className="relative py-16 lg:py-24">
-          <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/5 to-violet-500/5" />
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -1429,14 +1417,12 @@ const StatsPage: React.FC = () => {
               viewport={{ once: true }}
               className="text-center mb-12"
             >
-              <h2 className="text-3xl lg:text-5xl font-bold mb-6">
-                <span className="bg-gradient-to-r from-cyan-400 to-violet-400 bg-clip-text text-transparent">
-                  Coding Journey
-                </span>
+              <h2 className="text-3xl lg:text-5xl font-bold mb-6 text-obsidian-text">
+                Coding <span className="text-accent">Journey</span>
               </h2>
-              <p className="text-lg lg:text-xl text-gray-400 max-w-3xl mx-auto">
+              <p className="text-lg lg:text-xl text-obsidian-secondary max-w-3xl mx-auto">
                 A passion for code that grows stronger{" "}
-                <span className="text-cyan-400 font-semibold">every day</span>
+                <span className="text-accent font-semibold">every day</span>
               </p>
             </motion.div>
 
@@ -1447,7 +1433,6 @@ const StatsPage: React.FC = () => {
                   title: "Languages Used",
                   value: githubStats.languages.length,
                   description: "Different programming languages",
-                  color: "from-cyan-500 to-blue-500",
                 },
                 {
                   icon: Calendar,
@@ -1456,7 +1441,6 @@ const StatsPage: React.FC = () => {
                     ? new Date(githubStats.user.created_at).getFullYear()
                     : "N/A",
                   description: "Consistent coding journey",
-                  color: "from-violet-500 to-purple-500",
                 },
                 {
                   icon: FolderGit2,
@@ -1469,7 +1453,6 @@ const StatsPage: React.FC = () => {
                     privateRepoCount > 0
                       ? `${publicRepoCount} public · ${privateRepoCount} private`
                       : "Public projects on GitHub",
-                  color: "from-green-500 to-emerald-500",
                 },
               ].map((item, index) => (
                 <motion.div
@@ -1478,21 +1461,19 @@ const StatsPage: React.FC = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
-                  whileHover={{ scale: 1.05, y: -10 }}
-                  className="text-center p-8 rounded-2xl bg-gray-800/50 backdrop-blur-sm border border-gray-700/50 hover:border-cyan-500/50 transition-all duration-300"
+                  whileHover={{ scale: 1.03, y: -6 }}
+                  className="text-center p-8 rounded-2xl bg-obsidian-surface border border-obsidian-border hover:border-accent/50 transition-all duration-300"
                 >
-                  <div
-                    className={`inline-flex p-4 rounded-2xl bg-gradient-to-br ${item.color} mb-6`}
-                  >
-                    <item.icon className="w-8 h-8 text-white" />
+                  <div className="inline-flex p-4 rounded-2xl bg-accent-subtle border border-obsidian-border shadow-md shadow-black/40 mb-6">
+                    <item.icon className="w-8 h-8 text-accent" />
                   </div>
-                  <h3 className="text-3xl lg:text-4xl font-bold bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent mb-2">
+                  <h3 className="text-3xl lg:text-4xl font-bold text-obsidian-text mb-2">
                     {item.value}
                   </h3>
-                  <p className="text-lg font-semibold text-white mb-2">
+                  <p className="text-lg font-semibold text-obsidian-text mb-2">
                     {item.title}
                   </p>
-                  <p className="text-gray-400 text-sm">{item.description}</p>
+                  <p className="text-obsidian-secondary text-sm">{item.description}</p>
                 </motion.div>
               ))}
             </div>

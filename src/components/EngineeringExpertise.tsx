@@ -6,7 +6,6 @@ import {
   Layers,
   Smartphone,
   Cpu,
-  Cloud,
 } from "lucide-react";
 
 interface ExpertiseItem {
@@ -21,50 +20,42 @@ const EXPERTISE_ITEMS: ExpertiseItem[] = [
   {
     title: "Frontend Engineering",
     problemSolved:
-      "Eliminating sluggish interfaces and inconsistent UIs by engineering accessible, responsive component systems with predictable state and smooth interactions.",
-    focus: "UI/UX Systems · State Architecture · Performance",
+      "Fast, accessible interfaces built with modular components and predictable state.",
+    focus: "UI/UX Systems · State · Performance",
     icon: Layout,
-    gradient: "from-cyan-500 to-blue-600",
+    gradient: "bg-accent-subtle border border-obsidian-border shadow-md shadow-black/40 text-accent",
   },
   {
     title: "Backend Development",
     problemSolved:
-      "Solving data bottlenecks and security gaps through resilient API design, normalized database schemas, and clean server-side business logic.",
-    focus: "API Design · Database Modeling · Auth & Security",
+      "Resilient APIs, clean database schemas, and secure server-side logic.",
+    focus: "API Design · Databases · Auth & Security",
     icon: Server,
-    gradient: "from-violet-500 to-purple-600",
+    gradient: "bg-accent-subtle border border-obsidian-border shadow-md shadow-black/40 text-accent",
   },
   {
     title: "Full-Stack Architecture",
     problemSolved:
-      "Bridging product vision and production reality by delivering cohesive, end-to-end web systems that remain maintainable as teams and features grow.",
-    focus: "End-to-End Delivery · Clean Code · Scalability",
+      "Cohesive end-to-end web systems engineered to scale cleanly.",
+    focus: "End-to-End · Clean Code · Scalability",
     icon: Layers,
-    gradient: "from-emerald-500 to-teal-600",
+    gradient: "bg-accent-subtle border border-obsidian-border shadow-md shadow-black/40 text-accent",
   },
   {
     title: "Mobile App Development",
     problemSolved:
-      "Delivering consistent, native-feeling mobile experiences across devices while keeping UI responsiveness and API synchronization reliable.",
-    focus: "Cross-Platform · Mobile UX · Native Integration",
+      "Smooth, native-feeling mobile experiences with reliable API sync.",
+    focus: "Cross-Platform · Mobile UX · Native Sync",
     icon: Smartphone,
-    gradient: "from-amber-500 to-orange-600",
+    gradient: "bg-accent-subtle border border-obsidian-border shadow-md shadow-black/40 text-accent",
   },
   {
     title: "AI Integration",
     problemSolved:
-      "Turning raw data and manual workflows into intelligent, automated user experiences with practical, production-ready AI capabilities.",
-    focus: "LLM Workflows · Smart Automation · Applied AI",
+      "Intelligent, automated workflows powered by production-ready AI.",
+    focus: "LLM Workflows · Automation · Applied AI",
     icon: Cpu,
-    gradient: "from-pink-500 to-rose-600",
-  },
-  {
-    title: "Cloud Infrastructure",
-    problemSolved:
-      "Removing deployment friction and downtime with automated pipelines, reproducible environments, and edge-ready cloud hosting.",
-    focus: "CI/CD Pipelines · Cloud Hosting · Observability",
-    icon: Cloud,
-    gradient: "from-sky-500 to-indigo-600",
+    gradient: "bg-accent-subtle border border-obsidian-border shadow-md shadow-black/40 text-accent",
   },
 ];
 
@@ -79,21 +70,19 @@ const EngineeringExpertise: React.FC = () => {
           transition={{ duration: 0.4 }}
           className="text-center mb-10 lg:mb-14"
         >
-          <span className="inline-block text-xs font-bold uppercase tracking-[0.2em] text-cyan-400 mb-2">
+          <span className="inline-block text-xs font-bold uppercase tracking-[0.2em] text-accent mb-2">
             Core Capabilities
           </span>
-          <h2 className="text-3xl lg:text-5xl font-bold mb-3">
-            <span className="bg-gradient-to-r from-cyan-400 to-violet-400 bg-clip-text text-transparent">
-              Engineering Expertise
-            </span>
+          <h2 className="text-3xl lg:text-5xl font-bold mb-3 text-obsidian-text">
+            Engineering Expertise
           </h2>
-          <p className="text-base lg:text-xl text-gray-400 max-w-2xl mx-auto">
+          <p className="text-base lg:text-xl text-obsidian-secondary max-w-2xl mx-auto">
             Focused on solving real-world engineering challenges across the
             modern software lifecycle.
           </p>
         </motion.div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
+        <div className="flex flex-wrap justify-center gap-5 lg:gap-6">
           {EXPERTISE_ITEMS.map((item, index) => (
             <motion.div
               key={item.title}
@@ -102,24 +91,24 @@ const EngineeringExpertise: React.FC = () => {
               viewport={{ once: true }}
               transition={{ delay: index * 0.05, duration: 0.35 }}
               whileHover={{ y: -5 }}
-              className="group relative flex flex-col justify-between p-6 lg:p-7 rounded-2xl bg-gray-900/80 backdrop-blur-xl border border-white/10 hover:border-cyan-500/40 transition-all duration-300 shadow-xl"
+              className="group relative w-full sm:w-[calc(50%-0.625rem)] lg:w-[calc(33.333%-1rem)] flex flex-col justify-between p-6 lg:p-7 rounded-2xl bg-obsidian-surface border border-obsidian-border hover:border-accent/50 transition-all duration-300"
             >
               <div>
                 <div
-                  className={`w-11 h-11 rounded-xl bg-gradient-to-br ${item.gradient} flex items-center justify-center mb-4 shadow-md group-hover:scale-105 transition-transform duration-300`}
+                  className={`w-11 h-11 rounded-xl ${item.gradient} flex items-center justify-center mb-4 group-hover:scale-105 transition-transform duration-300`}
                 >
-                  <item.icon className="w-5 h-5 text-white" />
+                  <item.icon className="w-5 h-5 text-accent" />
                 </div>
-                <h3 className="text-lg lg:text-xl font-bold text-white mb-2 group-hover:text-cyan-300 transition-colors">
+                <h3 className="text-lg lg:text-xl font-bold text-obsidian-text mb-2 group-hover:text-accent transition-colors">
                   {item.title}
                 </h3>
-                <p className="text-sm text-gray-400 leading-relaxed mb-4">
+                <p className="text-sm text-obsidian-secondary leading-relaxed mb-4">
                   {item.problemSolved}
                 </p>
               </div>
 
-              <div className="pt-3 border-t border-white/5">
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-cyan-400/90">
+              <div className="pt-3 border-t border-obsidian-border">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-accent">
                   {item.focus}
                 </p>
               </div>

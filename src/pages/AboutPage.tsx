@@ -139,9 +139,7 @@ const AboutPage: React.FC = () => {
   return (
     <div className="min-h-screen pt-16 lg:pt-20">
       {/* Hero Section with Profile Image */}
-      <section className="py-16 lg:py-24 relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900" />
-
+      <section className="py-16 lg:py-24 relative overflow-hidden bg-obsidian-bg">
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             variants={containerVariants}
@@ -188,25 +186,23 @@ const AboutPage: React.FC = () => {
             >
               <motion.h1
                 variants={itemVariants}
-                className="text-4xl sm:text-6xl lg:text-7xl font-bold"
+                className="text-4xl sm:text-6xl lg:text-7xl font-bold text-obsidian-text"
               >
-                <span className="bg-gradient-to-r from-cyan-400 to-violet-400 bg-clip-text text-transparent">
-                  About Me
-                </span>
+                About <span className="text-accent">Me</span>
               </motion.h1>
 
               <motion.div variants={itemVariants} className="space-y-2">
-                <h2 className="text-2xl lg:text-3xl font-semibold text-white">
+                <h2 className="text-2xl lg:text-3xl font-semibold text-obsidian-text">
                   Dharun Kumar S H
                 </h2>
-                <p className="text-xl lg:text-[16.5px] text-slate-400 leading-relaxed font-medium">
+                <p className="text-xl lg:text-[16.5px] text-obsidian-secondary leading-relaxed font-medium">
                   Software Developer | Meta Certified Front-End Developer
                 </p>
               </motion.div>
 
               <motion.p
                 variants={itemVariants}
-                className="text-lg lg:text-base text-gray-300 leading-relaxed max-w-2xl"
+                className="text-lg lg:text-base text-obsidian-secondary leading-relaxed max-w-2xl"
               >
                 Pursuing my B.Tech. in Information Technology while gaining
                 hands-on experience in modern software development. Passionate
@@ -249,7 +245,7 @@ const AboutPage: React.FC = () => {
                 ].map((badge, index) => (
                   <motion.div
                     key={badge.label}
-                    className={`flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r ${badge.color} bg-opacity-20 border border-white/10 backdrop-blur-sm`}
+                    className={`flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r ${badge.color} bg-opacity-20 border border-obsidian-border shadow-md shadow-black/40 backdrop-blur-sm`}
                     whileHover={{ scale: 1.05, y: -2 }}
                     whileTap={{ scale: 0.95 }}
                     initial={{ opacity: 0, x: -20 }}
@@ -314,10 +310,10 @@ const AboutPage: React.FC = () => {
               variants={itemVariants}
               className="relative z-10 text-center mb-12 sm:mb-16"
             >
-              <h3 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-violet-400 to-fuchsia-400 mb-6 inline-block tracking-tight">
-                Developer Skills
+              <h3 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-obsidian-text mb-6 inline-block tracking-tight">
+                Developer <span className="text-accent">Skills</span>
               </h3>
-              <div className="h-1.5 w-32 bg-gradient-to-r from-cyan-500 to-violet-500 rounded-full mx-auto" />
+              <div className="h-1.5 w-32 bg-accent rounded-full mx-auto" />
             </motion.div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10 xl:gap-12 relative z-10">
@@ -332,17 +328,12 @@ const AboutPage: React.FC = () => {
                     duration: 0.7,
                     type: "spring",
                   }}
-                  className="relative group rounded-[2rem] p-6 sm:p-8 bg-gray-900/50 backdrop-blur-xl border border-gray-700/50 hover:border-cyan-500/50 shadow-[0_8px_30px_rgb(0,0,0,0.12)] hover:shadow-[0_8px_30px_rgba(6,182,212,0.15)] transition-all duration-500 flex flex-col"
+                  className="relative group rounded-[2rem] p-6 sm:p-8 bg-obsidian-surface border border-obsidian-border hover:border-accent/50 transition-all duration-500 flex flex-col"
                 >
-                  {/* Hover Gradient Background */}
-                  <div className="absolute inset-0 rounded-[2rem] bg-gradient-to-br from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
-
                   {/* Category Title */}
                   <div className="flex items-center gap-4 mb-8 relative z-10">
-                    <div
-                      className={`h-12 w-1.5 bg-gradient-to-b ${category.color} rounded-full`}
-                    />
-                    <h4 className="text-xl sm:text-2xl font-bold text-white tracking-wide">
+                    <div className="h-12 w-1.5 bg-accent rounded-full" />
+                    <h4 className="text-xl sm:text-2xl font-bold text-obsidian-text tracking-wide">
                       {category.title}
                     </h4>
                   </div>
@@ -368,11 +359,7 @@ const AboutPage: React.FC = () => {
                         className="relative group/skill flex flex-col items-center gap-2.5"
                       >
                         {/* Skill Icon Container */}
-                        <div className="relative flex justify-center items-center w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gray-800/80 border border-gray-700/50 group-hover/skill:border-cyan-400/50 shadow-inner group-hover/skill:shadow-[0_0_20px_rgba(6,182,212,0.3)] transition-all duration-300 overflow-hidden shrink-0">
-                          <div
-                            className={`absolute inset-0 bg-gradient-to-br ${category.color} opacity-0 group-hover/skill:opacity-15 transition-opacity duration-300`}
-                          />
-
+                        <div className="relative flex justify-center items-center w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-obsidian-elevated border border-obsidian-border shadow-md shadow-black/40 group-hover/skill:border-accent/60 transition-all duration-300 overflow-hidden shrink-0">
                           <SkillIcon
                             src={skill.image}
                             name={skill.name}
@@ -381,7 +368,7 @@ const AboutPage: React.FC = () => {
                         </div>
 
                         {/* Skill Name */}
-                        <span className="text-[11px] sm:text-[13px] font-medium text-gray-400 group-hover/skill:text-cyan-300 text-center transition-colors duration-300 h-8 sm:h-9 flex items-start justify-center leading-snug w-full px-0.5">
+                        <span className="text-[11px] sm:text-[13px] font-medium text-obsidian-secondary group-hover/skill:text-accent text-center transition-colors duration-300 h-8 sm:h-9 flex items-start justify-center leading-snug w-full px-0.5">
                           {skill.name}
                         </span>
                       </motion.div>
@@ -395,9 +382,7 @@ const AboutPage: React.FC = () => {
       </section>
 
       {/* Additional Stats Section */}
-      <section className="py-16 lg:py-24 relative">
-        <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/5 to-violet-500/5" />
-
+      <section className="py-16 lg:py-24 relative bg-obsidian-bg">
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -406,10 +391,8 @@ const AboutPage: React.FC = () => {
             transition={{ duration: 0.4 }}
             className="text-center mb-12 lg:mb-16"
           >
-            <h2 className="text-3xl lg:text-5xl font-bold mb-4 lg:mb-6">
-              <span className="bg-gradient-to-r from-cyan-400 to-violet-400 bg-clip-text text-transparent">
-                Quick Facts
-              </span>
+            <h2 className="text-3xl lg:text-5xl font-bold mb-4 lg:mb-6 text-obsidian-text">
+              Quick <span className="text-accent">Facts</span>
             </h2>
           </motion.div>
 
@@ -427,12 +410,12 @@ const AboutPage: React.FC = () => {
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.04, duration: 0.3 }}
                 whileHover={{ scale: 1.05, y: -5 }}
-                className="text-center p-6 lg:p-8 rounded-2xl bg-gray-800/50 backdrop-blur-sm border border-gray-700/50 hover:border-cyan-500/50 transition-all duration-300"
+                className="text-center p-6 lg:p-8 rounded-2xl bg-obsidian-surface border border-obsidian-border hover:border-accent/50 transition-all duration-300"
               >
-                <div className="text-2xl lg:text-4xl font-bold bg-gradient-to-r from-cyan-400 to-violet-400 bg-clip-text text-transparent mb-2 lg:mb-4">
+                <div className="text-2xl lg:text-4xl font-bold text-accent mb-2 lg:mb-4">
                   {stat.value}
                 </div>
-                <div className="text-sm lg:text-base text-gray-400 font-medium">
+                <div className="text-sm lg:text-base text-obsidian-secondary font-medium">
                   {stat.label}
                 </div>
               </motion.div>

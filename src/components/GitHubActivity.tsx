@@ -133,14 +133,14 @@ const GitHubActivitySkeleton: React.FC = () => (
       {[...Array(4)].map((_, i) => (
         <div
           key={i}
-          className="h-24 rounded-2xl bg-[#1b1f24] border border-white/10"
+          className="h-24 rounded-2xl bg-obsidian-surface border border-obsidian-border"
         />
       ))}
     </div>
-    <div className="h-44 rounded-2xl bg-[#1b1f24] border border-white/10" />
+    <div className="h-44 rounded-2xl bg-obsidian-surface border border-obsidian-border" />
     <div className="grid lg:grid-cols-12 gap-6">
-      <div className="lg:col-span-5 h-72 rounded-2xl bg-[#1b1f24] border border-white/10" />
-      <div className="lg:col-span-7 h-72 rounded-2xl bg-[#1b1f24] border border-white/10" />
+      <div className="lg:col-span-5 h-72 rounded-2xl bg-obsidian-surface border border-obsidian-border" />
+      <div className="lg:col-span-7 h-72 rounded-2xl bg-obsidian-surface border border-obsidian-border" />
     </div>
   </div>
 );
@@ -330,14 +330,14 @@ const GitHubActivity: React.FC = () => {
           className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10"
         >
           <div>
-            <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#52b79a] mb-2">
+            <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-accent mb-2">
               <Activity className="w-3.5 h-3.5" />
               Open Source Telemetry
             </span>
-            <h2 className="text-3xl lg:text-5xl font-bold text-white tracking-tight">
-              GitHub Activity
+            <h2 className="text-3xl lg:text-5xl font-bold text-obsidian-text tracking-tight">
+              GitHub <span className="text-accent">Activity</span>
             </h2>
-            <p className="text-sm sm:text-base text-gray-400 mt-1.5">
+            <p className="text-sm sm:text-base text-obsidian-secondary mt-1.5">
               Real contribution data, public repository metrics, and recent
               commits.
             </p>
@@ -346,7 +346,7 @@ const GitHubActivity: React.FC = () => {
           <div className="flex items-center gap-3 self-start sm:self-end">
             {data?.rateLimit.remaining !== null &&
               data?.rateLimit.remaining !== undefined && (
-                <span className="text-[11px] font-medium px-2.5 py-1 rounded-lg bg-[#1b1f24] border border-white/10 text-gray-400">
+                <span className="text-[11px] font-medium px-2.5 py-1 rounded-lg bg-obsidian-surface border border-obsidian-border text-obsidian-secondary">
                   API Quota: {data.rateLimit.remaining} left
                 </span>
               )}
@@ -355,7 +355,7 @@ const GitHubActivity: React.FC = () => {
               onClick={() => loadActivity(true)}
               disabled={isLoading}
               aria-label="Refresh GitHub activity"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#1b1f24] border border-white/10 hover:border-[#52b79a]/50 text-xs font-medium text-gray-300 hover:text-[#52b79a] transition-colors cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-obsidian-surface border border-obsidian-border hover:border-accent text-xs font-medium text-obsidian-secondary hover:text-accent transition-colors cursor-pointer disabled:opacity-50"
             >
               <RefreshCw
                 className={`w-3.5 h-3.5 ${isLoading ? "animate-spin" : ""}`}
@@ -368,13 +368,13 @@ const GitHubActivity: React.FC = () => {
         {isLoading && <GitHubActivitySkeleton />}
 
         {!isLoading && error && (
-          <div className="p-8 rounded-2xl bg-[#141619] border border-red-500/30 text-center">
+          <div className="p-8 rounded-2xl bg-obsidian-surface border border-red-500/30 text-center">
             <AlertCircle className="w-10 h-10 text-red-400 mx-auto mb-3" />
             <p className="text-red-300 font-medium mb-2">{error}</p>
             <button
               type="button"
               onClick={() => loadActivity(true)}
-              className="mt-2 px-4 py-2 rounded-xl bg-[#1b1f24] border border-white/15 text-xs font-semibold text-white hover:border-[#52b79a]/50 transition-colors cursor-pointer"
+              className="mt-2 px-4 py-2 rounded-xl bg-obsidian-elevated border border-obsidian-border text-xs font-semibold text-obsidian-text hover:border-accent transition-colors cursor-pointer"
             >
               Try Again
             </button>
@@ -409,16 +409,16 @@ const GitHubActivity: React.FC = () => {
               ].map((stat) => (
                 <div
                   key={stat.label}
-                  className="flex items-center gap-3.5 p-4 sm:p-5 rounded-2xl bg-[#141619]/90 border border-white/10 hover:border-[#52b79a]/40 transition-colors"
+                  className="flex items-center gap-3.5 p-4 sm:p-5 rounded-2xl bg-obsidian-surface border border-obsidian-border hover:border-accent/50 transition-colors"
                 >
-                  <div className="w-10 h-10 rounded-xl bg-[#1d4037]/60 border border-[#52b79a]/30 flex items-center justify-center shrink-0">
-                    <stat.icon className="w-5 h-5 text-[#52b79a]" />
+                  <div className="w-10 h-10 rounded-xl bg-accent-subtle border border-obsidian-border shadow-md shadow-black/40 flex items-center justify-center shrink-0">
+                    <stat.icon className="w-5 h-5 text-accent" />
                   </div>
                   <div className="min-w-0">
-                    <div className="text-xl sm:text-2xl font-bold text-white leading-none">
+                    <div className="text-xl sm:text-2xl font-bold text-obsidian-text leading-none">
                       {stat.value.toLocaleString()}
                     </div>
-                    <div className="text-xs text-gray-400 mt-1 truncate">
+                    <div className="text-xs text-obsidian-secondary mt-1 truncate">
                       {stat.label}
                     </div>
                   </div>
@@ -427,11 +427,11 @@ const GitHubActivity: React.FC = () => {
             </div>
 
             {/* Graphite & Muted Jade Contribution Heatmap */}
-            <div className="p-5 sm:p-6 rounded-2xl bg-[#141619]/90 border border-white/10">
+            <div className="p-5 sm:p-6 rounded-2xl bg-obsidian-surface border border-obsidian-border">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
                 <div className="flex items-center gap-2">
                   <Github className="w-4 h-4 text-[#52b79a]" />
-                  <h3 className="text-sm sm:text-base font-semibold text-white">
+                  <h3 className="text-sm sm:text-base font-semibold text-obsidian-text">
                     {data.contributionCalendar
                       ? `${data.contributionCalendar.totalContributions.toLocaleString()} contributions in the last year`
                       : "Contribution Calendar"}
@@ -444,12 +444,12 @@ const GitHubActivity: React.FC = () => {
                     {hoveredDay.date}
                   </span>
                 ) : (
-                  <div className="flex items-center gap-1.5 text-[11px] text-gray-400">
+                  <div className="flex items-center gap-1.5 text-[11px] text-obsidian-secondary">
                     <span>Less</span>
                     {JADE_LEVELS.map((color) => (
                       <span
                         key={color}
-                        className="w-3 h-3 rounded-[3px] border border-white/5"
+                        className="w-3 h-3 rounded-[3px] border border-obsidian-border/50"
                         style={{ backgroundColor: color }}
                       />
                     ))}
@@ -468,7 +468,7 @@ const GitHubActivity: React.FC = () => {
                             key={day.date}
                             onMouseEnter={() => setHoveredDay(day)}
                             onMouseLeave={() => setHoveredDay(null)}
-                            className="w-3 h-3 rounded-[3px] border border-white/5 transition-transform duration-150 hover:scale-125 cursor-pointer"
+                            className="w-3 h-3 rounded-[3px] border border-obsidian-border/40 transition-transform duration-150 hover:scale-125 cursor-pointer"
                             style={{
                               backgroundColor: getJadeColor(
                                 day.contributionCount,
@@ -483,12 +483,12 @@ const GitHubActivity: React.FC = () => {
                   </div>
                 </div>
               ) : (
-                <div className="flex items-start gap-3 p-4 rounded-xl bg-[#1b1f24] border border-white/10 text-xs sm:text-sm text-gray-400">
+                <div className="flex items-start gap-3 p-4 rounded-xl bg-obsidian-elevated border border-obsidian-border text-xs sm:text-sm text-obsidian-secondary">
                   <Info className="w-4 h-4 text-[#52b79a] shrink-0 mt-0.5" />
                   <p>
                     Real contribution heatmap data requires a server-side{" "}
                     <code className="text-[#52b79a]">GITHUB_TOKEN</code>{" "}
-                    configured for <code className="text-gray-300">/api/github-activity</code>.
+                    configured for <code className="text-obsidian-text">/api/github-activity</code>.
                     No synthetic metrics are displayed.
                   </p>
                 </div>
@@ -498,13 +498,13 @@ const GitHubActivity: React.FC = () => {
             {/* Recent Development Activity + Selected Repositories */}
             <div className="grid lg:grid-cols-12 gap-6">
               {/* Recent Activity Feed */}
-              <div className="lg:col-span-5 p-5 sm:p-6 rounded-2xl bg-[#141619]/90 border border-white/10 flex flex-col">
-                <h3 className="text-base font-bold text-white mb-4 flex items-center gap-2">
-                  <GitCommit className="w-4 h-4 text-[#52b79a]" />
+              <div className="lg:col-span-5 p-5 sm:p-6 rounded-2xl bg-obsidian-surface border border-obsidian-border flex flex-col">
+                <h3 className="text-base font-bold text-obsidian-text mb-4 flex items-center gap-2">
+                  <GitCommit className="w-4 h-4 text-accent" />
                   Recent Development Activity
                 </h3>
                 {data.recentActivity.length === 0 ? (
-                  <p className="text-sm text-gray-400">
+                  <p className="text-sm text-obsidian-secondary">
                     No recent public events found.
                   </p>
                 ) : (
@@ -515,20 +515,20 @@ const GitHubActivity: React.FC = () => {
                         href={event.repoUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group flex items-start justify-between gap-3 p-3 rounded-xl bg-[#1b1f24]/80 border border-white/5 hover:border-[#52b79a]/40 transition-colors"
+                        className="group flex items-start justify-between gap-3 p-3 rounded-xl bg-obsidian-elevated border border-obsidian-border hover:border-accent/50 transition-colors"
                       >
                         <div className="flex items-start gap-2.5 min-w-0">
-                          <GitPullRequest className="w-4 h-4 text-[#52b79a] shrink-0 mt-0.5" />
+                          <GitPullRequest className="w-4 h-4 text-accent shrink-0 mt-0.5" />
                           <div className="min-w-0">
-                            <p className="text-xs font-medium text-gray-200 group-hover:text-[#52b79a] transition-colors truncate">
+                            <p className="text-xs font-medium text-obsidian-text group-hover:text-accent transition-colors truncate">
                               {formatEventDescription(event)}
                             </p>
-                            <p className="text-[11px] text-gray-400 truncate mt-0.5">
+                            <p className="text-[11px] text-obsidian-secondary truncate mt-0.5">
                               {event.repoName}
                             </p>
                           </div>
                         </div>
-                        <span className="text-[11px] text-gray-500 shrink-0">
+                        <span className="text-[11px] text-obsidian-muted shrink-0">
                           {formatRelativeTime(event.createdAt)}
                         </span>
                       </a>
@@ -538,17 +538,17 @@ const GitHubActivity: React.FC = () => {
               </div>
 
               {/* Selected Repositories */}
-              <div className="lg:col-span-7 p-5 sm:p-6 rounded-2xl bg-[#141619]/90 border border-white/10 flex flex-col">
+              <div className="lg:col-span-7 p-5 sm:p-6 rounded-2xl bg-obsidian-surface border border-obsidian-border flex flex-col">
                 <div className="flex items-center justify-between mb-4">
-                  <h3 className="text-base font-bold text-white flex items-center gap-2">
-                    <FolderGit2 className="w-4 h-4 text-[#52b79a]" />
+                  <h3 className="text-base font-bold text-obsidian-text flex items-center gap-2">
+                    <FolderGit2 className="w-4 h-4 text-accent" />
                     Selected Public Repositories
                   </h3>
                   <a
                     href={data.profile.profileUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-xs font-medium text-[#52b79a] hover:underline flex items-center gap-1"
+                    className="text-xs font-medium text-accent hover:text-accent-hover hover:underline flex items-center gap-1"
                   >
                     @{data.profile.login}
                     <ArrowUpRight className="w-3.5 h-3.5" />
@@ -562,30 +562,30 @@ const GitHubActivity: React.FC = () => {
                       href={repo.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group flex flex-col justify-between p-4 rounded-xl bg-[#1b1f24]/80 border border-white/5 hover:border-[#52b79a]/40 transition-all"
+                      className="group flex flex-col justify-between p-4 rounded-xl bg-obsidian-elevated border border-obsidian-border hover:border-accent/50 transition-all"
                     >
                       <div>
                         <div className="flex items-start justify-between gap-2 mb-1.5">
-                          <h4 className="text-sm font-bold text-white group-hover:text-[#52b79a] transition-colors truncate">
+                          <h4 className="text-sm font-bold text-obsidian-text group-hover:text-accent transition-colors truncate">
                             {repo.name}
                           </h4>
-                          <ArrowUpRight className="w-4 h-4 text-gray-500 group-hover:text-[#52b79a] shrink-0" />
+                          <ArrowUpRight className="w-4 h-4 text-obsidian-muted group-hover:text-accent shrink-0" />
                         </div>
-                        <p className="text-xs text-gray-400 line-clamp-2 mb-3">
+                        <p className="text-xs text-obsidian-secondary line-clamp-2 mb-3">
                           {repo.description}
                         </p>
                       </div>
-                      <div className="flex items-center justify-between text-[11px] text-gray-400 pt-2 border-t border-white/5">
-                        <span className="font-medium text-gray-300">
+                      <div className="flex items-center justify-between text-[11px] text-obsidian-secondary pt-2 border-t border-obsidian-border">
+                        <span className="font-medium text-obsidian-text">
                           {repo.language}
                         </span>
                         <div className="flex items-center gap-3">
                           <span className="flex items-center gap-1">
-                            <Star className="w-3 h-3 text-[#52b79a]" />
+                            <Star className="w-3 h-3 text-accent" />
                             {repo.stars}
                           </span>
                           <span className="flex items-center gap-1">
-                            <GitFork className="w-3 h-3 text-gray-400" />
+                            <GitFork className="w-3 h-3 text-obsidian-muted" />
                             {repo.forks}
                           </span>
                         </div>

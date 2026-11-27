@@ -40,7 +40,7 @@ const ParticleBackground: React.FC = () => {
       color: string;
     }> = [];
 
-    const colors = ['#06b6d4', '#8b5cf6', '#10b981', '#f59e0b'];
+    const colors = ['#F0B35A', '#F5C47D', '#929BAA', '#2B303B'];
 
     for (let i = 0; i < maxParticles; i++) {
       particles.push({

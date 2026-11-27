@@ -14,7 +14,7 @@ const InteractiveAbout: React.FC = () => {
       bgGlow: "bg-cyan-500/20",
       content: (
         <div className="space-y-4">
-          <p className="text-gray-300 leading-relaxed">
+          <p className="text-obsidian-secondary leading-relaxed">
             I'm currently pursuing my B.Tech. in Information Technology at
             Meenakshi Sundararajan Engineering College (2023–2027) while gaining
             hands-on experience in Full Stack Development, React.js, Next.js,
@@ -25,7 +25,7 @@ const InteractiveAbout: React.FC = () => {
             {["React.js", "Next.js", "TypeScript", "AI Integration", "Full Stack"].map((tag) => (
               <span
                 key={tag}
-                className="px-3 py-1 text-xs rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-500/20"
+                className="px-3 py-1 text-xs rounded-full bg-accent-subtle text-accent border border-obsidian-border shadow-md shadow-black/40"
               >
                 {tag}
               </span>
@@ -42,13 +42,13 @@ const InteractiveAbout: React.FC = () => {
       bgGlow: "bg-violet-500/20",
       content: (
         <div className="space-y-4">
-          <p className="text-gray-300 leading-relaxed">
+          <p className="text-obsidian-secondary leading-relaxed">
             I enjoy transforming ideas into scalable, intuitive, and
             high-performance applications while continuously exploring best
             practices in frontend engineering, backend development, cloud
             technologies, and AI integration.
           </p>
-          <div className="flex items-center gap-3 pt-2 text-violet-300">
+          <div className="flex items-center gap-3 pt-2 text-accent">
             <Zap size={18} />
             <span className="text-sm font-medium">
               Building technology that matters
@@ -61,22 +61,22 @@ const InteractiveAbout: React.FC = () => {
       id: "philosophy",
       title: "Philosophy",
       icon: Heart,
-      color: "from-rose-400 to-orange-500",
-      bgGlow: "bg-rose-500/20",
+      color: "from-accent to-accent-hover",
+      bgGlow: "bg-accent-subtle",
       content: (
         <div className="space-y-4">
-          <p className="text-gray-300 leading-relaxed">
+          <p className="text-obsidian-secondary leading-relaxed">
             I believe great software is built on clean, maintainable code,
             thoughtful UI/UX design, and solid architecture. Every product should
             solve real-world problems while delivering meaningful user
             experiences.
           </p>
-          <div className="w-full bg-gray-800 rounded-full h-1.5 mt-4 overflow-hidden">
+          <div className="w-full bg-obsidian-elevated rounded-full h-1.5 mt-4 overflow-hidden">
             <motion.div
               initial={{ width: 0 }}
               animate={{ width: "100%" }}
               transition={{ duration: 1.5, delay: 0.2 }}
-              className="h-full bg-gradient-to-r from-rose-400 to-orange-500"
+              className="h-full bg-accent"
             />
           </div>
         </div>
@@ -86,18 +86,18 @@ const InteractiveAbout: React.FC = () => {
       id: "vibe",
       title: "Developer Mode",
       icon: Terminal,
-      color: "from-emerald-400 to-teal-600",
-      bgGlow: "bg-emerald-500/20",
+      color: "from-accent to-accent-hover",
+      bgGlow: "bg-accent-subtle",
       content: (
         <div className="space-y-3 font-mono text-sm">
-          <div className="flex gap-2 items-center text-gray-400">
-            <span className="text-emerald-400">~</span>
+          <div className="flex gap-2 items-center text-obsidian-muted">
+            <span className="text-accent">~</span>
             <span>./build_scalable_apps.sh</span>
           </div>
           <motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className="text-emerald-300"
+            className="text-accent"
           >
             &gt; Stack: React.js • Next.js • TypeScript • Zustand • Leaflet ✓
           </motion.p>
@@ -105,7 +105,7 @@ const InteractiveAbout: React.FC = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.5 }}
-            className="text-gray-300"
+            className="text-obsidian-secondary"
           >
             &gt; Integrating AI, designing APIs &amp; shipping end-to-end web
             applications.
@@ -119,10 +119,10 @@ const InteractiveAbout: React.FC = () => {
     <div className="flex flex-col gap-5 sm:gap-6">
       <div className="flex items-center justify-between">
         <div>
-          <span className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-400">
+          <span className="text-xs font-bold uppercase tracking-[0.2em] text-accent">
             Profile
           </span>
-          <h3 className="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-cyan-400 to-violet-400 bg-clip-text text-transparent mt-1">
+          <h3 className="text-2xl sm:text-3xl font-bold text-obsidian-text mt-1">
             Beyond the Code
           </h3>
         </div>
@@ -142,18 +142,18 @@ const InteractiveAbout: React.FC = () => {
               whileTap={{ scale: 0.98 }}
               className={`relative p-4 rounded-xl text-left overflow-hidden transition-all duration-300 ${
                 isActive
-                  ? "bg-gray-800/80 border-gray-600 shadow-lg"
-                  : "bg-gray-900/40 border-gray-800 hover:bg-gray-800/50"
-              } border backdrop-blur-sm group`}
+                  ? "bg-obsidian-elevated border-obsidian-border shadow-md shadow-black/40"
+                  : "bg-obsidian-surface border-obsidian-border hover:bg-obsidian-elevated"
+              } border group`}
             >
               {/* Background Highlight */}
               <AnimatePresence>
                 {isActive && (
                   <motion.div
                     layoutId="activeTabBackground"
-                    className={`absolute inset-0 opacity-20 bg-gradient-to-br ${card.color}`}
+                    className="absolute inset-0 bg-accent-subtle opacity-60"
                     initial={{ opacity: 0 }}
-                    animate={{ opacity: 0.2 }}
+                    animate={{ opacity: 0.6 }}
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.3 }}
                   />
@@ -163,14 +163,18 @@ const InteractiveAbout: React.FC = () => {
               <div className="relative z-10 flex items-center gap-3">
                 <div
                   className={`p-2 rounded-lg transition-colors duration-300 ${
-                    isActive ? `bg-gradient-to-br ${card.color} text-white` : "bg-gray-800 text-gray-400 group-hover:text-white"
+                    isActive
+                      ? "bg-accent text-accent-text"
+                      : "bg-obsidian-bg text-obsidian-secondary group-hover:text-obsidian-text"
                   }`}
                 >
                   <Icon size={18} />
                 </div>
                 <span
                   className={`font-semibold text-sm sm:text-base transition-colors duration-300 ${
-                    isActive ? "text-white" : "text-gray-400 group-hover:text-gray-200"
+                    isActive
+                      ? "text-obsidian-text"
+                      : "text-obsidian-secondary group-hover:text-obsidian-text"
                   }`}
                 >
                   {card.title}
@@ -182,7 +186,7 @@ const InteractiveAbout: React.FC = () => {
       </div>
 
       {/* Active Content Area */}
-      <div className="relative min-h-[250px] p-6 sm:p-7 rounded-2xl bg-gray-900/70 border border-white/10 backdrop-blur-xl overflow-hidden shadow-2xl">
+      <div className="relative min-h-[250px] p-6 sm:p-7 rounded-2xl bg-obsidian-surface border border-obsidian-border overflow-hidden">
         <AnimatePresence mode="wait">
           {cards.map(
             (card) =>
@@ -195,21 +199,16 @@ const InteractiveAbout: React.FC = () => {
                   transition={{ duration: 0.4, ease: "easeOut" }}
                   className="relative z-10 h-full flex flex-col"
                 >
-                  {/* Decorative glowing orb */}
-                  <div className={`absolute -top-10 -right-10 w-32 h-32 blur-3xl rounded-full ${card.bgGlow} opacity-60 pointer-events-none`} />
-                  
                   <div className="flex items-center gap-4 mb-6">
-                    <div className={`h-8 w-1.5 rounded-full bg-gradient-to-b ${card.color}`} />
-                    <h3 className={`text-xl sm:text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r ${card.color}`}>
+                    <div className="h-8 w-1.5 rounded-full bg-accent" />
+                    <h3 className="text-xl sm:text-2xl font-bold text-accent">
                       {card.title}
                     </h3>
                   </div>
-                  
-                  <div className="flex-grow">
-                    {card.content}
-                  </div>
+
+                  <div className="flex-grow">{card.content}</div>
                 </motion.div>
-              )
+              ),
           )}
         </AnimatePresence>
       </div>

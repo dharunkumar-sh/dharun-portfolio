@@ -57,12 +57,14 @@ const Navbar: React.FC = () => {
       animate={{ y: 0 }}
       transition={{ duration: 0.4, ease: "easeOut" }}
       className={`fixed top-3 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled ? "backdrop-blur-md" : "backdrop-blur"
+        scrolled
+          ? "bg-obsidian-bg/85 backdrop-blur-xl"
+          : "bg-obsidian-bg/65 backdrop-blur-lg"
       }`}
     >
       <LayoutGroup id="tubelight">
         <div className="px-2 sm:px-4 md:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16 lg:h-20 w-full max-w-7xl mx-auto rounded-full bg-gray-900/70 border border-cyan-500/15 shadow-[0_0_26px_rgba(6,182,212,0.16)] px-3 sm:px-5 lg:px-6">
+          <div className="flex items-center justify-between h-16 lg:h-20 w-full max-w-7xl mx-auto rounded-full bg-obsidian-surface/98 backdrop-blur-xl border border-obsidian-border shadow-lg shadow-black/40 px-3 sm:px-5 lg:px-6">
             <motion.div
               whileHover={{ scale: 1.05 }}
               className="flex items-center space-x-2"
@@ -79,7 +81,7 @@ const Navbar: React.FC = () => {
 
             {/* Desktop Navigation */}
             <div className="hidden lg:block">
-              <div className="flex items-center space-x-4 rounded-full bg-gray-900/60 px-2 py-2 border border-cyan-500/10 shadow-[0_0_20px_rgba(6,182,212,0.08)]">
+              <div className="flex items-center space-x-4 rounded-full bg-obsidian-bg/80 px-2 py-2 border border-obsidian-border">
                 {navItems.map((item) => {
                   const active = isActive(item.path);
 
@@ -90,14 +92,14 @@ const Navbar: React.FC = () => {
                         onMouseEnter={() => handlePrefetch(item.path)}
                         className={`relative block px-4 py-2 text-sm font-semibold tracking-wide rounded-full transition-colors duration-200 ${
                           active
-                            ? "text-cyan-100"
-                            : "text-gray-300 hover:text-cyan-200"
+                            ? "text-accent"
+                            : "text-obsidian-secondary hover:text-obsidian-text"
                         }`}
                       >
                         {active && (
                           <motion.span
                             layoutId="tubelight-desktop"
-                            className="absolute inset-0 rounded-full bg-gradient-to-r from-cyan-500/20 via-cyan-400/10 to-violet-500/20 border border-cyan-400/25 shadow-[0_0_25px_rgba(6,182,212,0.25)]"
+                            className="absolute inset-0 rounded-full bg-accent-subtle border border-obsidian-border shadow-md shadow-black/40"
                             transition={{
                               type: "spring",
                               stiffness: 350,
@@ -118,7 +120,7 @@ const Navbar: React.FC = () => {
               <motion.button
                 whileTap={{ scale: 0.95 }}
                 onClick={() => setIsOpen(!isOpen)}
-                className="text-gray-300 hover:text-cyan-400 transition-colors w-11 h-11 flex items-center justify-center rounded-full"
+                className="text-obsidian-secondary hover:text-accent transition-colors w-11 h-11 flex items-center justify-center rounded-full"
                 aria-label="Toggle navigation menu"
               >
                 {isOpen ? <X size={24} /> : <Menu size={24} />}
@@ -139,7 +141,7 @@ const Navbar: React.FC = () => {
             isOpen ? "pointer-events-auto" : "pointer-events-none"
           }`}
         >
-          <div className="rounded-[28px] bg-gray-900/80 border border-cyan-500/25 shadow-[0_10px_40px_rgba(6,182,212,0.12)] backdrop-blur px-3 sm:px-4 py-3 space-y-1.5">
+          <div className="rounded-[28px] bg-obsidian-surface/98 border border-obsidian-border backdrop-blur-xl shadow-xl shadow-black/50 px-3 sm:px-4 py-3 space-y-1.5">
             {navItems.map((item) => {
               const active = isActive(item.path);
 
@@ -156,14 +158,14 @@ const Navbar: React.FC = () => {
                     onClick={() => setIsOpen(false)}
                     className={`relative block px-4 py-2.5 text-base font-semibold transition-colors duration-200 rounded-full overflow-hidden ${
                       active
-                        ? "text-cyan-200"
-                        : "text-gray-300 hover:text-cyan-200"
+                        ? "text-accent"
+                        : "text-obsidian-secondary hover:text-obsidian-text"
                     }`}
                   >
                     {active && (
                       <motion.span
                         layoutId="tubelight-mobile"
-                        className="absolute inset-0 rounded-full bg-gradient-to-r from-cyan-500/20 via-cyan-400/10 to-violet-500/20 border border-cyan-400/25 shadow-[0_0_25px_rgba(6,182,212,0.25)]"
+                        className="absolute inset-0 rounded-full bg-accent-subtle border border-accent/40"
                         transition={{
                           type: "spring",
                           stiffness: 350,

@@ -24,8 +24,8 @@ const ContactPage = lazy(() => import("./pages/ContactPage"));
 const StatsPage = lazy(() => import("./pages/StatsPage"));
 
 const PageLoader = () => (
-  <div className="min-h-screen flex items-center justify-center bg-gray-900">
-    <div className="w-12 h-12 border-4 border-cyan-500 border-t-transparent rounded-full animate-spin"></div>
+  <div className="min-h-screen flex items-center justify-center bg-obsidian-bg">
+    <div className="w-12 h-12 border-4 border-accent border-t-transparent rounded-full animate-spin"></div>
   </div>
 );
 
@@ -46,7 +46,7 @@ function AppContent(): JSX.Element {
 
   return (
     <motion.div
-      className="min-h-screen bg-gray-900 text-white overflow-x-hidden"
+      className="min-h-screen bg-obsidian-bg text-obsidian-text overflow-x-hidden"
       initial={{ opacity: 0 }}
       animate={{ opacity: mounted ? 1 : 0 }}
       transition={{ duration: 0.2, ease: "easeOut" }}
@@ -58,7 +58,7 @@ function AppContent(): JSX.Element {
       <Toaster
         position="top-right"
         toastOptions={{
-          className: "bg-gray-800 text-white border border-cyan-500/20",
+          className: "bg-obsidian-surface text-obsidian-text border border-obsidian-border",
           duration: 4000,
         }}
       />

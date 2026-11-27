@@ -150,25 +150,21 @@ const ContactPage: React.FC = () => {
       label: "Response Rate",
       value: "95%",
       icon: MessageCircle,
-      gradient: "from-cyan-500 to-blue-600",
     },
     {
       label: "Avg Response",
       value: "< 24h",
       icon: Clock,
-      gradient: "from-violet-500 to-purple-600",
     },
     {
       label: "Projects Shipped",
       value: "10+",
       icon: Globe,
-      gradient: "from-emerald-500 to-teal-600",
     },
     {
       label: "Availability",
       value: "Open",
       icon: Mail,
-      gradient: "from-amber-500 to-orange-600",
     },
   ];
 
@@ -190,13 +186,7 @@ const ContactPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen pt-16 lg:pt-20 bg-gray-900 text-white relative overflow-hidden">
-      {/* Subtle Ambient Glows */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-24 left-10 w-72 h-72 bg-cyan-500/10 rounded-full blur-3xl" />
-        <div className="absolute bottom-40 right-10 w-96 h-96 bg-violet-500/10 rounded-full blur-3xl" />
-      </div>
-
+    <div className="min-h-screen pt-16 lg:pt-20 bg-obsidian-bg text-obsidian-text relative overflow-hidden">
       {/* Hero Section */}
       <section className="py-12 sm:py-16 lg:py-20 relative">
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -206,19 +196,17 @@ const ContactPage: React.FC = () => {
             transition={{ duration: 0.5 }}
             className="text-center mb-10 lg:mb-14"
           >
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/25 mb-5">
-              <Sparkles className="w-4 h-4 text-cyan-400" />
-              <span className="text-xs sm:text-sm font-semibold tracking-wide text-cyan-300 uppercase">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-accent-subtle border border-obsidian-border shadow-md shadow-black/40 mb-5">
+              <Sparkles className="w-4 h-4 text-accent" />
+              <span className="text-xs sm:text-sm font-semibold tracking-wide text-accent uppercase">
                 Let&apos;s Collaborate
               </span>
             </div>
 
-            <h1 className="text-4xl sm:text-6xl lg:text-7xl font-bold mb-5 tracking-tight">
-              <span className="bg-gradient-to-r from-cyan-400 via-violet-400 to-cyan-400 bg-clip-text text-transparent bg-[length:200%] animate-gradient">
-                Get In Touch
-              </span>
+            <h1 className="text-4xl sm:text-6xl lg:text-7xl font-bold mb-5 tracking-tight text-obsidian-text">
+              Get In <span className="text-accent">Touch</span>
             </h1>
-            <p className="text-base sm:text-lg lg:text-xl text-gray-400 max-w-2xl mx-auto">
+            <p className="text-base sm:text-lg lg:text-xl text-obsidian-secondary max-w-2xl mx-auto">
               Ready to build something impactful? Let&apos;s discuss your next
               project, role, or collaboration.
             </p>
@@ -236,18 +224,16 @@ const ContactPage: React.FC = () => {
                 key={stat.label}
                 variants={itemVariants}
                 whileHover={{ y: -4 }}
-                className="flex items-center gap-4 p-4 sm:p-5 rounded-2xl bg-gray-900/75 border border-white/10 backdrop-blur-xl hover:border-cyan-500/40 transition-all duration-300 shadow-lg"
+                className="flex items-center gap-4 p-4 sm:p-5 rounded-2xl bg-obsidian-surface border border-obsidian-border hover:border-accent/50 transition-all duration-300"
               >
-                <div
-                  className={`w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br ${stat.gradient} flex items-center justify-center shrink-0 shadow-md`}
-                >
-                  <stat.icon className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
+                <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-accent-subtle border border-obsidian-border shadow-md shadow-black/40 flex items-center justify-center shrink-0">
+                  <stat.icon className="w-5 h-5 sm:w-6 sm:h-6 text-accent" />
                 </div>
                 <div className="min-w-0">
-                  <div className="text-xl sm:text-2xl font-bold text-white leading-none">
+                  <div className="text-xl sm:text-2xl font-bold text-obsidian-text leading-none">
                     {stat.value}
                   </div>
-                  <div className="text-xs sm:text-sm text-gray-400 mt-1 truncate">
+                  <div className="text-xs sm:text-sm text-obsidian-secondary mt-1 truncate">
                     {stat.label}
                   </div>
                 </div>
@@ -271,10 +257,10 @@ const ContactPage: React.FC = () => {
             >
               <div>
                 <motion.div variants={itemVariants} className="mb-6">
-                  <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-3">
+                  <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-obsidian-text mb-3">
                     Let&apos;s Start a Conversation
                   </h2>
-                  <p className="text-gray-400 text-sm sm:text-base lg:text-lg leading-relaxed">
+                  <p className="text-obsidian-secondary text-sm sm:text-base lg:text-lg leading-relaxed">
                     I&apos;m always open to new opportunities, full-stack
                     engineering roles, and meaningful collaborations. Reach out
                     directly or drop a message.
@@ -288,8 +274,8 @@ const ContactPage: React.FC = () => {
                       <>
                         <div>
                           <div className="flex items-start justify-between gap-2 mb-3">
-                            <div className="w-11 h-11 bg-gradient-to-br from-cyan-500 to-violet-500 rounded-xl flex items-center justify-center flex-shrink-0 shadow-md shadow-cyan-500/15">
-                              <info.icon size={20} className="text-white" />
+                            <div className="w-11 h-11 bg-accent-subtle border border-obsidian-border shadow-md shadow-black/40 rounded-xl flex items-center justify-center flex-shrink-0">
+                              <info.icon size={20} className="text-accent" />
                             </div>
                             {info.copyable ? (
                               <button
@@ -298,10 +284,10 @@ const ContactPage: React.FC = () => {
                                   handleCopy(e, info.value, info.title)
                                 }
                                 aria-label={`Copy ${info.title}`}
-                                className="p-2 rounded-lg bg-gray-800/80 border border-white/10 text-gray-400 hover:text-cyan-300 hover:border-cyan-500/40 transition-colors cursor-pointer"
+                                className="p-2 rounded-lg bg-obsidian-elevated border border-obsidian-border text-obsidian-secondary hover:text-accent hover:border-accent transition-colors cursor-pointer"
                               >
                                 {copiedField === info.title ? (
-                                  <Check size={14} className="text-emerald-400" />
+                                  <Check size={14} className="text-accent" />
                                 ) : (
                                   <Copy size={14} />
                                 )}
@@ -309,26 +295,26 @@ const ContactPage: React.FC = () => {
                             ) : info.type === "link" ? (
                               <ArrowUpRight
                                 size={18}
-                                className="text-gray-500 group-hover:text-cyan-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                                className="text-obsidian-muted group-hover:text-accent transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                               />
                             ) : null}
                           </div>
-                          <h3 className="font-semibold text-white text-base sm:text-lg mb-1">
+                          <h3 className="font-semibold text-obsidian-text text-base sm:text-lg mb-1">
                             {info.title}
                           </h3>
-                          <p className="text-cyan-400 text-xs sm:text-sm font-medium break-words leading-snug">
+                          <p className="text-accent text-xs sm:text-sm font-medium break-words leading-snug">
                             {info.value}
                           </p>
                         </div>
-                        <p className="text-gray-500 text-xs mt-3 pt-2.5 border-t border-white/5">
+                        <p className="text-obsidian-muted text-xs mt-3 pt-2.5 border-t border-obsidian-border">
                           {info.description}
                         </p>
                       </>
                     );
 
-                    const baseClass = `group flex flex-col justify-between p-5 rounded-2xl bg-gray-900/75 backdrop-blur-xl border border-white/10 min-h-[168px] transition-all duration-300 shadow-lg ${
+                    const baseClass = `group flex flex-col justify-between p-5 rounded-2xl bg-obsidian-surface border border-obsidian-border min-h-[168px] transition-all duration-300 ${
                       info.type === "link"
-                        ? "hover:border-cyan-500/40 cursor-pointer"
+                        ? "hover:border-accent/50 cursor-pointer"
                         : ""
                     }`;
 
@@ -363,7 +349,7 @@ const ContactPage: React.FC = () => {
 
               {/* Social Links */}
               <motion.div variants={itemVariants} className="pt-2">
-                <h3 className="text-lg sm:text-xl font-semibold text-white mb-4">
+                <h3 className="text-lg sm:text-xl font-semibold text-obsidian-text mb-4">
                   Connect with me
                 </h3>
                 <div className="flex flex-wrap gap-3 sm:gap-4">
@@ -376,7 +362,7 @@ const ContactPage: React.FC = () => {
                       aria-label={social.label}
                       whileHover={{ scale: 1.15, y: -4 }}
                       whileTap={{ scale: 0.92 }}
-                      className="relative group p-3 sm:p-3.5 rounded-xl cursor-pointer bg-gray-900/80 border border-white/10 hover:border-cyan-500/50 hover:bg-cyan-500/10 transition-all duration-300 shadow-lg shadow-black/10"
+                      className="relative group p-3 sm:p-3.5 rounded-xl cursor-pointer bg-obsidian-surface shadow-lg shadow-black/50 hover:shadow-xl hover:shadow-black/70 hover:bg-accent-subtle transition-all duration-300"
                     >
                       <div className="h-6 w-6 sm:h-7 sm:w-7 flex items-center justify-center overflow-hidden rounded-md">
                         <img
@@ -393,7 +379,7 @@ const ContactPage: React.FC = () => {
                       </div>
 
                       {/* Themed Tooltip */}
-                      <span className="absolute -bottom-9 left-1/2 -translate-x-1/2 px-2.5 py-1 rounded-lg bg-gray-900/95 backdrop-blur-md border border-cyan-500/40 text-cyan-300 text-xs font-medium whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none shadow-lg z-20">
+                      <span className="absolute -bottom-9 left-1/2 -translate-x-1/2 px-2.5 py-1 rounded-lg bg-obsidian-elevated border border-accent/40 text-accent text-xs font-medium whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none shadow-lg z-20">
                         {social.label}
                       </span>
                     </motion.a>
@@ -412,14 +398,14 @@ const ContactPage: React.FC = () => {
             >
               <motion.div
                 variants={itemVariants}
-                className="relative w-full p-6 sm:p-8 rounded-2xl bg-gray-900/80 backdrop-blur-xl border border-white/10 shadow-2xl flex flex-col justify-between"
+                className="relative w-full p-6 sm:p-8 rounded-2xl bg-obsidian-surface border border-obsidian-border flex flex-col justify-between"
               >
                 <div className="relative z-10 w-full flex flex-col h-full justify-between">
                   <div className="mb-5">
-                    <h3 className="text-2xl font-bold text-white mb-1">
+                    <h3 className="text-2xl font-bold text-obsidian-text mb-1">
                       Send a Message
                     </h3>
-                    <p className="text-xs sm:text-sm text-gray-400">
+                    <p className="text-xs sm:text-sm text-obsidian-secondary">
                       Pick a topic or write your message below.
                     </p>
                   </div>
@@ -440,7 +426,7 @@ const ContactPage: React.FC = () => {
                                 shouldValidate: true,
                               })
                             }
-                            className="px-2.5 py-1 rounded-lg bg-cyan-500/10 border border-cyan-500/20 hover:border-cyan-400/50 hover:bg-cyan-500/20 text-[11px] font-medium text-cyan-300 transition-colors cursor-pointer"
+                            className="px-2.5 py-1 rounded-lg bg-accent-subtle border border-obsidian-border shadow-md shadow-black/40 hover:border-accent hover:bg-accent hover:text-accent-text text-[11px] font-medium text-accent transition-colors cursor-pointer"
                           >
                             + {topic}
                           </button>
@@ -451,7 +437,7 @@ const ContactPage: React.FC = () => {
                         <div className="flex flex-col">
                           <label
                             htmlFor="name"
-                            className="block text-xs font-medium text-gray-300 mb-1.5 uppercase tracking-wider"
+                            className="block text-xs font-medium text-obsidian-secondary mb-1.5 uppercase tracking-wider"
                           >
                             Name *
                           </label>
@@ -461,7 +447,7 @@ const ContactPage: React.FC = () => {
                             {...register("name", {
                               required: "Name is required",
                             })}
-                            className="w-full px-3.5 py-2.5 bg-gray-950/60 border border-white/10 rounded-xl focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500/30 transition-all text-white placeholder-gray-500 text-sm focus:outline-none"
+                            className="w-full px-3.5 py-2.5 bg-obsidian-bg border border-obsidian-border rounded-xl focus:border-accent focus:ring-1 focus:ring-accent/30 transition-all text-obsidian-text placeholder-obsidian-muted text-sm focus:outline-none"
                             placeholder="Your name"
                           />
                           {errors.name && (
@@ -474,7 +460,7 @@ const ContactPage: React.FC = () => {
                         <div className="flex flex-col">
                           <label
                             htmlFor="email"
-                            className="block text-xs font-medium text-gray-300 mb-1.5 uppercase tracking-wider"
+                            className="block text-xs font-medium text-obsidian-secondary mb-1.5 uppercase tracking-wider"
                           >
                             Email *
                           </label>
@@ -489,7 +475,7 @@ const ContactPage: React.FC = () => {
                                 message: "Invalid email",
                               },
                             })}
-                            className="w-full px-3.5 py-2.5 bg-gray-950/60 border border-white/10 rounded-xl focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500/30 transition-all text-white placeholder-gray-500 text-sm focus:outline-none"
+                            className="w-full px-3.5 py-2.5 bg-obsidian-bg border border-obsidian-border rounded-xl focus:border-accent focus:ring-1 focus:ring-accent/30 transition-all text-obsidian-text placeholder-obsidian-muted text-sm focus:outline-none"
                             placeholder="your@email.com"
                           />
                           {errors.email && (
@@ -503,7 +489,7 @@ const ContactPage: React.FC = () => {
                       <div className="flex flex-col">
                         <label
                           htmlFor="subject"
-                          className="block text-xs font-medium text-gray-300 mb-1.5 uppercase tracking-wider"
+                          className="block text-xs font-medium text-obsidian-secondary mb-1.5 uppercase tracking-wider"
                         >
                           Subject *
                         </label>
@@ -513,7 +499,7 @@ const ContactPage: React.FC = () => {
                           {...register("subject", {
                             required: "Subject is required",
                           })}
-                          className="w-full px-3.5 py-2.5 bg-gray-950/60 border border-white/10 rounded-xl focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500/30 transition-all text-white placeholder-gray-500 text-sm focus:outline-none"
+                          className="w-full px-3.5 py-2.5 bg-obsidian-bg border border-obsidian-border rounded-xl focus:border-accent focus:ring-1 focus:ring-accent/30 transition-all text-obsidian-text placeholder-obsidian-muted text-sm focus:outline-none"
                           placeholder="What's this about?"
                         />
                         {errors.subject && (
@@ -527,11 +513,11 @@ const ContactPage: React.FC = () => {
                         <div className="flex items-center justify-between mb-1.5">
                           <label
                             htmlFor="message"
-                            className="block text-xs font-medium text-gray-300 uppercase tracking-wider"
+                            className="block text-xs font-medium text-obsidian-secondary uppercase tracking-wider"
                           >
                             Message *
                           </label>
-                          <span className="text-[11px] text-gray-500">
+                          <span className="text-[11px] text-obsidian-muted">
                             {messageValue.length} chars
                           </span>
                         </div>
@@ -541,7 +527,7 @@ const ContactPage: React.FC = () => {
                           {...register("message", {
                             required: "Message is required",
                           })}
-                          className="w-full px-3.5 py-2.5 bg-gray-950/60 border border-white/10 rounded-xl focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500/30 transition-all text-white placeholder-gray-500 text-sm resize-none focus:outline-none"
+                          className="w-full px-3.5 py-2.5 bg-obsidian-bg border border-obsidian-border rounded-xl focus:border-accent focus:ring-1 focus:ring-accent/30 transition-all text-obsidian-text placeholder-obsidian-muted text-sm resize-none focus:outline-none"
                           placeholder="Tell me about your project or just say hello..."
                         />
                         {errors.message && (
@@ -557,11 +543,11 @@ const ContactPage: React.FC = () => {
                       disabled={isSubmitting}
                       whileHover={{ scale: 1.01 }}
                       whileTap={{ scale: 0.99 }}
-                      className="w-full flex items-center justify-center gap-2 px-6 py-3.5 mt-2 bg-gradient-to-r from-cyan-500 to-violet-500 text-white font-semibold rounded-xl hover:opacity-95 transition-all duration-300 shadow-lg shadow-cyan-500/20 disabled:opacity-50 disabled:cursor-not-allowed text-sm sm:text-base cursor-pointer"
+                      className="w-full flex items-center justify-center gap-2 px-6 py-3.5 mt-2 bg-accent hover:bg-accent-hover text-accent-text font-semibold rounded-xl transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed text-sm sm:text-base cursor-pointer"
                     >
                       {isSubmitting ? (
                         <>
-                          <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                          <div className="w-4 h-4 border-2 border-accent-text border-t-transparent rounded-full animate-spin" />
                           <span>Sending...</span>
                         </>
                       ) : (

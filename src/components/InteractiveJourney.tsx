@@ -139,16 +139,16 @@ const InteractiveJourney: React.FC = () => {
     <div ref={containerRef} className="w-full flex flex-col gap-5 sm:gap-6">
       <div className="flex items-center justify-between">
         <div>
-          <span className="text-xs font-bold uppercase tracking-[0.2em] text-violet-400">
+          <span className="text-xs font-bold uppercase tracking-[0.2em] text-accent">
             Milestones
           </span>
-          <h3 className="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-violet-400 to-cyan-400 bg-clip-text text-transparent mt-1">
+          <h3 className="text-2xl sm:text-3xl font-bold text-obsidian-text mt-1">
             Growth Timeline
           </h3>
         </div>
       </div>
 
-      {/* Horizontal Year Selector Tabs (mirrors left-side tab layout) */}
+      {/* Horizontal Year Selector Tabs */}
       <div className="grid grid-cols-5 gap-2 sm:gap-3">
         {JOURNEY_DATA.map((item) => {
           const isActive = activeId === item.id;
@@ -160,22 +160,17 @@ const InteractiveJourney: React.FC = () => {
               onClick={() => handleItemClick(item.id)}
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.97 }}
-              className={`relative py-3 px-2 rounded-xl text-center overflow-hidden transition-all duration-300 border backdrop-blur-sm cursor-pointer ${
+              className={`relative py-3 px-2 rounded-xl text-center overflow-hidden transition-all duration-300 border cursor-pointer ${
                 isActive
-                  ? "bg-gray-800/80 border-gray-600 shadow-lg"
-                  : "bg-gray-900/40 border-gray-800 hover:bg-gray-800/50"
+                  ? "bg-accent-subtle border-obsidian-border shadow-md shadow-black/40"
+                  : "bg-obsidian-surface border-obsidian-border hover:bg-obsidian-elevated"
               }`}
             >
-              {isActive && (
-                <motion.div
-                  layoutId="activeYearBackground"
-                  className={`absolute inset-0 opacity-20 bg-gradient-to-br ${item.color}`}
-                  transition={{ duration: 0.25 }}
-                />
-              )}
               <span
                 className={`relative z-10 text-xs sm:text-sm font-bold tracking-wide transition-colors ${
-                  isActive ? "text-white" : "text-gray-400 hover:text-gray-200"
+                  isActive
+                    ? "text-accent"
+                    : "text-obsidian-secondary hover:text-obsidian-text"
                 }`}
               >
                 {item.year}
@@ -186,7 +181,7 @@ const InteractiveJourney: React.FC = () => {
       </div>
 
       {/* Active Journey Card */}
-      <div className="relative min-h-[250px] rounded-2xl bg-gray-900/70 border border-white/10 backdrop-blur-xl overflow-hidden shadow-2xl">
+      <div className="relative min-h-[250px] rounded-2xl bg-obsidian-surface border border-obsidian-border overflow-hidden">
         <AnimatePresence mode="wait">
           {activeJourney && (
             <motion.div
@@ -197,34 +192,25 @@ const InteractiveJourney: React.FC = () => {
               transition={{ duration: 0.3, ease: "easeOut" }}
               className="relative z-10 p-6 sm:p-7 flex flex-col justify-between h-full"
             >
-              {/* Decorative glowing orb */}
-              <div
-                className={`absolute -top-10 -right-10 w-36 h-36 blur-3xl rounded-full bg-gradient-to-br ${activeJourney.color} opacity-20 pointer-events-none`}
-              />
-
               <div>
                 {/* Header */}
                 <div className="flex items-start gap-4 mb-4">
-                  <div
-                    className={`flex items-center justify-center w-12 h-12 rounded-xl bg-gradient-to-br ${activeJourney.color} text-white shrink-0 shadow-lg`}
-                  >
+                  <div className="flex items-center justify-center w-12 h-12 rounded-xl bg-accent-subtle border border-obsidian-border shadow-md shadow-black/40 text-accent shrink-0">
                     <div className="w-6 h-6 flex items-center justify-center">
                       {activeJourney.icon}
                     </div>
                   </div>
                   <div className="min-w-0">
-                    <span
-                      className={`inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold text-white bg-gradient-to-r ${activeJourney.color} mb-1.5`}
-                    >
+                    <span className="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold text-accent bg-accent-subtle border border-obsidian-border shadow-md shadow-black/40 mb-1.5">
                       {activeJourney.year}
                     </span>
-                    <h4 className="text-xl sm:text-2xl font-bold text-white leading-tight">
+                    <h4 className="text-xl sm:text-2xl font-bold text-obsidian-text leading-tight">
                       {activeJourney.title}
                     </h4>
                   </div>
                 </div>
 
-                <p className="text-sm sm:text-base text-gray-300 leading-relaxed mb-5">
+                <p className="text-sm sm:text-base text-obsidian-secondary leading-relaxed mb-5">
                   {activeJourney.description}
                 </p>
 
@@ -236,14 +222,14 @@ const InteractiveJourney: React.FC = () => {
                       initial={{ opacity: 0, y: 8 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: index * 0.06 + 0.08 }}
-                      className={`p-2.5 rounded-xl bg-gradient-to-br ${activeJourney.bgGradient} border border-white/10 hover:border-white/20 transition-all duration-300`}
+                      className="p-2.5 rounded-xl bg-obsidian-elevated border border-obsidian-border hover:border-obsidian-border shadow-md shadow-black/40 transition-all duration-300"
                     >
                       <div className="flex items-start gap-1.5 min-w-0">
                         <ChevronRight
                           size={14}
-                          className="text-cyan-400 shrink-0 mt-0.5"
+                          className="text-accent shrink-0 mt-0.5"
                         />
-                        <p className="text-xs text-gray-300 leading-snug break-words min-w-0">
+                        <p className="text-xs text-obsidian-secondary leading-snug break-words min-w-0">
                           {detail}
                         </p>
                       </div>
@@ -253,28 +239,26 @@ const InteractiveJourney: React.FC = () => {
               </div>
 
               {/* Progress Indicator */}
-              <div className="pt-3 border-t border-white/10">
+              <div className="pt-3 border-t border-obsidian-border">
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-xs font-semibold text-gray-400">
+                  <span className="text-xs font-semibold text-obsidian-muted">
                     Journey Progress
                   </span>
-                  <span
-                    className={`text-xs font-bold bg-gradient-to-r ${activeJourney.color} bg-clip-text text-transparent`}
-                  >
+                  <span className="text-xs font-bold text-accent">
                     {Math.round(
                       (activeJourney.id / JOURNEY_DATA.length) * 100,
                     )}
                     %
                   </span>
                 </div>
-                <div className="w-full bg-gray-800 rounded-full h-1.5 overflow-hidden">
+                <div className="w-full bg-obsidian-bg rounded-full h-1.5 overflow-hidden">
                   <motion.div
                     initial={{ width: 0 }}
                     animate={{
                       width: `${(activeJourney.id / JOURNEY_DATA.length) * 100}%`,
                     }}
                     transition={{ duration: 0.5, ease: "easeOut" }}
-                    className={`h-full bg-gradient-to-r ${activeJourney.color} rounded-full`}
+                    className="h-full bg-accent rounded-full"
                   />
                 </div>
               </div>
