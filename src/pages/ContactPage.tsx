@@ -2,202 +2,164 @@ import React, { useState } from "react";
 import { motion, Variants } from "framer-motion";
 import { useForm } from "react-hook-form";
 import { toast } from "react-hot-toast";
-import {
-  Mail,
-  Phone,
-  MapPin,
-  Send,
-  MessageCircle,
-  Clock,
-  Globe,
-  Sparkles,
-  Copy,
-  Check,
-  ArrowUpRight,
-} from "lucide-react";
-
+import { Mail, Phone, MapPin, Send, MessageCircle, Clock, Globe, Sparkles, Copy, Check, ArrowUpRight, } from "lucide-react";
 interface ContactFormData {
-  name: string;
-  email: string;
-  subject: string;
-  message: string;
+    name: string;
+    email: string;
+    subject: string;
+    message: string;
 }
-
 const QUICK_TOPICS = [
-  "Project Inquiry",
-  "Full-Stack Role",
-  "Freelance / UI",
-  "Collaboration",
+    "Project Inquiry",
+    "Full-Stack Role",
+    "Freelance / UI",
+    "Collaboration",
 ];
-
 const ContactPage: React.FC = () => {
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [copiedField, setCopiedField] = useState<string | null>(null);
-  const {
-    register,
-    handleSubmit,
-    setValue,
-    watch,
-    formState: { errors },
-    reset,
-  } = useForm<ContactFormData>();
-
-  const messageValue = watch("message") || "";
-
-  const onSubmit = async (data: ContactFormData) => {
-    setIsSubmitting(true);
-
-    try {
-      const response = await fetch("https://formspree.io/f/mnnvkoyg", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
+    const [isSubmitting, setIsSubmitting] = useState(false);
+    const [copiedField, setCopiedField] = useState<string | null>(null);
+    const { register, handleSubmit, setValue, watch, formState: { errors }, reset, } = useForm<ContactFormData>();
+    const messageValue = watch("message") || "";
+    const onSubmit = async (data: ContactFormData) => {
+        setIsSubmitting(true);
+        try {
+            const response = await fetch("https://formspree.io/f/mnnvkoyg", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify(data),
+            });
+            if (!response.ok)
+                throw new Error("Form submission failed");
+            toast.success("Message sent successfully! I'll get back to you soon.");
+            reset();
+        }
+        catch {
+            toast.error("Oops! Something went wrong. Please try again.");
+        }
+        finally {
+            setIsSubmitting(false);
+        }
+    };
+    const handleCopy = (e: React.MouseEvent, text: string, label: string) => {
+        e.preventDefault();
+        e.stopPropagation();
+        navigator.clipboard.writeText(text);
+        setCopiedField(label);
+        toast.success(`${label} copied to clipboard!`);
+        setTimeout(() => setCopiedField(null), 2000);
+    };
+    const contactInfo = [
+        {
+            icon: Mail,
+            title: "Email",
+            value: "dharunkumar.dev@gmail.com",
+            href: "mailto:dharunkumar.dev@gmail.com",
+            description: "Send me an email anytime",
+            type: "link" as const,
+            copyable: true,
         },
-        body: JSON.stringify(data),
-      });
-
-      if (!response.ok) throw new Error("Form submission failed");
-
-      toast.success("Message sent successfully! I'll get back to you soon.");
-      reset();
-    } catch {
-      toast.error("Oops! Something went wrong. Please try again.");
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
-
-  const handleCopy = (e: React.MouseEvent, text: string, label: string) => {
-    e.preventDefault();
-    e.stopPropagation();
-    navigator.clipboard.writeText(text);
-    setCopiedField(label);
-    toast.success(`${label} copied to clipboard!`);
-    setTimeout(() => setCopiedField(null), 2000);
-  };
-
-  const contactInfo = [
-    {
-      icon: Mail,
-      title: "Email",
-      value: "dharunkumar.dev@gmail.com",
-      href: "mailto:dharunkumar.dev@gmail.com",
-      description: "Send me an email anytime",
-      type: "link" as const,
-      copyable: true,
-    },
-    {
-      icon: Phone,
-      title: "Phone",
-      value: "+91 6383113382",
-      href: "tel:+916383113382",
-      description: "Call during business hours",
-      type: "link" as const,
-      copyable: true,
-    },
-    {
-      icon: MapPin,
-      title: "Location",
-      value:
-        "32/27, Kutty St, Perumalpet, Purasaiwakkam, Chennai, Tamil Nadu 600007",
-      href: "https://www.google.com/maps/place/32%2F27,+Kutty+St,+Perumalpet,+Purasaiwakkam,+Chennai,+Tamil+Nadu+600012/@13.093087,80.2551661,17z/data=!3m1!4b1!4m6!3m5!1s0x3a5265e8827d7429:0xc5740ef09fb4b965!8m2!3d13.093087!4d80.257741!16s%2Fg%2F11y44kpyqc?entry=ttu&g_ep=EgoyMDI1MDcwNy4wIKXMDSoASAFQAw%3D%3D",
-      description: "Available for local meetups",
-      type: "link" as const,
-      target: "_blank",
-      rel: "noopener noreferrer",
-      copyable: false,
-    },
-    {
-      icon: Clock,
-      title: "Response Time",
-      value: "Within 24 hours",
-      description: "I typically respond quickly",
-      type: "info" as const,
-      copyable: false,
-    },
-  ];
-
-  const socialLinks = [
-    {
-      icon: "/icons/github.webp",
-      href: "https://github.com/dharunkumar-sh",
-      label: "GitHub",
-    },
-    {
-      icon: "/icons/linkedin.webp",
-      href: "https://www.linkedin.com/in/dharun-kumar-sh",
-      label: "LinkedIn",
-    },
-    {
-      icon: "/icons/instagram.webp",
-      href: "https://www.instagram.com/iam.dharunkumar",
-      label: "Instagram",
-    },
-    {
-      icon: "/icons/fiverr.png",
-      href: "https://www.fiverr.com/dharunkumar",
-      label: "Fiverr",
-    },
-    {
-      icon: "/icons/x.png",
-      href: "https://x.com/DharunSH0302006",
-      label: "X",
-    },
-  ];
-
-  const stats = [
-    {
-      label: "Response Rate",
-      value: "95%",
-      icon: MessageCircle,
-    },
-    {
-      label: "Avg Response",
-      value: "< 24h",
-      icon: Clock,
-    },
-    {
-      label: "Projects Shipped",
-      value: "10+",
-      icon: Globe,
-    },
-    {
-      label: "Availability",
-      value: "Open",
-      icon: Mail,
-    },
-  ];
-
-  const containerVariants: Variants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { staggerChildren: 0.05 },
-    },
-  };
-
-  const itemVariants: Variants = {
-    hidden: { opacity: 0, y: 18 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.35, ease: "easeOut" },
-    },
-  };
-
-  return (
-    <div className="min-h-screen pt-16 lg:pt-20 bg-obsidian-bg text-obsidian-text relative overflow-hidden">
-      {/* Hero Section */}
+        {
+            icon: Phone,
+            title: "Phone",
+            value: "+91 6383113382",
+            href: "tel:+916383113382",
+            description: "Call during business hours",
+            type: "link" as const,
+            copyable: true,
+        },
+        {
+            icon: MapPin,
+            title: "Location",
+            value: "32/27, Kutty St, Perumalpet, Purasaiwakkam, Chennai, Tamil Nadu 600007",
+            href: "https://www.google.com/maps/place/32%2F27,+Kutty+St,+Perumalpet,+Purasaiwakkam,+Chennai,+Tamil+Nadu+600012/@13.093087,80.2551661,17z/data=!3m1!4b1!4m6!3m5!1s0x3a5265e8827d7429:0xc5740ef09fb4b965!8m2!3d13.093087!4d80.257741!16s%2Fg%2F11y44kpyqc?entry=ttu&g_ep=EgoyMDI1MDcwNy4wIKXMDSoASAFQAw%3D%3D",
+            description: "Available for local meetups",
+            type: "link" as const,
+            target: "_blank",
+            rel: "noopener noreferrer",
+            copyable: false,
+        },
+        {
+            icon: Clock,
+            title: "Response Time",
+            value: "Within 24 hours",
+            description: "I typically respond quickly",
+            type: "info" as const,
+            copyable: false,
+        },
+    ];
+    const socialLinks = [
+        {
+            icon: "/icons/github.webp",
+            href: "https://github.com/dharunkumar-sh",
+            label: "GitHub",
+        },
+        {
+            icon: "/icons/linkedin.webp",
+            href: "https://www.linkedin.com/in/dharun-kumar-sh",
+            label: "LinkedIn",
+        },
+        {
+            icon: "/icons/instagram.webp",
+            href: "https://www.instagram.com/iam.dharunkumar",
+            label: "Instagram",
+        },
+        {
+            icon: "/icons/fiverr.png",
+            href: "https://www.fiverr.com/dharunkumar",
+            label: "Fiverr",
+        },
+        {
+            icon: "/icons/x.png",
+            href: "https://x.com/DharunSH0302006",
+            label: "X",
+        },
+    ];
+    const stats = [
+        {
+            label: "Response Rate",
+            value: "95%",
+            icon: MessageCircle,
+        },
+        {
+            label: "Avg Response",
+            value: "< 24h",
+            icon: Clock,
+        },
+        {
+            label: "Projects Shipped",
+            value: "10+",
+            icon: Globe,
+        },
+        {
+            label: "Availability",
+            value: "Open",
+            icon: Mail,
+        },
+    ];
+    const containerVariants: Variants = {
+        hidden: { opacity: 0 },
+        visible: {
+            opacity: 1,
+            transition: { staggerChildren: 0.05 },
+        },
+    };
+    const itemVariants: Variants = {
+        hidden: { opacity: 0, y: 18 },
+        visible: {
+            opacity: 1,
+            y: 0,
+            transition: { duration: 0.35, ease: "easeOut" },
+        },
+    };
+    return (<div className="min-h-screen pt-16 lg:pt-20 bg-obsidian-bg text-obsidian-text relative overflow-hidden">
+      
       <section className="py-12 sm:py-16 lg:py-20 relative">
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="text-center mb-10 lg:mb-14"
-          >
+          <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="text-center mb-10 lg:mb-14">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-accent-subtle border border-obsidian-border shadow-md shadow-black/40 mb-5">
-              <Sparkles className="w-4 h-4 text-accent" />
+              <Sparkles className="w-4 h-4 text-accent"/>
               <span className="text-xs sm:text-sm font-semibold tracking-wide text-accent uppercase">
                 Let&apos;s Collaborate
               </span>
@@ -212,22 +174,11 @@ const ContactPage: React.FC = () => {
             </p>
           </motion.div>
 
-          {/* Bento Stats Strip */}
-          <motion.div
-            initial="hidden"
-            animate="visible"
-            variants={containerVariants}
-            className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5 mb-4"
-          >
-            {stats.map((stat) => (
-              <motion.div
-                key={stat.label}
-                variants={itemVariants}
-                whileHover={{ y: -4 }}
-                className="flex items-center gap-4 p-4 sm:p-5 rounded-2xl bg-obsidian-surface border border-obsidian-border hover:border-accent/50 transition-all duration-300"
-              >
+          
+          <motion.div initial="hidden" animate="visible" variants={containerVariants} className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5 mb-4">
+            {stats.map((stat) => (<motion.div key={stat.label} variants={itemVariants} whileHover={{ y: -4 }} className="flex items-center gap-4 p-4 sm:p-5 rounded-2xl bg-obsidian-surface border border-obsidian-border hover:border-accent/50 transition-all duration-300">
                 <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-accent-subtle border border-obsidian-border shadow-md shadow-black/40 flex items-center justify-center shrink-0">
-                  <stat.icon className="w-5 h-5 sm:w-6 sm:h-6 text-accent" />
+                  <stat.icon className="w-5 h-5 sm:w-6 sm:h-6 text-accent"/>
                 </div>
                 <div className="min-w-0">
                   <div className="text-xl sm:text-2xl font-bold text-obsidian-text leading-none">
@@ -237,24 +188,17 @@ const ContactPage: React.FC = () => {
                     {stat.label}
                   </div>
                 </div>
-              </motion.div>
-            ))}
+              </motion.div>))}
           </motion.div>
         </div>
       </section>
 
-      {/* Contact Section */}
+      
       <section className="pb-16 lg:pb-24 relative z-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
-            {/* Contact Information (7 cols) */}
-            <motion.div
-              variants={containerVariants}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              className="lg:col-span-7 flex flex-col justify-between space-y-8"
-            >
+            
+            <motion.div variants={containerVariants} initial="hidden" whileInView="visible" viewport={{ once: true }} className="lg:col-span-7 flex flex-col justify-between space-y-8">
               <div>
                 <motion.div variants={itemVariants} className="mb-6">
                   <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-obsidian-text mb-3">
@@ -267,37 +211,18 @@ const ContactPage: React.FC = () => {
                   </p>
                 </motion.div>
 
-                {/* Contact Info Cards */}
+                
                 <div className="grid sm:grid-cols-2 gap-4">
                   {contactInfo.map((info) => {
-                    const cardContent = (
-                      <>
+            const cardContent = (<>
                         <div>
                           <div className="flex items-start justify-between gap-2 mb-3">
                             <div className="w-11 h-11 bg-accent-subtle border border-obsidian-border shadow-md shadow-black/40 rounded-xl flex items-center justify-center flex-shrink-0">
-                              <info.icon size={20} className="text-accent" />
+                              <info.icon size={20} className="text-accent"/>
                             </div>
-                            {info.copyable ? (
-                              <button
-                                type="button"
-                                onClick={(e) =>
-                                  handleCopy(e, info.value, info.title)
-                                }
-                                aria-label={`Copy ${info.title}`}
-                                className="p-2 rounded-lg bg-obsidian-elevated border border-obsidian-border text-obsidian-secondary hover:text-accent hover:border-accent transition-colors cursor-pointer"
-                              >
-                                {copiedField === info.title ? (
-                                  <Check size={14} className="text-accent" />
-                                ) : (
-                                  <Copy size={14} />
-                                )}
-                              </button>
-                            ) : info.type === "link" ? (
-                              <ArrowUpRight
-                                size={18}
-                                className="text-obsidian-muted group-hover:text-accent transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                              />
-                            ) : null}
+                            {info.copyable ? (<button type="button" onClick={(e) => handleCopy(e, info.value, info.title)} aria-label={`Copy ${info.title}`} className="p-2 rounded-lg bg-obsidian-elevated border border-obsidian-border text-obsidian-secondary hover:text-accent hover:border-accent transition-colors cursor-pointer">
+                                {copiedField === info.title ? (<Check size={14} className="text-accent"/>) : (<Copy size={14}/>)}
+                              </button>) : info.type === "link" ? (<ArrowUpRight size={18} className="text-obsidian-muted group-hover:text-accent transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"/>) : null}
                           </div>
                           <h3 className="font-semibold text-obsidian-text text-base sm:text-lg mb-1">
                             {info.title}
@@ -309,97 +234,47 @@ const ContactPage: React.FC = () => {
                         <p className="text-obsidian-muted text-xs mt-3 pt-2.5 border-t border-obsidian-border">
                           {info.description}
                         </p>
-                      </>
-                    );
-
-                    const baseClass = `group flex flex-col justify-between p-5 rounded-2xl bg-obsidian-surface border border-obsidian-border min-h-[168px] transition-all duration-300 ${
-                      info.type === "link"
-                        ? "hover:border-accent/50 cursor-pointer"
-                        : ""
-                    }`;
-
-                    if (info.type === "link") {
-                      return (
-                        <motion.a
-                          key={info.title}
-                          variants={itemVariants}
-                          whileHover={{ y: -4 }}
-                          href={info.href}
-                          target={info.target}
-                          rel={info.rel}
-                          className={baseClass}
-                        >
+                      </>);
+            const baseClass = `group flex flex-col justify-between p-5 rounded-2xl bg-obsidian-surface border border-obsidian-border min-h-[168px] transition-all duration-300 ${info.type === "link"
+                ? "hover:border-accent/50 cursor-pointer"
+                : ""}`;
+            if (info.type === "link") {
+                return (<motion.a key={info.title} variants={itemVariants} whileHover={{ y: -4 }} href={info.href} target={info.target} rel={info.rel} className={baseClass}>
                           {cardContent}
-                        </motion.a>
-                      );
-                    }
-
-                    return (
-                      <motion.div
-                        key={info.title}
-                        variants={itemVariants}
-                        className={baseClass}
-                      >
+                        </motion.a>);
+            }
+            return (<motion.div key={info.title} variants={itemVariants} className={baseClass}>
                         {cardContent}
-                      </motion.div>
-                    );
-                  })}
+                      </motion.div>);
+        })}
                 </div>
               </div>
 
-              {/* Social Links */}
+              
               <motion.div variants={itemVariants} className="pt-2">
                 <h3 className="text-lg sm:text-xl font-semibold text-obsidian-text mb-4">
                   Connect with me
                 </h3>
                 <div className="flex flex-wrap gap-3 sm:gap-4">
-                  {socialLinks.map((social) => (
-                    <motion.a
-                      key={social.label}
-                      href={social.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={social.label}
-                      whileHover={{ scale: 1.15, y: -4 }}
-                      whileTap={{ scale: 0.92 }}
-                      className="relative group p-3 sm:p-3.5 rounded-xl cursor-pointer bg-obsidian-surface shadow-lg shadow-black/50 hover:shadow-xl hover:shadow-black/70 hover:bg-accent-subtle transition-all duration-300"
-                    >
+                  {socialLinks.map((social) => (<motion.a key={social.label} href={social.href} target="_blank" rel="noopener noreferrer" aria-label={social.label} whileHover={{ scale: 1.15, y: -4 }} whileTap={{ scale: 0.92 }} className="relative group p-3 sm:p-3.5 rounded-xl cursor-pointer bg-obsidian-surface shadow-lg shadow-black/50 hover:shadow-xl hover:shadow-black/70 hover:bg-accent-subtle transition-all duration-300">
                       <div className="h-6 w-6 sm:h-7 sm:w-7 flex items-center justify-center overflow-hidden rounded-md">
-                        <img
-                          src={social.icon}
-                          alt={social.label}
-                          loading="lazy"
-                          decoding="async"
-                          className={`h-full w-full object-contain transition-transform duration-300 group-hover:scale-110 ${
-                            social.label === "X"
-                              ? "scale-125 group-hover:scale-[1.38]"
-                              : ""
-                          }`}
-                        />
+                        <img src={social.icon} alt={social.label} loading="lazy" decoding="async" className={`h-full w-full object-contain transition-transform duration-300 group-hover:scale-110 ${social.label === "X"
+                ? "scale-125 group-hover:scale-[1.38]"
+                : ""}`}/>
                       </div>
 
-                      {/* Themed Tooltip */}
+                      
                       <span className="absolute -bottom-9 left-1/2 -translate-x-1/2 px-2.5 py-1 rounded-lg bg-obsidian-elevated border border-accent/40 text-accent text-xs font-medium whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none shadow-lg z-20">
                         {social.label}
                       </span>
-                    </motion.a>
-                  ))}
+                    </motion.a>))}
                 </div>
               </motion.div>
             </motion.div>
 
-            {/* Contact Form (5 cols) */}
-            <motion.div
-              variants={containerVariants}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              className="lg:col-span-5 flex"
-            >
-              <motion.div
-                variants={itemVariants}
-                className="relative w-full p-6 sm:p-8 rounded-2xl bg-obsidian-surface border border-obsidian-border flex flex-col justify-between"
-              >
+            
+            <motion.div variants={containerVariants} initial="hidden" whileInView="visible" viewport={{ once: true }} className="lg:col-span-5 flex">
+              <motion.div variants={itemVariants} className="relative w-full p-6 sm:p-8 rounded-2xl bg-obsidian-surface border border-obsidian-border flex flex-col justify-between">
                 <div className="relative z-10 w-full flex flex-col h-full justify-between">
                   <div className="mb-5">
                     <h3 className="text-2xl font-bold text-obsidian-text mb-1">
@@ -410,152 +285,85 @@ const ContactPage: React.FC = () => {
                     </p>
                   </div>
 
-                  <form
-                    onSubmit={handleSubmit(onSubmit)}
-                    className="flex flex-col flex-1 justify-between space-y-4"
-                  >
+                  <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col flex-1 justify-between space-y-4">
                     <div className="space-y-4">
-                      {/* Quick Topic Chips */}
+                      
                       <div className="flex flex-wrap gap-1.5">
-                        {QUICK_TOPICS.map((topic) => (
-                          <button
-                            key={topic}
-                            type="button"
-                            onClick={() =>
-                              setValue("subject", topic, {
-                                shouldValidate: true,
-                              })
-                            }
-                            className="px-2.5 py-1 rounded-lg bg-accent-subtle border border-obsidian-border shadow-md shadow-black/40 hover:border-accent hover:bg-accent hover:text-accent-text text-[11px] font-medium text-accent transition-colors cursor-pointer"
-                          >
+                        {QUICK_TOPICS.map((topic) => (<button key={topic} type="button" onClick={() => setValue("subject", topic, {
+                shouldValidate: true,
+            })} className="px-2.5 py-1 rounded-lg bg-accent-subtle border border-obsidian-border shadow-md shadow-black/40 hover:border-accent hover:bg-accent hover:text-accent-text text-[11px] font-medium text-accent transition-colors cursor-pointer">
                             + {topic}
-                          </button>
-                        ))}
+                          </button>))}
                       </div>
 
                       <div className="grid sm:grid-cols-2 gap-4">
                         <div className="flex flex-col">
-                          <label
-                            htmlFor="name"
-                            className="block text-xs font-medium text-obsidian-secondary mb-1.5 uppercase tracking-wider"
-                          >
+                          <label htmlFor="name" className="block text-xs font-medium text-obsidian-secondary mb-1.5 uppercase tracking-wider">
                             Name *
                           </label>
-                          <input
-                            type="text"
-                            id="name"
-                            {...register("name", {
-                              required: "Name is required",
-                            })}
-                            className="w-full px-3.5 py-2.5 bg-obsidian-bg border border-obsidian-border rounded-xl focus:border-accent focus:ring-1 focus:ring-accent/30 transition-all text-obsidian-text placeholder-obsidian-muted text-sm focus:outline-none"
-                            placeholder="Your name"
-                          />
-                          {errors.name && (
-                            <p className="mt-1 text-xs text-red-400">
+                          <input type="text" id="name" {...register("name", {
+        required: "Name is required",
+    })} className="w-full px-3.5 py-2.5 bg-obsidian-bg border border-obsidian-border rounded-xl focus:border-accent focus:ring-1 focus:ring-accent/30 transition-all text-obsidian-text placeholder-obsidian-muted text-sm focus:outline-none" placeholder="Your name"/>
+                          {errors.name && (<p className="mt-1 text-xs text-red-400">
                               {errors.name.message}
-                            </p>
-                          )}
+                            </p>)}
                         </div>
 
                         <div className="flex flex-col">
-                          <label
-                            htmlFor="email"
-                            className="block text-xs font-medium text-obsidian-secondary mb-1.5 uppercase tracking-wider"
-                          >
+                          <label htmlFor="email" className="block text-xs font-medium text-obsidian-secondary mb-1.5 uppercase tracking-wider">
                             Email *
                           </label>
-                          <input
-                            type="email"
-                            id="email"
-                            {...register("email", {
-                              required: "Email is required",
-                              pattern: {
-                                value:
-                                  /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
-                                message: "Invalid email",
-                              },
-                            })}
-                            className="w-full px-3.5 py-2.5 bg-obsidian-bg border border-obsidian-border rounded-xl focus:border-accent focus:ring-1 focus:ring-accent/30 transition-all text-obsidian-text placeholder-obsidian-muted text-sm focus:outline-none"
-                            placeholder="your@email.com"
-                          />
-                          {errors.email && (
-                            <p className="mt-1 text-xs text-red-400">
+                          <input type="email" id="email" {...register("email", {
+        required: "Email is required",
+        pattern: {
+            value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
+            message: "Invalid email",
+        },
+    })} className="w-full px-3.5 py-2.5 bg-obsidian-bg border border-obsidian-border rounded-xl focus:border-accent focus:ring-1 focus:ring-accent/30 transition-all text-obsidian-text placeholder-obsidian-muted text-sm focus:outline-none" placeholder="your@email.com"/>
+                          {errors.email && (<p className="mt-1 text-xs text-red-400">
                               {errors.email.message}
-                            </p>
-                          )}
+                            </p>)}
                         </div>
                       </div>
 
                       <div className="flex flex-col">
-                        <label
-                          htmlFor="subject"
-                          className="block text-xs font-medium text-obsidian-secondary mb-1.5 uppercase tracking-wider"
-                        >
+                        <label htmlFor="subject" className="block text-xs font-medium text-obsidian-secondary mb-1.5 uppercase tracking-wider">
                           Subject *
                         </label>
-                        <input
-                          type="text"
-                          id="subject"
-                          {...register("subject", {
-                            required: "Subject is required",
-                          })}
-                          className="w-full px-3.5 py-2.5 bg-obsidian-bg border border-obsidian-border rounded-xl focus:border-accent focus:ring-1 focus:ring-accent/30 transition-all text-obsidian-text placeholder-obsidian-muted text-sm focus:outline-none"
-                          placeholder="What's this about?"
-                        />
-                        {errors.subject && (
-                          <p className="mt-1 text-xs text-red-400">
+                        <input type="text" id="subject" {...register("subject", {
+        required: "Subject is required",
+    })} className="w-full px-3.5 py-2.5 bg-obsidian-bg border border-obsidian-border rounded-xl focus:border-accent focus:ring-1 focus:ring-accent/30 transition-all text-obsidian-text placeholder-obsidian-muted text-sm focus:outline-none" placeholder="What's this about?"/>
+                        {errors.subject && (<p className="mt-1 text-xs text-red-400">
                             {errors.subject.message}
-                          </p>
-                        )}
+                          </p>)}
                       </div>
 
                       <div className="flex flex-col">
                         <div className="flex items-center justify-between mb-1.5">
-                          <label
-                            htmlFor="message"
-                            className="block text-xs font-medium text-obsidian-secondary uppercase tracking-wider"
-                          >
+                          <label htmlFor="message" className="block text-xs font-medium text-obsidian-secondary uppercase tracking-wider">
                             Message *
                           </label>
                           <span className="text-[11px] text-obsidian-muted">
                             {messageValue.length} chars
                           </span>
                         </div>
-                        <textarea
-                          id="message"
-                          rows={4}
-                          {...register("message", {
-                            required: "Message is required",
-                          })}
-                          className="w-full px-3.5 py-2.5 bg-obsidian-bg border border-obsidian-border rounded-xl focus:border-accent focus:ring-1 focus:ring-accent/30 transition-all text-obsidian-text placeholder-obsidian-muted text-sm resize-none focus:outline-none"
-                          placeholder="Tell me about your project or just say hello..."
-                        />
-                        {errors.message && (
-                          <p className="mt-1 text-xs text-red-400">
+                        <textarea id="message" rows={4} {...register("message", {
+        required: "Message is required",
+    })} className="w-full px-3.5 py-2.5 bg-obsidian-bg border border-obsidian-border rounded-xl focus:border-accent focus:ring-1 focus:ring-accent/30 transition-all text-obsidian-text placeholder-obsidian-muted text-sm resize-none focus:outline-none" placeholder="Tell me about your project or just say hello..."/>
+                        {errors.message && (<p className="mt-1 text-xs text-red-400">
                             {errors.message.message}
-                          </p>
-                        )}
+                          </p>)}
                       </div>
                     </div>
 
-                    <motion.button
-                      type="submit"
-                      disabled={isSubmitting}
-                      whileHover={{ scale: 1.01 }}
-                      whileTap={{ scale: 0.99 }}
-                      className="w-full flex items-center justify-center gap-2 px-6 py-3.5 mt-2 bg-accent hover:bg-accent-hover text-accent-text font-semibold rounded-xl transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed text-sm sm:text-base cursor-pointer"
-                    >
-                      {isSubmitting ? (
-                        <>
-                          <div className="w-4 h-4 border-2 border-accent-text border-t-transparent rounded-full animate-spin" />
+                    <motion.button type="submit" disabled={isSubmitting} whileHover={{ scale: 1.01 }} whileTap={{ scale: 0.99 }} className="w-full flex items-center justify-center gap-2 px-6 py-3.5 mt-2 bg-accent hover:bg-accent-hover text-accent-text font-semibold rounded-xl transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed text-sm sm:text-base cursor-pointer">
+                      {isSubmitting ? (<>
+                          <div className="w-4 h-4 border-2 border-accent-text border-t-transparent rounded-full animate-spin"/>
                           <span>Sending...</span>
-                        </>
-                      ) : (
-                        <>
-                          <Send size={16} />
+                        </>) : (<>
+                          <Send size={16}/>
                           <span>Send Message</span>
-                        </>
-                      )}
+                        </>)}
                     </motion.button>
                   </form>
                 </div>
@@ -564,8 +372,6 @@ const ContactPage: React.FC = () => {
           </div>
         </div>
       </section>
-    </div>
-  );
+    </div>);
 };
-
 export default ContactPage;
