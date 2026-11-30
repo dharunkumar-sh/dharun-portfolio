@@ -1,142 +1,182 @@
 import React, { useState, Suspense, lazy } from "react";
 import { motion, Variants } from "framer-motion";
-import { CodeIcon, Rocket, Users, BookOpen, Zap, ServerCrash, Lightbulb } from "lucide-react";
-const InteractiveJourney = lazy(() => import("@/components/sections/InteractiveJourney"));
-const InteractiveAbout = lazy(() => import("@/components/sections/InteractiveAbout"));
+import { Rocket, Users, BookOpen, Zap, Lightbulb } from "lucide-react";
+const InteractiveJourney = lazy(
+  () => import("@/components/sections/InteractiveJourney"),
+);
+const InteractiveAbout = lazy(
+  () => import("@/components/sections/InteractiveAbout"),
+);
 const ExperienceBar = lazy(() => import("@/components/sections/ExperienceBar"));
 interface SkillIconProps {
-    src: string;
-    name: string;
-    categoryColor: string;
+  src: string;
+  name: string;
+  categoryColor: string;
 }
 const SkillIcon: React.FC<SkillIconProps> = ({ src, name, categoryColor }) => {
-    const [hasError, setHasError] = useState(false);
-    if (hasError || !src) {
-        const firstLetter = name.charAt(0).toUpperCase();
-        return (<div className={`absolute inset-0 bg-gradient-to-br ${categoryColor} flex items-center justify-center`}>
+  const [hasError, setHasError] = useState(false);
+  if (hasError || !src) {
+    const firstLetter = name.charAt(0).toUpperCase();
+    return (
+      <div
+        className={`absolute inset-0 bg-gradient-to-br ${categoryColor} flex items-center justify-center`}
+      >
         <span className="text-white font-extrabold text-xl sm:text-2xl drop-shadow-md">
           {firstLetter}
         </span>
-      </div>);
-    }
-    return (<img src={src} alt={name} loading="lazy" className="w-9 h-9 sm:w-11 sm:h-11 object-contain drop-shadow-md group-hover/skill:drop-shadow-xl transition-transform duration-300 group-hover/skill:scale-110 relative z-10" onError={() => setHasError(true)}/>);
+      </div>
+    );
+  }
+  return (
+    <img
+      src={src}
+      alt={name}
+      loading="lazy"
+      className="w-9 h-9 sm:w-11 sm:h-11 object-contain drop-shadow-md group-hover/skill:drop-shadow-xl transition-transform duration-300 group-hover/skill:scale-110 relative z-10"
+      onError={() => setHasError(true)}
+    />
+  );
 };
 const AboutPage: React.FC = () => {
-    const skillsCategories = [
-        {
-            title: "Programming Languages",
-            color: "from-blue-500 to-cyan-500",
-            skills: [
-                { name: "JavaScript", image: "/js.webp" },
-                { name: "TypeScript", image: "/typescript.webp" },
-                { name: "Python", image: "/python.webp" },
-                { name: "Java", image: "/java.webp" },
-                { name: "SQL", image: "/mysql.webp" },
-            ],
-        },
-        {
-            title: "Frameworks & Libraries",
-            color: "from-purple-500 to-pink-500",
-            skills: [
-                { name: "React.js", image: "/react.webp" },
-                { name: "Next.js", image: "/next.webp" },
-                { name: "React Native", image: "/react-native.webp" },
-                { name: "Node.js", image: "/nodejs.webp" },
-                { name: "Express.js", image: "/express.webp" },
-            ],
-        },
-        {
-            title: "Databases & ORM",
-            color: "from-green-500 to-emerald-500",
-            skills: [
-                { name: "PostgreSQL", image: "/postgre.webp" },
-                { name: "Firestore", image: "/firestore.webp" },
-                { name: "MongoDB", image: "/mongodb.webp" },
-                { name: "Supabase", image: "/supabase.webp" },
-                { name: "Drizzle", image: "/drizzle.webp" },
-                { name: "Prisma", image: "/prisma.webp" },
-            ],
-        },
-        {
-            title: "Cloud Platforms",
-            color: "from-red-500 to-pink-500",
-            skills: [
-                { name: "Google Cloud", image: "/google-cloud.webp" },
-                { name: "Vercel", image: "/vercel.webp" },
-                { name: "Netlify", image: "/netlify.svg" },
-                { name: "Firebase", image: "/firebase.webp" },
-                { name: "Cloudflare", image: "/cloudflare.webp" },
-                { name: "Render", image: "/render.svg" },
-            ],
-        },
-        {
-            title: "DevOps & Containers",
-            color: "from-indigo-500 to-blue-500",
-            skills: [
-                { name: "Docker", image: "/docker.webp" },
-                { name: "GitHub Actions", image: "/github_actions.webp" },
-                { name: "GitLab CI", image: "/gitlab.webp" },
-                { name: "Vercel", image: "/vercel.webp" },
-                { name: "Firebase Deployment", image: "/firebase_deployment.webp" },
-            ],
-        },
-        {
-            title: "Tools & Systems",
-            color: "from-indigo-500 to-blue-500",
-            skills: [
-                { name: "Git", image: "/git.webp" },
-                { name: "GitHub", image: "/github.webp" },
-                { name: "VS Code", image: "/vscode.webp" },
-                { name: "Linux", image: "/linux.webp" },
-                { name: "Bash", image: "/bash.webp" },
-            ],
-        },
-    ];
-    const [imageLoaded, setImageLoaded] = useState<boolean>(false);
-    const containerVariants: Variants = {
-        hidden: { opacity: 0 },
-        visible: {
-            opacity: 1,
-            transition: {
-                staggerChildren: 0.05,
-                delayChildren: 0,
-            },
-        },
-    };
-    const itemVariants: Variants = {
-        hidden: { opacity: 0, y: 20 },
-        visible: {
-            opacity: 1,
-            y: 0,
-            transition: {
-                duration: 0.3,
-                ease: "easeOut",
-            },
-        },
-    };
-    return (<div className="min-h-screen pt-16 lg:pt-20">
-      
+  const skillsCategories = [
+    {
+      title: "Programming Languages",
+      color: "from-blue-500 to-cyan-500",
+      skills: [
+        { name: "JavaScript", image: "/js.webp" },
+        { name: "TypeScript", image: "/typescript.webp" },
+        { name: "Python", image: "/python.webp" },
+        { name: "Java", image: "/java.webp" },
+        { name: "SQL", image: "/mysql.webp" },
+      ],
+    },
+    {
+      title: "Frameworks & Libraries",
+      color: "from-purple-500 to-pink-500",
+      skills: [
+        { name: "React.js", image: "/react.webp" },
+        { name: "Next.js", image: "/next.webp" },
+        { name: "React Native", image: "/react-native.webp" },
+        { name: "Node.js", image: "/nodejs.webp" },
+        { name: "Express.js", image: "/express.webp" },
+      ],
+    },
+    {
+      title: "Databases & ORM",
+      color: "from-green-500 to-emerald-500",
+      skills: [
+        { name: "PostgreSQL", image: "/postgre.webp" },
+        { name: "Firestore", image: "/firestore.webp" },
+        { name: "MongoDB", image: "/mongodb.webp" },
+        { name: "Supabase", image: "/supabase.webp" },
+        { name: "Drizzle", image: "/drizzle.webp" },
+        { name: "Prisma", image: "/prisma.webp" },
+      ],
+    },
+    {
+      title: "Cloud Platforms",
+      color: "from-red-500 to-pink-500",
+      skills: [
+        { name: "Google Cloud", image: "/google-cloud.webp" },
+        { name: "Vercel", image: "/vercel.webp" },
+        { name: "Netlify", image: "/netlify.svg" },
+        { name: "Firebase", image: "/firebase.webp" },
+        { name: "Cloudflare", image: "/cloudflare.webp" },
+        { name: "Render", image: "/render.svg" },
+      ],
+    },
+    {
+      title: "DevOps & Containers",
+      color: "from-indigo-500 to-blue-500",
+      skills: [
+        { name: "Docker", image: "/docker.webp" },
+        { name: "GitHub Actions", image: "/github_actions.webp" },
+        { name: "GitLab CI", image: "/gitlab.webp" },
+        { name: "Vercel", image: "/vercel.webp" },
+        { name: "Firebase Deployment", image: "/firebase_deployment.webp" },
+      ],
+    },
+    {
+      title: "Tools & Systems",
+      color: "from-indigo-500 to-blue-500",
+      skills: [
+        { name: "Git", image: "/git.webp" },
+        { name: "GitHub", image: "/github.webp" },
+        { name: "VS Code", image: "/vscode.webp" },
+        { name: "Linux", image: "/linux.webp" },
+        { name: "Bash", image: "/bash.webp" },
+      ],
+    },
+  ];
+  const [imageLoaded, setImageLoaded] = useState<boolean>(false);
+  const containerVariants: Variants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.05,
+        delayChildren: 0,
+      },
+    },
+  };
+  const itemVariants: Variants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: 0.3,
+        ease: "easeOut",
+      },
+    },
+  };
+  return (
+    <div className="min-h-screen pt-16 lg:pt-20">
       <section className="py-16 lg:py-24 relative overflow-hidden bg-obsidian-bg">
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div variants={containerVariants} initial="hidden" animate="visible" className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center mb-16 lg:mb-24">
-            
-            <motion.div variants={itemVariants} className="relative flex justify-center lg:justify-start order-2 lg:order-1 w-full">
+          <motion.div
+            variants={containerVariants}
+            initial="hidden"
+            animate="visible"
+            className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center mb-16 lg:mb-24"
+          >
+            <motion.div
+              variants={itemVariants}
+              className="relative flex justify-center lg:justify-start order-2 lg:order-1 w-full"
+            >
               <div className="relative w-full max-w-[280px] sm:max-w-[340px] md:max-w-[400px] lg:max-w-md aspect-square rounded-[2rem] overflow-hidden border border-gray-700/30 bg-gray-900/20 backdrop-blur-sm group shadow-lg">
-                
-                {!imageLoaded && (<div className="absolute inset-0 flex items-center justify-center bg-gray-900/60 z-10 backdrop-blur-sm">
-                    <div className="w-12 h-12 border-4 border-cyan-500/30 border-t-cyan-500 rounded-full animate-spin"/>
-                  </div>)}
+                {!imageLoaded && (
+                  <div className="absolute inset-0 flex items-center justify-center bg-gray-900/60 z-10 backdrop-blur-sm">
+                    <div className="w-12 h-12 border-4 border-cyan-500/30 border-t-cyan-500 rounded-full animate-spin" />
+                  </div>
+                )}
 
-                
-                <motion.img src="/developer.png" alt="Dharun Kumar S H" loading="lazy" decoding="async" className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105" initial={{ opacity: 0, scale: 0.98, filter: "blur(6px)" }} animate={imageLoaded
-            ? { opacity: 1, scale: 1, filter: "blur(0px)" }
-            : {}} transition={{ duration: 0.6, ease: "easeOut" }} onLoad={() => setImageLoaded(true)}/>
+                <motion.img
+                  src="/developer.png"
+                  alt="Dharun Kumar S H"
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                  initial={{ opacity: 0, scale: 0.98, filter: "blur(6px)" }}
+                  animate={
+                    imageLoaded
+                      ? { opacity: 1, scale: 1, filter: "blur(0px)" }
+                      : {}
+                  }
+                  transition={{ duration: 0.6, ease: "easeOut" }}
+                  onLoad={() => setImageLoaded(true)}
+                />
               </div>
             </motion.div>
 
-            
-            <motion.div variants={containerVariants} className="text-center lg:text-left space-y-6 lg:space-y-8 order-1 lg:order-2">
-              <motion.h1 variants={itemVariants} className="text-4xl sm:text-6xl lg:text-7xl font-bold text-obsidian-text">
+            <motion.div
+              variants={containerVariants}
+              className="text-center lg:text-left space-y-6 lg:space-y-8 order-1 lg:order-2"
+            >
+              <motion.h1
+                variants={itemVariants}
+                className="text-4xl sm:text-6xl lg:text-7xl font-bold text-obsidian-text"
+              >
                 About <span className="text-accent">Me</span>
               </motion.h1>
 
@@ -149,131 +189,199 @@ const AboutPage: React.FC = () => {
                 </p>
               </motion.div>
 
-              <motion.p variants={itemVariants} className="text-lg lg:text-base text-obsidian-secondary leading-relaxed max-w-2xl">
+              <motion.p
+                variants={itemVariants}
+                className="text-lg lg:text-base text-obsidian-secondary leading-relaxed max-w-2xl"
+              >
                 Pursuing my B.Tech. in Information Technology while gaining
                 hands-on experience in modern software development. Passionate
                 about building innovative, scalable, and high-performance
-                applications with React.js, Next.js, JavaScript, TypeScript,
-                and AI integration that solve real-world problems and deliver
+                applications with React.js, Next.js, JavaScript, TypeScript, and
+                AI integration that solve real-world problems and deliver
                 meaningful user experiences.
               </motion.p>
 
-              <motion.div variants={itemVariants} className="flex flex-wrap flex-row gap-4 justify-center lg:justify-start">
+              <motion.div
+                variants={itemVariants}
+                className="flex flex-wrap flex-row gap-4 justify-center lg:justify-start"
+              >
                 {[
-            {
-                icon: BookOpen,
-                label: "Self Learner",
-                color: "from-cyan-600 to-teal-700",
-            },
-            {
-                icon: Rocket,
-                label: "Creative Thinker",
-                color: "from-pink-700 to-red-800",
-            },
-            {
-                icon: Users,
-                label: "Team Worker",
-                color: "from-amber-700 to-lime-800",
-            },
-            {
-                icon: Zap,
-                label: "Quick Learner",
-                color: "from-rose-600 to-indigo-800",
-            },
-            {
-                icon: Lightbulb,
-                label: "Problem Solver",
-                color: "from-orange-600 to-pink-700",
-            },
-        ].map((badge, index) => (<motion.div key={badge.label} className={`flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r ${badge.color} bg-opacity-20 border border-obsidian-border shadow-md shadow-black/40 backdrop-blur-sm`} whileHover={{ scale: 1.05, y: -2 }} whileTap={{ scale: 0.95 }} initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: index * 0.1 + 1 }}>
-                    <badge.icon size={16} className="text-white"/>
+                  {
+                    icon: BookOpen,
+                    label: "Self Learner",
+                    color: "from-cyan-600 to-teal-700",
+                  },
+                  {
+                    icon: Rocket,
+                    label: "Creative Thinker",
+                    color: "from-pink-700 to-red-800",
+                  },
+                  {
+                    icon: Users,
+                    label: "Team Worker",
+                    color: "from-amber-700 to-lime-800",
+                  },
+                  {
+                    icon: Zap,
+                    label: "Quick Learner",
+                    color: "from-rose-600 to-indigo-800",
+                  },
+                  {
+                    icon: Lightbulb,
+                    label: "Problem Solver",
+                    color: "from-orange-600 to-pink-700",
+                  },
+                ].map((badge, index) => (
+                  <motion.div
+                    key={badge.label}
+                    className={`flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r ${badge.color} bg-opacity-20 border border-obsidian-border shadow-md shadow-black/40 backdrop-blur-sm`}
+                    whileHover={{ scale: 1.05, y: -2 }}
+                    whileTap={{ scale: 0.95 }}
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: index * 0.1 + 1 }}
+                  >
+                    <badge.icon size={16} className="text-white" />
                     <span className="text-sm font-medium text-white">
                       {badge.label}
                     </span>
-                  </motion.div>))}
+                  </motion.div>
+                ))}
               </motion.div>
             </motion.div>
           </motion.div>
 
-          <Suspense fallback={<div className="h-48 rounded-2xl bg-gray-900/40 animate-pulse mb-12"/>}>
+          <Suspense
+            fallback={
+              <div className="h-48 rounded-2xl bg-gray-900/40 animate-pulse mb-12" />
+            }
+          >
             <ExperienceBar />
           </Suspense>
 
-          
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-10 lg:gap-16 items-start">
-            
-            <motion.div variants={containerVariants} initial="hidden" whileInView="visible" viewport={{ once: true }} className="w-full">
-              <Suspense fallback={<div className="h-64 rounded-2xl bg-gray-900/40 animate-pulse"/>}>
+            <motion.div
+              variants={containerVariants}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              className="w-full"
+            >
+              <Suspense
+                fallback={
+                  <div className="h-64 rounded-2xl bg-gray-900/40 animate-pulse" />
+                }
+              >
                 <InteractiveAbout />
               </Suspense>
             </motion.div>
 
-            
-            <motion.div variants={containerVariants} initial="hidden" whileInView="visible" viewport={{ once: true }} className="space-y-6 sm:space-y-8 lg:space-y-12">
-              <Suspense fallback={<div className="h-64 rounded-2xl bg-gray-900/40 animate-pulse"/>}>
+            <motion.div
+              variants={containerVariants}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              className="space-y-6 sm:space-y-8 lg:space-y-12"
+            >
+              <Suspense
+                fallback={
+                  <div className="h-64 rounded-2xl bg-gray-900/40 animate-pulse" />
+                }
+              >
                 <InteractiveJourney />
               </Suspense>
             </motion.div>
           </div>
 
-          
-          <motion.div variants={containerVariants} initial="hidden" whileInView="visible" viewport={{ once: true }} className="relative py-12 sm:py-16 mt-8 sm:mt-12">
-            
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] max-w-5xl h-[120%] max-h-[1000px] bg-cyan-500/10 blur-[120px] rounded-full pointer-events-none"/>
+          <motion.div
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            className="relative py-12 sm:py-16 mt-8 sm:mt-12"
+          >
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] max-w-5xl h-[120%] max-h-[1000px] bg-cyan-500/10 blur-[120px] rounded-full pointer-events-none" />
 
-            <motion.div variants={itemVariants} className="relative z-10 text-center mb-12 sm:mb-16">
+            <motion.div
+              variants={itemVariants}
+              className="relative z-10 text-center mb-12 sm:mb-16"
+            >
               <h3 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-obsidian-text mb-6 inline-block tracking-tight">
                 Developer <span className="text-accent">Skills</span>
               </h3>
-              <div className="h-1.5 w-32 bg-accent rounded-full mx-auto"/>
+              <div className="h-1.5 w-32 bg-accent rounded-full mx-auto" />
             </motion.div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10 xl:gap-12 relative z-10">
-              {skillsCategories.map((category, categoryIndex) => (<motion.div key={category.title} initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-50px" }} transition={{
-                delay: categoryIndex * 0.1,
-                duration: 0.7,
-                type: "spring",
-            }} className="relative group rounded-[2rem] p-6 sm:p-8 bg-obsidian-surface border border-obsidian-border hover:border-accent/50 transition-all duration-500 flex flex-col">
-                  
+              {skillsCategories.map((category, categoryIndex) => (
+                <motion.div
+                  key={category.title}
+                  initial={{ opacity: 0, y: 40 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-50px" }}
+                  transition={{
+                    delay: categoryIndex * 0.1,
+                    duration: 0.7,
+                    type: "spring",
+                  }}
+                  className="relative group rounded-[2rem] p-6 sm:p-8 bg-obsidian-surface border border-obsidian-border hover:border-accent/50 transition-all duration-500 flex flex-col"
+                >
                   <div className="flex items-center gap-4 mb-8 relative z-10">
-                    <div className="h-12 w-1.5 bg-accent rounded-full"/>
+                    <div className="h-12 w-1.5 bg-accent rounded-full" />
                     <h4 className="text-xl sm:text-2xl font-bold text-obsidian-text tracking-wide">
                       {category.title}
                     </h4>
                   </div>
 
-                  
                   <div className="grid grid-cols-3 gap-4 sm:gap-5 relative z-10 flex-1 content-start">
-                    {category.skills.map((skill, skillIndex) => (<motion.div key={skill.name} initial={{ opacity: 0, scale: 0.8 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{
-                    delay: categoryIndex * 0.1 + skillIndex * 0.05,
-                    duration: 0.5,
-                    type: "spring",
-                }} whileHover={{
-                    scale: 1.1,
-                    rotateZ: skillIndex % 2 === 0 ? 3 : -3,
-                    zIndex: 50,
-                }} className="relative group/skill flex flex-col items-center gap-2.5">
-                        
+                    {category.skills.map((skill, skillIndex) => (
+                      <motion.div
+                        key={skill.name}
+                        initial={{ opacity: 0, scale: 0.8 }}
+                        whileInView={{ opacity: 1, scale: 1 }}
+                        viewport={{ once: true }}
+                        transition={{
+                          delay: categoryIndex * 0.1 + skillIndex * 0.05,
+                          duration: 0.5,
+                          type: "spring",
+                        }}
+                        whileHover={{
+                          scale: 1.1,
+                          rotateZ: skillIndex % 2 === 0 ? 3 : -3,
+                          zIndex: 50,
+                        }}
+                        className="relative group/skill flex flex-col items-center gap-2.5"
+                      >
                         <div className="relative flex justify-center items-center w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-obsidian-elevated border border-obsidian-border shadow-md shadow-black/40 group-hover/skill:border-accent/60 transition-all duration-300 overflow-hidden shrink-0">
-                          <SkillIcon src={skill.image} name={skill.name} categoryColor={category.color}/>
+                          <SkillIcon
+                            src={skill.image}
+                            name={skill.name}
+                            categoryColor={category.color}
+                          />
                         </div>
 
-                        
                         <span className="text-[11px] sm:text-[13px] font-medium text-obsidian-secondary group-hover/skill:text-accent text-center transition-colors duration-300 h-8 sm:h-9 flex items-start justify-center leading-snug w-full px-0.5">
                           {skill.name}
                         </span>
-                      </motion.div>))}
+                      </motion.div>
+                    ))}
                   </div>
-                </motion.div>))}
+                </motion.div>
+              ))}
             </div>
           </motion.div>
         </div>
       </section>
 
-      
       <section className="py-16 lg:py-24 relative bg-obsidian-bg">
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4 }} className="text-center mb-12 lg:mb-16">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.4 }}
+            className="text-center mb-12 lg:mb-16"
+          >
             <h2 className="text-3xl lg:text-5xl font-bold mb-4 lg:mb-6 text-obsidian-text">
               Quick <span className="text-accent">Facts</span>
             </h2>
@@ -281,21 +389,32 @@ const AboutPage: React.FC = () => {
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
             {[
-            { label: "Current Year", value: "Final Year" },
-            { label: "CGPA", value: "7.90" },
-            { label: "Programming Languages", value: "5+" },
-            { label: "Open Source Contributions", value: "5+" },
-        ].map((stat, index) => (<motion.div key={stat.label} initial={{ opacity: 0, scale: 0.9 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ delay: index * 0.04, duration: 0.3 }} whileHover={{ scale: 1.05, y: -5 }} className="text-center p-6 lg:p-8 rounded-2xl bg-obsidian-surface border border-obsidian-border hover:border-accent/50 transition-all duration-300">
+              { label: "Current Year", value: "Final Year" },
+              { label: "CGPA", value: "7.90" },
+              { label: "Programming Languages", value: "5+" },
+              { label: "Open Source Contributions", value: "5+" },
+            ].map((stat, index) => (
+              <motion.div
+                key={stat.label}
+                initial={{ opacity: 0, scale: 0.9 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.04, duration: 0.3 }}
+                whileHover={{ scale: 1.05, y: -5 }}
+                className="text-center p-6 lg:p-8 rounded-2xl bg-obsidian-surface border border-obsidian-border hover:border-accent/50 transition-all duration-300"
+              >
                 <div className="text-2xl lg:text-4xl font-bold text-accent mb-2 lg:mb-4">
                   {stat.value}
                 </div>
                 <div className="text-sm lg:text-base text-obsidian-secondary font-medium">
                   {stat.label}
                 </div>
-              </motion.div>))}
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>
-    </div>);
+    </div>
+  );
 };
 export default AboutPage;

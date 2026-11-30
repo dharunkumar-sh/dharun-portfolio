@@ -251,9 +251,9 @@ const Pagination: React.FC<{
       </motion.button>
 
       
-      {getPageNumbers().map((page, index) => (<motion.button key={index} whileHover={typeof page === "number" ? { scale: 1.05 } : {}} whileTap={typeof page === "number" ? { scale: 0.95 } : {}} onClick={() => typeof page === "number" && onPageChange(page)} disabled={page === "..."} className={`min-w-[36px] sm:min-w-[42px] h-9 sm:h-10 px-2 sm:px-3 rounded-xl font-medium text-xs sm:text-sm transition-all ${page === currentPage
+      {getPageNumbers().map((page, index) => (<motion.button key={index} whileHover={typeof page === "number" ? { scale: 1.05 } : {}} whileTap={typeof page === "number" ? { scale: 0.95 } : {}} onClick={() => typeof page === "number" && onPageChange(page)} disabled={typeof page !== "number"} className={`min-w-[36px] sm:min-w-[42px] h-9 sm:h-10 px-2 sm:px-3 rounded-xl font-medium text-xs sm:text-sm transition-all ${page === currentPage
                 ? "bg-accent text-accent-text font-bold cursor-default"
-                : page === "..."
+                : typeof page !== "number"
                     ? "bg-transparent text-obsidian-muted cursor-default"
                     : "bg-obsidian-surface border border-obsidian-border text-obsidian-secondary hover:border-accent hover:text-accent hover:bg-obsidian-elevated cursor-pointer"}`}>
           {page}
@@ -282,7 +282,7 @@ const StatsPage: React.FC = () => {
     const [sortBy, setSortBy] = useState<"updated" | "stars">("updated");
     const [isFilterDropdownOpen, setIsFilterDropdownOpen] = useState(false);
     const filterDropdownRef = useRef<HTMLDivElement>(null);
-    const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
+    const [, setLastUpdated] = useState<Date | null>(null);
     const [isRefreshing, setIsRefreshing] = useState(false);
     const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
     const isInitialLoad = useRef(true);
