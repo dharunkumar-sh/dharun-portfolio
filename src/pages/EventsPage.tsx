@@ -168,7 +168,7 @@ const EventsPage: React.FC = () => {
 
           
           <motion.div initial="hidden" animate="visible" variants={containerVariants} className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5 mb-10">
-            {stats.map((stat) => (<motion.div key={stat.label} variants={itemVariants} whileHover={{ y: -4 }} className="flex items-center gap-4 p-4 sm:p-5 rounded-2xl bg-obsidian-surface border border-obsidian-border hover:border-obsidian-border shadow-md shadow-black/40 transition-all duration-300">
+            {stats.map((stat) => (<motion.div key={stat.label} variants={itemVariants} whileHover={{ y: -4 }} className="flex items-center gap-4 p-4 sm:p-5 rounded-2xl bg-obsidian-surface border border-obsidian-border hover:border-obsidian-border shadow-md shadow-black/40 transition-colors duration-300">
                 <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-accent-subtle border border-obsidian-border shadow-md shadow-black/40 flex items-center justify-center shrink-0">
                   <stat.icon className="w-5 h-5 sm:w-6 sm:h-6 text-accent"/>
                 </div>
